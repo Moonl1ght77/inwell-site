@@ -1,0 +1,134 @@
+---
+import { t, localePath } from '../i18n/t.js';
+
+const { lang = 'en' } = Astro.props;
+---
+
+<section class="iw-section iw-factory">
+  <div class="iw-container iw-factory-grid">
+    <div class="iw-factory-visual">
+      <div class="iw-factory-visual-inner" data-iw-factory-parallax>
+        <svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="iw-factory-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#3B1F78" />
+              <stop offset="100%" stop-color="#120A22" />
+            </linearGradient>
+          </defs>
+          <rect width="400" height="300" fill="url(#iw-factory-grad)" />
+          {Array.from({ length: 8 }, (_, i) => (
+            <line x1={i * 50} y1="0" x2={i * 50} y2="300" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+          ))}
+          {Array.from({ length: 6 }, (_, i) => (
+            <line x1="0" y1={i * 50} x2="400" y2={i * 50} stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+          ))}
+        </svg>
+      </div>
+    </div>
+
+    <div class="iw-factory-copy" data-iw-reveal>
+      <p class="iw-kicker">{t(lang, 'factory.kicker')}</p>
+      <h2 class="iw-h2">{t(lang, 'factory.title')}</h2>
+      <p class="iw-factory-p">{t(lang, 'factory.p1')}</p>
+      <p class="iw-factory-p">{t(lang, 'factory.p2')}</p>
+
+      <div class="iw-factory-stats">
+        <div class="iw-factory-stat">
+          <span class="iw-factory-stat-num" data-iw-count="15" data-iw-suffix="+">15+</span>
+          <span class="iw-factory-stat-label">{t(lang, 'factory.years')}</span>
+        </div>
+        <div class="iw-factory-stat">
+          <span class="iw-factory-stat-num" data-iw-count="200" data-iw-suffix="+">200+</span>
+          <span class="iw-factory-stat-label">{t(lang, 'factory.partners')}</span>
+        </div>
+      </div>
+
+      <a class="iw-btn iw-btn--ghost" href={localePath(lang, '/about')}>{t(lang, 'factory.cta')}</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    gsap.registerPlugin(ScrollTrigger);
+    const section = document.querySelector('.iw-factory');
+    const layer = document.querySelector('[data-iw-factory-parallax]');
+    if (section && layer) {
+      gsap.to(layer, {
+        yPercent: -10,
+        ease: 'none',
+        scrollTrigger: { trigger: section, scrub: 0.6 },
+      });
+    }
+  }
+</script>
+
+<style>
+  .iw-factory-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--iw-gutter);
+    align-items: center;
+  }
+
+  .iw-factory-visual {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--iw-radius);
+    overflow: hidden;
+  }
+
+  .iw-factory-visual-inner {
+    position: absolute;
+    top: -15%;
+    left: 0;
+    right: 0;
+    height: 130%;
+  }
+
+  .iw-factory-visual-inner svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .iw-factory-p {
+    margin: 16px 0 0;
+    color: var(--iw-gray-600);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .iw-factory-copy .iw-h2 {
+    margin-top: 12px;
+  }
+
+  .iw-factory-stats {
+    display: flex;
+    gap: clamp(28px, 4vw, 48px);
+    margin: 32px 0;
+  }
+
+  .iw-factory-stat-num {
+    display: block;
+    font-size: clamp(28px, 3vw, 38px);
+    font-weight: 800;
+    color: var(--iw-purple-deep);
+  }
+
+  .iw-factory-stat-label {
+    display: block;
+    margin-top: 4px;
+    color: var(--iw-gray-600);
+    font-size: 12.5px;
+  }
+
+  @media (max-width: 900px) {
+    .iw-factory-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

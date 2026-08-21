@@ -1,0 +1,188 @@
+---
+import { t, localePath } from '../i18n/t.js';
+
+const { lang = 'en' } = Astro.props;
+
+const cards = [
+  { fn: '速干', descKey: 'techprev.desc1' },
+  { fn: '四面弹', descKey: 'techprev.desc2' },
+  { fn: '防晒', descKey: 'techprev.desc3' },
+  { fn: '透气', descKey: 'techprev.desc4' },
+];
+---
+
+<section class="iw-section iw-techprev">
+  <div class="iw-container">
+    <div class="iw-techprev-head" data-iw-reveal>
+      <p class="iw-kicker">{t(lang, 'techprev.kicker')}</p>
+      <h2 class="iw-h2">{t(lang, 'techprev.title')}</h2>
+    </div>
+
+    <div class="iw-techprev-grid">
+      {cards.map((card, i) => (
+        <div class="iw-tech-card" data-iw-reveal data-iw-delay={i}>
+          {card.fn === '速干' && (
+            <svg class="iw-tech-icon" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+              <g class="iw-tech-icon-drop">
+                <path d="M28 9c0 0 12 15 12 24a12 12 0 1 1-24 0c0-9 12-24 12-24Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
+              </g>
+              <line x1="17" y1="47" x2="39" y2="47" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.4" />
+            </svg>
+          )}
+          {card.fn === '四面弹' && (
+            <svg class="iw-tech-icon" viewBox="0 0 56 56" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="28" cy="28" r="2.5" fill="currentColor" stroke="none" />
+              <g class="iw-tech-icon-arrow-n"><path d="M28 26V13M23.5 17.5 28 13l4.5 4.5" /></g>
+              <g class="iw-tech-icon-arrow-s"><path d="M28 30v13M23.5 38.5 28 43l4.5-4.5" /></g>
+              <g class="iw-tech-icon-arrow-e"><path d="M30 28h13M38.5 23.5 43 28l-4.5 4.5" /></g>
+              <g class="iw-tech-icon-arrow-w"><path d="M26 28H13M17.5 23.5 13 28l4.5 4.5" /></g>
+            </svg>
+          )}
+          {card.fn === '防晒' && (
+            <svg class="iw-tech-icon" viewBox="0 0 56 56" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="28" cy="22" r="7" />
+              <path d="M28 9v3M40 15l-2 2M43 25h-3M16 15l2 2M13 25h3" />
+              <path class="iw-tech-icon-shield-arc" d="M11 32a17 17 0 0 0 34 0" stroke-dasharray="4 3" />
+            </svg>
+          )}
+          {card.fn === '透气' && (
+            <svg class="iw-tech-icon" viewBox="0 0 56 56" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <g class="iw-tech-icon-wave">
+                <path d="M9 20q6-7 12 0t12 0t12 0" />
+                <path d="M9 28q6-7 12 0t12 0t12 0" opacity="0.6" />
+                <path d="M9 36q6-7 12 0t12 0t12 0" opacity="0.35" />
+              </g>
+            </svg>
+          )}
+          <h3 class="iw-tech-card-title">{t(lang, 'fn.' + card.fn)}</h3>
+          <p class="iw-tech-card-desc">{t(lang, card.descKey)}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="iw-techprev-cta" data-iw-reveal>
+      <a class="iw-btn iw-btn--ghost" href={localePath(lang, '/technology')}>{t(lang, 'techprev.cta')}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .iw-techprev {
+    background: #F7F4FE;
+  }
+
+  .iw-techprev-head {
+    margin-bottom: clamp(32px, 5vw, 56px);
+  }
+
+  .iw-techprev-head .iw-h2 {
+    margin-top: 12px;
+  }
+
+  .iw-techprev-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--iw-gutter);
+  }
+
+  .iw-tech-card {
+    padding: 32px 24px;
+    background: #fff;
+    border-radius: var(--iw-radius);
+    border: 1px solid var(--iw-gray-200);
+    text-align: center;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .iw-tech-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--iw-shadow);
+  }
+
+  .iw-tech-icon {
+    width: 56px;
+    height: 56px;
+    color: var(--iw-purple);
+  }
+
+  .iw-tech-icon-drop,
+  .iw-tech-icon-arrow-n,
+  .iw-tech-icon-arrow-s,
+  .iw-tech-icon-arrow-e,
+  .iw-tech-icon-arrow-w,
+  .iw-tech-icon-wave {
+    transition: transform 0.6s ease;
+    transform-origin: center;
+  }
+
+  .iw-tech-icon-shield-arc {
+    transition: stroke-dashoffset 0.6s ease;
+    stroke-dashoffset: 0;
+  }
+
+  .iw-tech-card:hover .iw-tech-icon-drop {
+    transform: translateY(5px);
+  }
+
+  .iw-tech-card:hover .iw-tech-icon-arrow-n {
+    transform: translateY(-3px);
+  }
+
+  .iw-tech-card:hover .iw-tech-icon-arrow-s {
+    transform: translateY(3px);
+  }
+
+  .iw-tech-card:hover .iw-tech-icon-arrow-e {
+    transform: translateX(3px);
+  }
+
+  .iw-tech-card:hover .iw-tech-icon-arrow-w {
+    transform: translateX(-3px);
+  }
+
+  .iw-tech-card:hover .iw-tech-icon-shield-arc {
+    stroke-dashoffset: -14;
+  }
+
+  .iw-tech-card:hover .iw-tech-icon-wave {
+    transform: translateX(4px);
+  }
+
+  .iw-tech-card-title {
+    margin: 16px 0 0;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .iw-tech-card-desc {
+    margin: 8px 0 0;
+    color: var(--iw-gray-600);
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+
+  .iw-techprev-cta {
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(32px, 5vw, 56px);
+  }
+
+  @media (max-width: 768px) {
+    .iw-techprev-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .iw-tech-icon-drop,
+    .iw-tech-icon-arrow-n,
+    .iw-tech-icon-arrow-s,
+    .iw-tech-icon-arrow-e,
+    .iw-tech-icon-arrow-w,
+    .iw-tech-icon-wave,
+    .iw-tech-icon-shield-arc {
+      transition: none;
+    }
+  }
+</style>

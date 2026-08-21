@@ -1,0 +1,86 @@
+---
+import { t, localePath } from '../i18n/t.js';
+import site from '../data/site.json';
+
+const { lang = 'en' } = Astro.props;
+const number = (site.whatsapp || '').replace(/[+\s]/g, '');
+---
+
+<section class="iw-section iw-dark-section iw-cta">
+  <canvas class="iw-cta-canvas" data-iw-fabric aria-hidden="true"></canvas>
+
+  <div class="iw-container iw-cta-inner" data-iw-reveal>
+    <h2 class="iw-h2">{t(lang, 'cta.title')}</h2>
+    <p class="iw-cta-subtitle">{t(lang, 'cta.subtitle')}</p>
+    <div class="iw-cta-actions">
+      <a class="iw-btn" href={localePath(lang, '/contact')}>{t(lang, 'cta.primary')}</a>
+      {number && (
+        <a
+          class="iw-btn iw-btn--ghost iw-cta-whatsapp"
+          href={`https://wa.me/${number}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t(lang, 'cta.whatsapp')}
+        </a>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .iw-cta {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .iw-cta-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .iw-cta-canvas {
+      display: none;
+    }
+  }
+
+  .iw-cta-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .iw-cta-subtitle {
+    margin: 20px 0 0;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .iw-cta-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .iw-cta-whatsapp {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+
+  .iw-cta-whatsapp:hover {
+    background: #fff;
+    color: var(--iw-purple-deep);
+    border-color: #fff;
+  }
+</style>

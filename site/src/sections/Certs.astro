@@ -1,0 +1,69 @@
+---
+import { t } from '../i18n/t.js';
+
+const { lang = 'en' } = Astro.props;
+
+// Text-only for now; swap `name` for a `logo` field once real cert artwork
+// arrives — the block structure below stays the same.
+const badges = [
+  { name: 'OEKO-TEX® STANDARD 100' },
+  { name: 'GRS (Global Recycled Standard)' },
+];
+---
+
+<section class="iw-section iw-certs">
+  <div class="iw-container iw-certs-inner" data-iw-reveal>
+    <p class="iw-certs-title">{t(lang, 'certs.title')}</p>
+    <div class="iw-certs-badges">
+      {badges.map((b) => (
+        <div class="iw-cert-badge">{b.name}</div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .iw-certs {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .iw-certs-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .iw-certs-title {
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--iw-gray-600);
+    font-weight: 600;
+  }
+
+  .iw-certs-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .iw-cert-badge {
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1px solid var(--iw-gray-200);
+    color: var(--iw-gray-600);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: border-color 0.3s ease, color 0.3s ease;
+  }
+
+  .iw-cert-badge:hover {
+    border-color: var(--iw-purple);
+    color: var(--iw-purple);
+  }
+</style>
