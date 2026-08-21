@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { rowToProductSetInput, CAT_MAP, FN_MAP } from './parse.js';
+import { rowToProduct, CATEGORIES } from './parse.js';
 
 const row = {
   '货号': 'IW-8021', '名称EN': 'AeroFlex Knit', '名称ZH': '轻弹针织',
@@ -10,16 +10,20 @@ const row = {
   '图片文件名': 'iw-8021-a.jpg;iw-8021-b.jpg', '描述EN': '',
 };
 
-test('row maps to productSet input', () => {
-  const p = rowToProductSetInput(row);
+test('row maps to product json', () => {
+  const p = rowToProduct(row);
   assert.equal(p.handle, 'iw-8021');
-  assert.equal(p.title, 'AeroFlex Knit');
-  assert.ok(p.tags.includes('cat:yoga'));
-  assert.ok(p.tags.includes('fn:quick-dry'));
-  assert.equal(p.metafields.find(m => m.key === 'weight_gsm').value, '220');
-  assert.deepEqual(JSON.parse(p.metafields.find(m => m.key === 'functions').value), ['速干', '四面弹']);
+  assert.equal(p.nameEn, 'AeroFlex Knit');
+  assert.equal(p.category, '瑜伽面料');
+  assert.deepEqual(p.functions, ['速干', '四面弹']);
+  assert.equal(p.gsm, 220);
+  assert.deepEqual(p.sourceImages, ['iw-8021-a.jpg', 'iw-8021-b.jpg']);
 });
 
 test('missing required field throws with row id', () => {
-  assert.throws(() => rowToProductSetInput({ ...row, '名称EN': '' }), /IW-8021/);
+  assert.throws(() => rowToProduct({ ...row, '名称EN': '' }), /IW-8021/);
+});
+
+test('unknown category throws', () => {
+  assert.throws(() => rowToProduct({ ...row, '分类': '不存在' }), /未知分类/);
 });

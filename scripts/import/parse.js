@@ -1,44 +1,44 @@
-export const CAT_MAP = {
-  '运动休闲套装面料': 'cat:sport-set', '商务休闲polo系列': 'cat:polo',
-  'T恤面料': 'cat:tshirt', '瑜伽面料': 'cat:yoga', '泳装面料': 'cat:swim',
-  '防晒面料': 'cat:sun-protect', '美体面料': 'cat:body-shape',
-  '功能性面料': 'cat:functional', '保暖套装面料': 'cat:warm-set',
-  '保暖内衣面料': 'cat:thermal', '床上用品系列': 'cat:bedding',
-  '运动系列': 'cat:sport', '商务防晒系列': 'cat:biz-sun',
-  '商务系列': 'cat:business', '印花系列': 'cat:print',
-};
-export const FN_MAP = {
-  '速干': 'fn:quick-dry', '四面弹': 'fn:four-way-stretch', '防晒': 'fn:uv-protect',
-  '透气': 'fn:breathable', '保暖': 'fn:thermal', '吸湿排汗': 'fn:moisture-wicking',
-  '抗菌': 'fn:antibacterial', '凉感': 'fn:cooling',
-};
-const splitList = (s) => String(s || '').split(/[,，;；]/).map(x => x.trim()).filter(Boolean);
-const mf = (key, value, type = 'single_line_text_field') =>
-  ({ namespace: 'custom', key, type, value: String(value) });
+// Excel 行 → products.json 条目。15 分类须与 make-template.js 的 Sheet3（分类对照）逐字一致。
+export const CATEGORIES = [
+  '运动休闲套装面料',
+  '商务休闲polo系列',
+  'T恤面料',
+  '瑜伽面料',
+  '泳装面料',
+  '防晒面料',
+  '美体面料',
+  '功能性面料',
+  '保暖套装面料',
+  '保暖内衣面料',
+  '床上用品系列',
+  '运动系列',
+  '商务防晒系列',
+  '商务系列',
+  '印花系列',
+];
 
-export function rowToProductSetInput(row) {
+const splitList = (s) => String(s || '').split(/[,，;；]/).map((x) => x.trim()).filter(Boolean);
+
+export function rowToProduct(row) {
   const id = row['货号'];
   for (const k of ['货号', '名称EN', '分类', '成分', '克重gsm']) {
     if (!String(row[k] || '').trim()) throw new Error(`行 ${id || '?'}: 缺 ${k}`);
   }
-  const cat = CAT_MAP[row['分类'].trim()];
-  if (!cat) throw new Error(`行 ${id}: 未知分类 ${row['分类']}`);
-  const fns = splitList(row['功能标签']);
+  const category = row['分类'].trim();
+  if (!CATEGORIES.includes(category)) throw new Error(`行 ${id}: 未知分类 ${category}`);
+
   return {
-    handle: id.toLowerCase(),
-    title: row['名称EN'].trim(),
-    descriptionHtml: row['描述EN'] || '',
-    status: 'ACTIVE',
-    productType: 'Fabric',
-    tags: [cat, ...fns.map(f => FN_MAP[f]).filter(Boolean)],
-    metafields: [
-      mf('composition', row['成分']),
-      mf('weight_gsm', row['克重gsm'], 'number_integer'),
-      mf('width_cm', row['幅宽cm'] || 0, 'number_integer'),
-      mf('functions', JSON.stringify(fns), 'list.single_line_text_field'),
-      mf('applications', JSON.stringify(splitList(row['应用场景'])), 'list.single_line_text_field'),
-      mf('moq', row['MOQ'] || '负责人确认'),
-    ],
+    handle: id.trim().toLowerCase(),
+    nameEn: row['名称EN'].trim(),
+    nameZh: row['名称ZH'] ? String(row['名称ZH']).trim() : '',
+    category,
+    composition: row['成分'].trim(),
+    gsm: Number(row['克重gsm']),
+    widthCm: row['幅宽cm'] ? Number(row['幅宽cm']) : 0,
+    functions: splitList(row['功能标签']),
+    applications: splitList(row['应用场景']),
+    moq: row['MOQ'] ? String(row['MOQ']).trim() : '负责人确认',
+    sourceImages: splitList(row['图片文件名']),
+    descriptionEn: row['描述EN'] ? String(row['描述EN']).trim() : '',
   };
 }
-export const imagesOf = (row) => splitList(row['图片文件名']);
