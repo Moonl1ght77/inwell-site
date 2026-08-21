@@ -1,0 +1,203 @@
+---
+import { t, localePath } from '../i18n/t.js';
+
+const { lang = 'en' } = Astro.props;
+
+// key = 中文类名，与 Excel 建品模板 15 分类下拉一致，供 /fabrics?cat= 直接对接 products.json
+const categories = [
+  { key: '瑜伽面料', labelKey: 'categories.yoga', count: 11 },
+  { key: '泳装面料', labelKey: 'categories.swimwear', count: 22 },
+  { key: '防晒面料', labelKey: 'categories.sunProtection', count: 19 },
+  { key: 'T恤面料', labelKey: 'categories.tshirt', count: 43 },
+  { key: '运动休闲套装面料', labelKey: 'categories.activeSets', count: 41 },
+  { key: '商务休闲polo系列', labelKey: 'categories.polo', count: 7 },
+  { key: '保暖套装面料', labelKey: 'categories.thermal', count: 2 },
+  { key: '印花系列', labelKey: 'categories.prints', count: 18 },
+];
+
+// Woven-texture placeholder: a gently wavy line sampled from a phase-shifted
+// sine, joined as quadratic segments. Each card gets its own phase/amplitude
+// so the 8 placeholders don't look identical.
+function wavePath(width, y, amp, phase) {
+  const steps = 4;
+  const segW = width / steps;
+  let d = `M0,${(y + Math.sin(phase) * amp).toFixed(1)}`;
+  for (let i = 0; i < steps; i++) {
+    const cx = segW * i + segW / 2;
+    const ex = segW * (i + 1);
+    const cy = y + Math.sin(phase + i * 1.3) * amp;
+    const ey = y + Math.sin(phase + (i + 1) * 1.3) * amp;
+    d += ` Q${cx.toFixed(1)},${cy.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}`;
+  }
+  return d;
+}
+---
+
+<section class="iw-section iw-categories">
+  <div class="iw-container">
+    <div class="iw-categories-head" data-iw-reveal>
+      <p class="iw-kicker">{t(lang, 'categories.kicker')}</p>
+      <h2 class="iw-h2">{t(lang, 'categories.title')}</h2>
+    </div>
+
+    <div class="iw-categories-grid">
+      {categories.map((cat, i) => {
+        const hue = 262 + i * 6;
+        const gradId = `iw-cat-grad-${i}`;
+        const lines = Array.from({ length: 5 }, (_, li) => ({
+          y: 30 + li * 68,
+          amp: 10 + ((i + li) % 3) * 6,
+          phase: i * 0.8 + li * 0.6,
+        }));
+        return (
+          <a
+            class="iw-category-card"
+            href={localePath(lang, `/fabrics?cat=${encodeURIComponent(cat.key)}`)}
+            data-iw-reveal
+            data-iw-delay={i}
+          >
+            <span class="iw-category-art">
+              <svg viewBox="0 0 300 375" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color={`hsl(${hue}, 78%, 58%)`} />
+                    <stop offset="100%" stop-color={`hsl(${hue + 18}, 72%, 30%)`} />
+                  </linearGradient>
+                </defs>
+                <rect width="300" height="375" fill={`url(#${gradId})`} />
+                {lines.map((line) => (
+                  <path
+                    d={wavePath(300, line.y, line.amp, line.phase)}
+                    fill="none"
+                    stroke="rgba(255,255,255,0.18)"
+                    stroke-width="1.5"
+                  />
+                ))}
+              </svg>
+            </span>
+            <span class="iw-category-overlay"></span>
+            <span class="iw-category-info">
+              <span class="iw-category-text">
+                <span class="iw-category-name">{t(lang, cat.labelKey)}</span>
+                <span class="iw-category-count">{cat.count}</span>
+              </span>
+              <svg class="iw-category-arrow" width="20" height="16" viewBox="0 0 20 16" fill="none" aria-hidden="true">
+                <path d="M1 8h17M12 1l7 7-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .iw-categories-head {
+    margin-bottom: clamp(32px, 5vw, 56px);
+  }
+
+  .iw-categories-head .iw-h2 {
+    margin-top: 12px;
+  }
+
+  .iw-categories-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--iw-gutter);
+  }
+
+  .iw-category-card {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--iw-radius);
+    overflow: hidden;
+    text-decoration: none;
+    color: #fff;
+  }
+
+  .iw-category-art {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .iw-category-art svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .iw-category-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(15, 15, 20, 0.55), transparent 55%);
+    transition: background 0.5s ease;
+  }
+
+  .iw-category-info {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px;
+  }
+
+  .iw-category-name {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .iw-category-count {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .iw-category-arrow {
+    flex-shrink: 0;
+    margin-bottom: 2px;
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  .iw-category-card:hover .iw-category-art,
+  .iw-category-card:focus-visible .iw-category-art {
+    transform: scale(1.08);
+  }
+
+  .iw-category-card:hover .iw-category-overlay,
+  .iw-category-card:focus-visible .iw-category-overlay {
+    background: linear-gradient(to top, rgba(15, 15, 20, 0.75), transparent 60%);
+  }
+
+  .iw-category-card:hover .iw-category-arrow,
+  .iw-category-card:focus-visible .iw-category-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  @media (max-width: 768px) {
+    .iw-categories-grid {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 16px;
+      margin: 0 calc(var(--iw-gutter) * -1);
+      padding: 0 var(--iw-gutter) 8px;
+    }
+
+    .iw-category-card {
+      flex: 0 0 72%;
+      scroll-snap-align: start;
+    }
+  }
+</style>

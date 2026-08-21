@@ -1,0 +1,89 @@
+---
+import { t } from '../i18n/t.js';
+
+const { lang = 'en' } = Astro.props;
+
+const stats = [
+  { count: 170, suffix: '+', labelKey: 'stats.fabrics' },
+  { count: 15, suffix: '', labelKey: 'stats.categories' },
+  { count: 2, suffix: '', labelKey: 'stats.certs' },
+  { count: 24, suffix: 'h', labelKey: 'stats.reply' },
+];
+---
+
+<section class="iw-section iw-dark-section iw-stats">
+  <div class="iw-container iw-stats-grid">
+    {stats.map((s) => (
+      <div class="iw-stat">
+        <span class="iw-stat-num" data-iw-count={s.count} data-iw-suffix={s.suffix}>{s.count}{s.suffix}</span>
+        <span class="iw-stat-label">{t(lang, s.labelKey)}</span>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .iw-stats {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Slow-drifting purple glow. background-position (not the gradient's own
+     "at" offset) is what's animated so the motion is natively interpolated
+     by every browser without needing @property registration. */
+  .iw-stats::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(600px circle at center, rgba(124, 58, 237, 0.28), transparent 70%);
+    background-repeat: no-repeat;
+    background-size: 200% 200%;
+    background-position: 10% 30%;
+    animation: iw-glow-drift 18s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes iw-glow-drift {
+    0%, 100% { background-position: 10% 30%; }
+    50% { background-position: 90% 30%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .iw-stats::before {
+      animation: none;
+    }
+  }
+
+  .iw-stats-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--iw-gutter);
+    text-align: center;
+  }
+
+  .iw-stat-num {
+    display: block;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .iw-stat-label {
+    display: block;
+    margin-top: 10px;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  @media (max-width: 768px) {
+    .iw-stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+      row-gap: clamp(28px, 6vw, 48px);
+    }
+  }
+</style>

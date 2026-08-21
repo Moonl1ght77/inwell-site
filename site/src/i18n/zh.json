@@ -18,5 +18,19 @@
   "hero.title2": "为运动而生",
   "hero.subtitle": "锦纶氨纶功能性面料，服务全球运动品牌，从实验室到量产产线。",
   "hero.exploreCta": "浏览面料",
-  "hero.quoteCta": "获取报价"
+  "hero.quoteCta": "获取报价",
+  "stats.fabrics": "性能面料",
+  "stats.categories": "产品分类",
+  "stats.certs": "认证资质",
+  "stats.reply": "报价回复",
+  "categories.kicker": "面料系列",
+  "categories.title": "按分类浏览",
+  "categories.yoga": "瑜伽面料",
+  "categories.swimwear": "泳装面料",
+  "categories.sunProtection": "防晒面料",
+  "categories.tshirt": "T恤面料",
+  "categories.activeSets": "运动休闲套装面料",
+  "categories.polo": "商务休闲polo系列",
+  "categories.thermal": "保暖套装面料",
+  "categories.prints": "印花系列"
 }
