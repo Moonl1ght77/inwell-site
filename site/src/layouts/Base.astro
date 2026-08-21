@@ -35,17 +35,21 @@ const canonicalUrl = new URL(localePath(lang, path), Astro.site);
     <script is:inline>
       // Loader 显示控制第一、二条：先在首帧前给 <html> 打 .iw-js 标记（loader 默认
       // display:none，只在 .iw-js 下才显示——JS 挂了/被拦截时页面正常裸显，不会被
-      // 遮住）；同步判断本会话是否已经播过 / 是否 reduced-motion，是则加 .iw-no-loader
-      // 让 loader 从第一帧起就不显示，避免先闪一下再被 JS 藏起来。
+      // 遮住）；再同步判断要不要跳过，是则加 .iw-no-loader 让 loader 从第一帧起就
+      // 不显示，避免先闪一下再被 JS 藏起来。
+      // 跳过条件：reduced-motion，或"站内跳转进来"（document.referrer 同源）。
+      // 直接打开/刷新时 referrer 为空或是外站，每次都播——这是 loader 的记忆点，
+      // 别再退回"每会话只播一次"。referrer 首帧前就可读，不需要等 DOM。
       (function () {
         var html = document.documentElement;
         html.classList.add('iw-js');
         var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var played = sessionStorage.getItem('iw-loaded') === '1';
-        if (reduced || played) {
-          html.classList.add('iw-no-loader');
-          sessionStorage.setItem('iw-loaded', '1');
-        }
+        var internal = false;
+        try {
+          internal = !!document.referrer
+            && new URL(document.referrer).origin === location.origin;
+        } catch (e) {}
+        if (reduced || internal) html.classList.add('iw-no-loader');
       })();
     </script>
   </head>

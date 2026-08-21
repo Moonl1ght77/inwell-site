@@ -1,7 +1,9 @@
 ---
-// 开场 loader：全屏数字计数揭幕，每 sessionStorage 会话只播一次。
-// 显示控制三条见下方 CSS + 内联脚本注释；Hero.astro 的进场动画等本组件
-// 播完后派发的 window 'iw:loaded' 事件（自带 800ms 兜底，loader 被跳过时不会卡住）。
+// 开场 loader：全屏数字计数揭幕。每次"直接打开/刷新"都播，只有站内跳转进来不播
+// （判定在 Base.astro 的 head 内联脚本里做，靠 document.referrer 是否同源，
+// 结果落在 <html> 的 .iw-no-loader 上——本组件只读这个类，不重复判一遍）。
+// Hero.astro 的进场动画等本组件播完后派发的 window 'iw:loaded' 事件
+//（自带 800ms 兜底，loader 被跳过时不会卡住）。
 ---
 
 <div class="iw-loader" data-iw-loader aria-hidden="true">
@@ -14,12 +16,11 @@
 <script>
   import gsap from 'gsap';
 
-  const STORAGE_KEY = 'iw-loaded';
   const root = document.documentElement;
   const el = document.querySelector('[data-iw-loader]');
   if (el) {
     if (root.classList.contains('iw-no-loader')) {
-      // 内联头脚本已判定跳过（二次访问 / reduced-motion）：CSS 已经把它藏起来了，
+      // 内联头脚本已判定跳过（站内跳转 / reduced-motion）：CSS 已经把它藏起来了，
       // 这里只需要立刻放行 Hero 的进场动画，不必等 800ms 兜底。
       window.dispatchEvent(new Event('iw:loaded'));
     } else {
@@ -44,7 +45,6 @@
           ease: 'power4.inOut',
           onComplete() {
             el.style.pointerEvents = 'none';
-            sessionStorage.setItem(STORAGE_KEY, '1');
             window.dispatchEvent(new Event('iw:loaded'));
           },
         }, COUNT_DUR + 0.15);
@@ -54,7 +54,7 @@
 
 <style is:global>
   /* 第一条防线：JS 挂了页面正常裸显——loader 默认不显示，只有 <head> 内联脚本
-     在首帧前加了 .iw-js 才会显示；.iw-no-loader（会话已播过 / reduced-motion）
+     在首帧前加了 .iw-js 才会显示；.iw-no-loader（站内跳转进来 / reduced-motion）
      则始终盖过 .iw-js，保证不闪一下。 */
   .iw-loader {
     display: none;

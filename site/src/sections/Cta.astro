@@ -7,7 +7,8 @@ const number = (site.whatsapp || '').replace(/[+\s]/g, '');
 ---
 
 <section class="iw-section iw-dark-section iw-cta">
-  <canvas class="iw-cta-canvas" data-iw-fabric aria-hidden="true"></canvas>
+  {/* 不加 data-iw-fabric-interactive：鼠标涟漪只给 Hero；dim 让整体 alpha 压一半 */}
+  <canvas class="iw-cta-canvas" data-iw-fabric data-iw-fabric-dim aria-hidden="true"></canvas>
 
   <div class="iw-container iw-cta-inner" data-iw-reveal>
     <h2 class="iw-h2">{t(lang, 'cta.title')}</h2>

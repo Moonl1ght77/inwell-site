@@ -93,6 +93,22 @@ const { lang = 'en' } = Astro.props;
     background: radial-gradient(circle at 70% 30%, var(--iw-purple-100), #fff 60%);
   }
 
+  /* 第二层紫色光晕：叠在上面那条静态径向渐变之上，20s 一圈缓慢位移+缩放。
+     ::before 是 .iw-hero 的第一个子层，所以画在 canvas 织物和文字（z-index:1）下面。 */
+  .iw-hero::before {
+    content: '';
+    position: absolute;
+    inset: -20%;
+    pointer-events: none;
+    background: radial-gradient(38% 42% at 32% 62%, rgba(124, 58, 237, 0.16), rgba(124, 58, 237, 0) 70%);
+    animation: iw-hero-glow 20s ease-in-out infinite;
+  }
+
+  @keyframes iw-hero-glow {
+    0%, 100% { transform: translate3d(-4%, 3%, 0) scale(1); }
+    50% { transform: translate3d(7%, -5%, 0) scale(1.15); }
+  }
+
   .iw-hero-canvas {
     position: absolute;
     inset: 0;
@@ -104,6 +120,10 @@ const { lang = 'en' } = Astro.props;
   @media (prefers-reduced-motion: reduce) {
     .iw-hero-canvas {
       display: none;
+    }
+
+    .iw-hero::before {
+      animation: none;
     }
   }
 
