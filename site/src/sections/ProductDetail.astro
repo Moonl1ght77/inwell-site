@@ -1,0 +1,325 @@
+---
+import { t, localePath } from '../i18n/t.js';
+import site from '../data/site.json';
+import allProducts from '../data/products.json';
+import SpecsTable from '../components/SpecsTable.astro';
+import ProductCard from '../components/ProductCard.astro';
+
+const { product, lang = 'en' } = Astro.props;
+
+const name = lang === 'zh' ? product.nameZh : product.nameEn;
+
+// key = 中文类名，与 FabricsList.astro 的 15 分类表一致（该表未导出为共享模块，
+// 沿用现有惯例本地复制一份 —— Categories.astro/FabricsList.astro 各自也都有一份）。
+const categories = [
+  { key: '瑜伽面料', labelKey: 'categories.yoga' },
+  { key: '泳装面料', labelKey: 'categories.swimwear' },
+  { key: '防晒面料', labelKey: 'categories.sunProtection' },
+  { key: 'T恤面料', labelKey: 'categories.tshirt' },
+  { key: '运动休闲套装面料', labelKey: 'categories.activeSets' },
+  { key: '商务休闲polo系列', labelKey: 'categories.polo' },
+  { key: '保暖套装面料', labelKey: 'categories.thermal' },
+  { key: '印花系列', labelKey: 'categories.prints' },
+  { key: '美体面料', labelKey: 'categories.美体面料' },
+  { key: '功能性面料', labelKey: 'categories.功能性面料' },
+  { key: '保暖内衣面料', labelKey: 'categories.保暖内衣面料' },
+  { key: '床上用品系列', labelKey: 'categories.床上用品系列' },
+  { key: '运动系列', labelKey: 'categories.运动系列' },
+  { key: '商务防晒系列', labelKey: 'categories.商务防晒系列' },
+  { key: '商务系列', labelKey: 'categories.商务系列' },
+];
+const categoryLabelKey = categories.find((c) => c.key === product.category)?.labelKey;
+const categoryLabel = categoryLabelKey ? t(lang, categoryLabelKey) : product.category;
+
+const hasImages = product.images && product.images.length > 0;
+const mainImg = hasImages ? (product.imagesLarge?.[0] ?? product.images[0]) : '';
+const whatsappNumber = (site.whatsapp || '').replace(/[+\s]/g, '');
+
+// Woven-texture placeholder, same wavePath approach as ProductCard.astro — copied
+// locally per Task 1.3 precedent, denser lines since this art area is larger.
+const hash = [...product.handle].reduce((acc, c) => acc + c.charCodeAt(0), 0);
+const hue = 258 + (hash % 48);
+function wavePath(width, y, amp, phase) {
+  const steps = 4;
+  const segW = width / steps;
+  let d = `M0,${(y + Math.sin(phase) * amp).toFixed(1)}`;
+  for (let i = 0; i < steps; i++) {
+    const cx = segW * i + segW / 2;
+    const ex = segW * (i + 1);
+    const cy = y + Math.sin(phase + i * 1.3) * amp;
+    const ey = y + Math.sin(phase + (i + 1) * 1.3) * amp;
+    d += ` Q${cx.toFixed(1)},${cy.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}`;
+  }
+  return d;
+}
+const lines = Array.from({ length: 6 }, (_, li) => ({
+  y: 20 + li * 44,
+  amp: 7 + ((hash + li) % 3) * 4,
+  phase: hash * 0.05 + li * 0.7,
+}));
+
+const related = allProducts
+  .filter((p) => p.category === product.category && p.handle !== product.handle)
+  .slice(0, 4);
+---
+
+<section class="iw-section iw-detail">
+  <div class="iw-container">
+    <nav class="iw-detail-breadcrumb" aria-label="Breadcrumb">
+      <a href={localePath(lang, '/fabrics')}>{t(lang, 'fabrics.title')}</a>
+      <span>/</span>
+      <span>{name}</span>
+    </nav>
+
+    <div class="iw-detail-layout">
+      <div class="iw-detail-gallery">
+        <div class="iw-detail-gallery-main">
+          {hasImages ? (
+            <img data-iw-gallery-main src={mainImg} alt={name} />
+          ) : (
+            <svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id={`iw-pdet-grad-${product.handle}`} x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color={`hsl(${hue}, 78%, 58%)`} />
+                  <stop offset="100%" stop-color={`hsl(${hue + 18}, 72%, 30%)`} />
+                </linearGradient>
+              </defs>
+              <rect width="400" height="300" fill={`url(#iw-pdet-grad-${product.handle})`} />
+              {lines.map((line) => (
+                <path
+                  d={wavePath(400, line.y, line.amp, line.phase)}
+                  fill="none"
+                  stroke="rgba(255,255,255,0.18)"
+                  stroke-width="1.5"
+                />
+              ))}
+            </svg>
+          )}
+        </div>
+
+        {hasImages && product.images.length > 1 && (
+          <div class="iw-detail-thumbs" data-iw-gallery-thumbs>
+            {product.images.map((img, i) => (
+              <button
+                type="button"
+                class={`iw-detail-thumb${i === 0 ? ' is-active' : ''}`}
+                data-iw-gallery-thumb
+                data-full={product.imagesLarge?.[i] ?? img}
+              >
+                <img src={img} alt="" loading="lazy" />
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div class="iw-detail-info">
+        <p class="iw-detail-category">{categoryLabel}</p>
+        <h1 class="iw-detail-name">{name}</h1>
+        <p class="iw-detail-composition">{product.composition}</p>
+
+        <SpecsTable product={product} lang={lang} />
+
+        {product.functions.length > 0 && (
+          <div class="iw-detail-chips">
+            {product.functions.map((fn) => <span class="iw-chip">{t(lang, 'fn.' + fn)}</span>)}
+          </div>
+        )}
+
+        <div class="iw-detail-actions">
+          <button
+            type="button"
+            class="iw-btn"
+            data-iw-add-inquiry
+            data-handle={product.handle}
+            data-title={name}
+            data-img={product.images[0] ?? ''}
+          >
+            {t(lang, 'detail.addInquiry')}
+          </button>
+          {whatsappNumber && (
+            <a
+              class="iw-btn iw-btn--ghost"
+              href={`https://wa.me/${whatsappNumber}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t(lang, 'cta.whatsapp')}
+            </a>
+          )}
+        </div>
+
+        <p class="iw-detail-moq">{t(lang, 'detail.moq')}: {product.moq}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{related.length > 0 && (
+  <section class="iw-section iw-detail-related">
+    <div class="iw-container">
+      <h2 class="iw-h2">{t(lang, 'detail.related')}</h2>
+      <div class="iw-detail-related-grid">
+        {related.map((p) => <ProductCard product={p} lang={lang} />)}
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  document.querySelectorAll('[data-iw-gallery-thumbs]').forEach((row) => {
+    const main = row.parentElement?.querySelector('[data-iw-gallery-main]');
+    row.querySelectorAll('[data-iw-gallery-thumb]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const full = btn.getAttribute('data-full');
+        if (main && full) main.setAttribute('src', full);
+        row.querySelectorAll('[data-iw-gallery-thumb]').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+      });
+    });
+  });
+</script>
+
+<style>
+  .iw-detail-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 32px;
+    font-size: 13px;
+    color: var(--iw-gray-600);
+  }
+
+  .iw-detail-breadcrumb a {
+    color: var(--iw-gray-600);
+    text-decoration: none;
+  }
+
+  .iw-detail-breadcrumb a:hover {
+    color: var(--iw-purple);
+  }
+
+  .iw-detail-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(32px, 5vw, 64px);
+    align-items: start;
+  }
+
+  @media (max-width: 900px) {
+    .iw-detail-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .iw-detail-gallery-main {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--iw-radius);
+  }
+
+  .iw-detail-gallery-main svg,
+  .iw-detail-gallery-main img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .iw-detail-thumbs {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .iw-detail-thumb {
+    width: 72px;
+    height: 54px;
+    padding: 0;
+    border-radius: var(--iw-radius-sm);
+    border: 1.5px solid var(--iw-gray-200);
+    overflow: hidden;
+    cursor: pointer;
+    background: none;
+  }
+
+  .iw-detail-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .iw-detail-thumb.is-active {
+    border-color: var(--iw-purple);
+  }
+
+  .iw-detail-category {
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--iw-purple);
+    font-weight: 600;
+  }
+
+  .iw-detail-name {
+    margin: 10px 0 0;
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 750;
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+  }
+
+  .iw-detail-composition {
+    margin: 12px 0 0;
+    color: var(--iw-gray-600);
+    font-size: 15px;
+  }
+
+  .iw-detail-info :global(.iw-specs) {
+    margin-top: 24px;
+  }
+
+  .iw-detail-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .iw-chip {
+    padding: 4px 10px;
+    border-radius: var(--iw-radius-sm);
+    background: var(--iw-purple-100);
+    color: var(--iw-purple-deep);
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .iw-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 28px;
+  }
+
+  .iw-detail-moq {
+    margin: 16px 0 0;
+    color: var(--iw-gray-600);
+    font-size: 13px;
+  }
+
+  .iw-detail-related-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: clamp(28px, 4vw, 40px);
+  }
+
+  @media (max-width: 900px) {
+    .iw-detail-related-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

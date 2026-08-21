@@ -90,5 +90,14 @@
   "tech.p4.l2": "Heat out",
   "tech.p5.desc": "A brushed double-layer structure traps a stable pocket of still air against the skin, holding body heat without added weight.",
   "tech.p5.l1": "Warm air trapped",
-  "tech.p5.l2": "Cold blocked out"
+  "tech.p5.l2": "Cold blocked out",
+  "detail.moq": "Minimum Order",
+  "detail.related": "Related Fabrics",
+  "detail.addInquiry": "Add to Inquiry",
+  "detail.spec.composition": "Composition",
+  "detail.spec.weight": "Weight",
+  "detail.spec.width": "Width",
+  "detail.spec.functions": "Functions",
+  "detail.spec.applications": "Applications",
+  "detail.spec.moq": "MOQ"
 }

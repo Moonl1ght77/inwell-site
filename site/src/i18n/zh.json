@@ -90,5 +90,14 @@
   "tech.p4.l2": "热量排出",
   "tech.p5.desc": "双层拉绒结构在贴身一侧锁住稳定静止空气层，不增加克重也能留住体温。",
   "tech.p5.l1": "暖空气锁住",
-  "tech.p5.l2": "冷空气阻隔"
+  "tech.p5.l2": "冷空气阻隔",
+  "detail.moq": "起订量",
+  "detail.related": "相关面料",
+  "detail.addInquiry": "加入询盘单",
+  "detail.spec.composition": "成分",
+  "detail.spec.weight": "克重",
+  "detail.spec.width": "幅宽",
+  "detail.spec.functions": "功能",
+  "detail.spec.applications": "应用",
+  "detail.spec.moq": "MOQ"
 }

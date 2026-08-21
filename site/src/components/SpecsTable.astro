@@ -1,0 +1,58 @@
+---
+import { t } from '../i18n/t.js';
+
+const { product, lang = 'en' } = Astro.props;
+
+const rows = [
+  { label: t(lang, 'detail.spec.composition'), value: product.composition || '' },
+  { label: t(lang, 'detail.spec.weight'), value: product.gsm ? `${product.gsm} gsm` : '' },
+  { label: t(lang, 'detail.spec.width'), value: product.widthCm ? `${product.widthCm} cm` : '' },
+  {
+    label: t(lang, 'detail.spec.functions'),
+    value: (product.functions || []).map((fn) => t(lang, 'fn.' + fn)).join(', '),
+  },
+  { label: t(lang, 'detail.spec.applications'), value: (product.applications || []).join(', ') },
+  { label: t(lang, 'detail.spec.moq'), value: product.moq || '' },
+].filter((row) => row.value);
+---
+
+<dl class="iw-specs">
+  {rows.map((row) => (
+    <div class="iw-specs-row">
+      <dt>{row.label}</dt>
+      <dd>{row.value}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .iw-specs {
+    margin: 0;
+  }
+
+  .iw-specs-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--iw-gray-200);
+  }
+
+  .iw-specs-row:last-child {
+    border-bottom: none;
+  }
+
+  .iw-specs-row dt {
+    margin: 0;
+    color: var(--iw-gray-600);
+    font-size: 13.5px;
+  }
+
+  .iw-specs-row dd {
+    margin: 0;
+    color: var(--iw-ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: right;
+  }
+</style>
