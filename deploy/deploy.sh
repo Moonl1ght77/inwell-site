@@ -24,7 +24,12 @@
 #    不然服务起来后第一次写日志会因为没权限创建文件而报错：
 #      sudo touch /opt/inwell-inquiry/inquiries.log && sudo chown www-data:www-data /opt/inwell-inquiry/inquiries.log
 #
-# 4. 放 Caddyfile（先把 deploy/Caddyfile 里的 example.com 换成真实域名）：
+# 4. 换真实域名（两处都要换，漏一处都出事）：
+#    a) deploy/Caddyfile 里的 example.com / www.example.com
+#    b) site/astro.config.mjs 里的 site: 'https://example.com'
+#       ——这个值烧进每一页的 canonical/hreflang/og:url，忘改等于全站 canonical 指到别人的域名。
+#       改完要重新跑本脚本（会重新 build）。
+#    然后放 Caddyfile：
 #      sudo cp deploy/Caddyfile /etc/caddy/Caddyfile
 #      sudo systemctl reload caddy
 #
@@ -61,13 +66,14 @@ SSH_OPTS=(-i "$PEM" -o StrictHostKeyChecking=accept-new)
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-# rsync -e 吃的是一整条会被 /bin/sh -c 重新解析的字符串，直接 "${SSH_OPTS[*]}" 拼接
-# 在 pem 路径带空格时会被错误拆词导致连不上；用 printf %q 逐个元素转义再拼接。
+# rsync 的 -e 字符串由 rsync 自己按空格切词：认单/双引号保留空格，不认反斜杠转义
+# （printf %q 产出的 \  形式对它无效）。所以逐个元素用单引号包裹。
+# 已知边界：pem 路径里含单引号会挂——别用那种路径。
 ssh_cmd_str() {
   local out="ssh"
   local opt
   for opt in "${SSH_OPTS[@]}"; do
-    out+=" $(printf '%q' "$opt")"
+    out+=" '${opt}'"
   done
   printf '%s' "$out"
 }
@@ -100,3 +106,8 @@ echo "==> 远端安装依赖并重启服务"
 ssh "${SSH_OPTS[@]}" "$TARGET" "cd /opt/inwell-inquiry && npm i --omit=dev && sudo systemctl restart inwell-inquiry"
 
 echo "==> 部署完成"
+echo ""
+echo "首次部署后务必手工验一次询盘链路（本地环境测不到真实 POST）："
+echo "  curl -i -X POST https://你的域名/api/inquiry -d 'name=test&email=a@b.com&message=hello'   # 期望 200 + 收到邮件 + 服务器 inquiries.log 落一行"
+echo "  curl -i -X POST https://你的域名/api/inquiry -d 'name=&email=x'                            # 期望 400"
+echo "  浏览器开 https://你的域名/xxx 不存在路径                                                    # 期望品牌 404 页而非裸文本"
