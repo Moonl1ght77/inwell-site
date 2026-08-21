@@ -1,0 +1,381 @@
+---
+import { t } from '../i18n/t.js';
+import site from '../data/site.json';
+
+const { lang = 'en' } = Astro.props;
+
+// 简易描边图标，跟 Header.astro 询盘图标同一套风格（stroke=currentColor，无 fill）。
+const icons = {
+  mail: 'M4 5h16v14H4z M4 7l8 6 8-6',
+  whatsapp: 'M4 20l1.4-4.1A8 8 0 1 1 8.6 19L4 20z',
+  pin: 'M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11z M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+};
+
+const infoRows = [
+  { key: 'contact.email', value: site.email, icon: 'mail' },
+  { key: 'contact.whatsapp', value: site.whatsapp, icon: 'whatsapp' },
+  { key: 'contact.address', value: site.address, icon: 'pin' },
+].filter((row) => row.value);
+
+// 任务描述明写"词条不必翻列表值"——国家下拉直接放字面值，不走 t()。
+const countries = ['Bangladesh', 'India', 'Pakistan', 'Sri Lanka', 'Vietnam', 'China', 'Other'];
+---
+
+<section class="iw-section iw-contact-head">
+  <div class="iw-container" data-iw-reveal>
+    <p class="iw-kicker">{t(lang, 'contact.kicker')}</p>
+    <h1 class="iw-h2">{t(lang, 'contact.title')}</h1>
+    <p class="iw-contact-subtitle">{t(lang, 'contact.subtitle')}</p>
+  </div>
+</section>
+
+<section class="iw-section iw-contact-main">
+  <div class="iw-container iw-contact-layout">
+    <div class="iw-contact-info" data-iw-reveal>
+      {infoRows.length > 0 && (
+        <ul class="iw-contact-rows">
+          {infoRows.map((row) => (
+            <li class="iw-contact-row">
+              <span class="iw-contact-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d={icons[row.icon]} />
+                </svg>
+              </span>
+              <span class="iw-contact-row-text">
+                <span class="iw-contact-row-label">{t(lang, row.key)}</span>
+                <span class="iw-contact-row-value">{row.value}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {site.wechatQr && (
+        <img class="iw-contact-qr" src={site.wechatQr} alt="WeChat QR" width="120" height="120" loading="lazy" />
+      )}
+
+      <p class="iw-contact-note">{t(lang, 'contact.note')}</p>
+    </div>
+
+    <div class="iw-card iw-contact-card" data-iw-reveal data-iw-delay="1">
+      <div class="iw-contact-selected">
+        <p class="iw-contact-selected-title">{t(lang, 'contact.selected')}</p>
+        <div data-iw-inquiry-render data-empty-text={t(lang, 'contact.emptyList')}></div>
+      </div>
+
+      <form class="iw-contact-form" data-iw-inquiry-form method="post" action="/api/inquiry">
+        <div class="iw-form-grid">
+          <div class="iw-form-field">
+            <label for="cf-name">{t(lang, 'contact.f.name')} *</label>
+            <input id="cf-name" type="text" name="name" required />
+          </div>
+          <div class="iw-form-field">
+            <label for="cf-company">{t(lang, 'contact.f.company')}</label>
+            <input id="cf-company" type="text" name="company" />
+          </div>
+          <div class="iw-form-field">
+            <label for="cf-country">{t(lang, 'contact.f.country')}</label>
+            <select id="cf-country" name="country">
+              {countries.map((c) => <option value={c}>{c}</option>)}
+            </select>
+          </div>
+          <div class="iw-form-field">
+            <label for="cf-email">{t(lang, 'contact.f.email')} *</label>
+            <input id="cf-email" type="email" name="email" required />
+          </div>
+          <div class="iw-form-field">
+            <label for="cf-phone">{t(lang, 'contact.f.phone')}</label>
+            <input id="cf-phone" type="tel" name="phone" />
+          </div>
+          <div class="iw-form-field iw-form-field--full">
+            <label for="cf-message">{t(lang, 'contact.f.message')}</label>
+            <textarea id="cf-message" name="message" rows="4"></textarea>
+          </div>
+        </div>
+
+        <textarea name="products" data-iw-products-field hidden></textarea>
+        <input type="text" name="website" class="iw-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <button type="submit" class="iw-btn iw-contact-submit">{t(lang, 'contact.submit')}</button>
+      </form>
+
+      <p class="iw-contact-privacy">{t(lang, 'contact.privacy')}</p>
+      <div
+        class="iw-contact-msg"
+        data-iw-form-msg
+        data-ok-text={t(lang, 'contact.sent')}
+        data-fail-text={t(lang, 'contact.failed')}
+        hidden
+      >
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .iw-contact-head {
+    padding-bottom: clamp(16px, 3vw, 28px);
+  }
+
+  .iw-contact-head .iw-h2 {
+    margin-top: 12px;
+  }
+
+  .iw-contact-subtitle {
+    margin: 16px 0 0;
+    max-width: 56ch;
+    color: var(--iw-gray-600);
+    font-size: 16.5px;
+    line-height: 1.7;
+  }
+
+  .iw-contact-main {
+    padding-top: 0;
+  }
+
+  .iw-contact-layout {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: clamp(32px, 5vw, 64px);
+    align-items: start;
+  }
+
+  @media (max-width: 900px) {
+    .iw-contact-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .iw-contact-rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .iw-contact-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .iw-contact-icon {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--iw-radius-sm);
+    background: var(--iw-purple-100);
+    color: var(--iw-purple-deep);
+  }
+
+  .iw-contact-row-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 8px;
+  }
+
+  .iw-contact-row-label {
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--iw-gray-600);
+  }
+
+  .iw-contact-row-value {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--iw-ink);
+    word-break: break-word;
+  }
+
+  .iw-contact-qr {
+    display: block;
+    margin-top: 24px;
+    border-radius: var(--iw-radius-sm);
+    border: 1px solid var(--iw-gray-200);
+  }
+
+  .iw-contact-note {
+    margin: 28px 0 0;
+    font-size: 13.5px;
+    color: var(--iw-gray-600);
+  }
+
+  .iw-contact-card {
+    padding: clamp(28px, 4vw, 48px);
+  }
+
+  .iw-contact-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .iw-contact-selected {
+    margin-bottom: 24px;
+  }
+
+  .iw-contact-selected-title {
+    margin: 0 0 10px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--iw-gray-600);
+  }
+
+  .iw-inquiry-empty {
+    margin: 0;
+    padding: 16px;
+    border-radius: var(--iw-radius-sm);
+    background: var(--iw-bg);
+    color: var(--iw-gray-600);
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+
+  .iw-inquiry-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--iw-gray-200);
+  }
+
+  .iw-inquiry-row:first-child {
+    padding-top: 0;
+  }
+
+  .iw-inquiry-thumb {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--iw-radius-sm);
+    object-fit: cover;
+    background: var(--iw-purple-100);
+  }
+
+  .iw-inquiry-thumb--ph {
+    display: block;
+  }
+
+  .iw-inquiry-title {
+    flex: 1;
+    min-width: 0;
+    color: var(--iw-ink);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .iw-inquiry-title:hover {
+    color: var(--iw-purple);
+  }
+
+  .iw-inquiry-remove {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: none;
+    background: var(--iw-bg);
+    color: var(--iw-gray-600);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .iw-inquiry-remove:hover {
+    background: var(--iw-purple);
+    color: #fff;
+  }
+
+  .iw-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 16px;
+    margin-bottom: 24px;
+  }
+
+  @media (max-width: 480px) {
+    .iw-form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .iw-form-field--full {
+    grid-column: 1 / -1;
+  }
+
+  .iw-form-field label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--iw-ink);
+  }
+
+  .iw-form-field input,
+  .iw-form-field select,
+  .iw-form-field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: var(--iw-radius-sm);
+    border: 1.5px solid var(--iw-gray-200);
+    background: #fff;
+    color: var(--iw-ink);
+    font-family: inherit;
+    font-size: 14.5px;
+    transition: border-color 0.2s ease;
+  }
+
+  .iw-form-field textarea {
+    resize: vertical;
+  }
+
+  .iw-form-field input:focus,
+  .iw-form-field select:focus,
+  .iw-form-field textarea:focus {
+    outline: none;
+    border-color: var(--iw-purple);
+  }
+
+  .iw-hp {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .iw-contact-submit {
+    width: 100%;
+  }
+
+  .iw-contact-privacy {
+    margin: 16px 0 0;
+    font-size: 12.5px;
+    color: var(--iw-gray-600);
+  }
+
+  .iw-contact-msg {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: var(--iw-radius-sm);
+    background: var(--iw-purple-100);
+    color: var(--iw-purple-deep);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .iw-contact-msg--error {
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+</style>

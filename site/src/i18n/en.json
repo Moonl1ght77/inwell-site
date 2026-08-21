@@ -113,5 +113,22 @@
   "about.shop3": "QC lab testing fabric samples",
   "blog.title": "Fabric Insights",
   "blog.subtitle": "Buyer's guides on fabric weight, fiber choice and stretch performance — written for sourcing teams, not chemists.",
-  "blog.readMore": "Read more →"
+  "blog.readMore": "Read more →",
+  "detail.added": "Added ✓",
+  "contact.kicker": "GET IN TOUCH",
+  "contact.title": "Request a Quote",
+  "contact.subtitle": "Tell us what you're making — we reply within 24 hours.",
+  "contact.note": "Prefer email? Attach your tech pack.",
+  "contact.selected": "Selected Fabrics",
+  "contact.emptyList": "No fabrics selected yet — browse fabrics and tap \"Add to Inquiry\".",
+  "contact.submit": "Send Inquiry",
+  "contact.privacy": "We only use your details to reply to this inquiry.",
+  "contact.sent": "Inquiry recorded — we'll reply within 24 hours. (demo mode: not yet emailed)",
+  "contact.failed": "Something went wrong — please try again or email us directly.",
+  "contact.f.name": "Full Name",
+  "contact.f.company": "Company",
+  "contact.f.country": "Country",
+  "contact.f.email": "Email",
+  "contact.f.phone": "Phone (WhatsApp)",
+  "contact.f.message": "Message"
 }

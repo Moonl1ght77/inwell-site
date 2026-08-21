@@ -113,5 +113,22 @@
   "about.shop3": "品控实验室面料检测",
   "blog.title": "面料资讯",
   "blog.subtitle": "关于面料克重、纤维选择与弹性表现的采购指南——写给采购团队看的，不是写给化学老师看的。",
-  "blog.readMore": "阅读更多 →"
+  "blog.readMore": "阅读更多 →",
+  "detail.added": "已加入 ✓",
+  "contact.kicker": "联系我们",
+  "contact.title": "申请报价",
+  "contact.subtitle": "告诉我们您的需求，我们将在 24 小时内回复。",
+  "contact.note": "更习惯用邮件？可附上您的技术资料包。",
+  "contact.selected": "已选面料",
+  "contact.emptyList": "暂未选择面料——浏览面料库并点击「加入询盘单」。",
+  "contact.submit": "提交询盘",
+  "contact.privacy": "我们仅使用您的信息用于回复此次询盘。",
+  "contact.sent": "询盘已记录——我们将在 24 小时内回复。（演示模式：尚未发送邮件）",
+  "contact.failed": "提交失败，请重试或直接发邮件联系我们。",
+  "contact.f.name": "姓名",
+  "contact.f.company": "公司名称",
+  "contact.f.country": "国家/地区",
+  "contact.f.email": "邮箱",
+  "contact.f.phone": "电话（WhatsApp）",
+  "contact.f.message": "留言"
 }
