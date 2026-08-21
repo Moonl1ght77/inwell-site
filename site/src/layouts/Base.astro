@@ -25,9 +25,11 @@ const { lang = 'en', title, description = '', path = '/' } = Astro.props;
     <Whatsapp />
     <script>
       import { initMotion } from '../scripts/motion.js';
+      import { initFabric } from '../scripts/fabric.js';
       import { initInquiry } from '../scripts/inquiry.js';
       import { initDemo } from '../scripts/demo.js';
       initMotion();
+      initFabric();
       initInquiry();
       initDemo();
     </script>

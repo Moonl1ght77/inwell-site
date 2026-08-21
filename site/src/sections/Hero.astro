@@ -1,0 +1,160 @@
+---
+import { t, localePath } from '../i18n/t.js';
+
+const { lang = 'en' } = Astro.props;
+---
+
+<section class="iw-hero">
+  <canvas class="iw-hero-canvas" data-iw-fabric aria-hidden="true"></canvas>
+
+  <div class="iw-hero-inner iw-container">
+    <p class="iw-kicker" data-iw-hero="kicker">{t(lang, 'hero.kicker')}</p>
+
+    <h1 class="iw-hero-title">
+      <span class="iw-hero-line"><span class="iw-hero-line-inner" data-iw-hero="line1">{t(lang, 'hero.title1')}</span></span>
+      <span class="iw-hero-line"><span class="iw-hero-line-inner iw-hero-title-accent" data-iw-hero="line2">{t(lang, 'hero.title2')}</span></span>
+    </h1>
+
+    <p class="iw-hero-subtitle" data-iw-hero="subtitle">{t(lang, 'hero.subtitle')}</p>
+
+    <div class="iw-hero-actions" data-iw-hero="actions">
+      <a class="iw-btn" href={localePath(lang, '/fabrics')}>{t(lang, 'hero.exploreCta')}</a>
+      <a class="iw-btn iw-btn--ghost" href={localePath(lang, '/contact')}>{t(lang, 'hero.quoteCta')}</a>
+    </div>
+  </div>
+
+  <div class="iw-hero-scroll" aria-hidden="true">
+    <span class="iw-hero-scroll-line"></span>
+    <svg width="14" height="8" viewBox="0 0 14 8" fill="none">
+      <path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+
+  const hero = document.querySelector('.iw-hero');
+  if (hero && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const kicker = hero.querySelector('[data-iw-hero="kicker"]');
+    const line1 = hero.querySelector('[data-iw-hero="line1"]');
+    const line2 = hero.querySelector('[data-iw-hero="line2"]');
+    const subtitle = hero.querySelector('[data-iw-hero="subtitle"]');
+    const actions = hero.querySelector('[data-iw-hero="actions"]');
+
+    // JS sets the hidden starting state right before playing — if this script
+    // never runs (JS disabled/blocked), the CSS default (fully visible) stands.
+    gsap.set([kicker, subtitle, actions], { opacity: 0, y: 24 });
+    gsap.set([line1, line2], { yPercent: 100 });
+
+    gsap.timeline()
+      .to(kicker, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' })
+      .to([line1, line2], { yPercent: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out' }, '-=0.4')
+      .to(subtitle, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, '-=0.45')
+      .to(actions, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, '-=0.35');
+  }
+</script>
+
+<style>
+  .iw-hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: radial-gradient(circle at 70% 30%, var(--iw-purple-100), #fff 60%);
+  }
+
+  .iw-hero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .iw-hero-canvas {
+      display: none;
+    }
+  }
+
+  .iw-hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    padding-top: var(--iw-pad);
+    padding-bottom: var(--iw-pad);
+  }
+
+  .iw-hero-title {
+    margin: 20px 0 0;
+    font-size: clamp(44px, 7vw, 92px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+  }
+
+  .iw-hero-line {
+    display: block;
+    overflow: hidden;
+  }
+
+  .iw-hero-line-inner {
+    display: block;
+  }
+
+  .iw-hero-title-accent {
+    background: linear-gradient(90deg, var(--iw-purple), var(--iw-purple-300));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .iw-hero-subtitle {
+    margin: 28px 0 0;
+    max-width: 520px;
+    color: var(--iw-gray-600);
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .iw-hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .iw-hero-scroll {
+    position: absolute;
+    z-index: 1;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--iw-gray-600);
+    animation: iw-hero-scroll-bounce 2s ease-in-out infinite;
+  }
+
+  .iw-hero-scroll-line {
+    width: 1px;
+    height: 40px;
+    background: var(--iw-gray-200);
+  }
+
+  @keyframes iw-hero-scroll-bounce {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, 8px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .iw-hero-scroll {
+      animation: none;
+    }
+  }
+</style>
