@@ -1,0 +1,110 @@
+---
+import { t } from '../i18n/t.js';
+import ProductCard from '../components/ProductCard.astro';
+import allProducts from '../data/products.json';
+
+const { lang = 'en' } = Astro.props;
+const products = allProducts.slice(0, 6);
+---
+
+<section class="iw-section iw-featured">
+  <div class="iw-container">
+    <div class="iw-featured-head" data-iw-reveal>
+      <div>
+        <p class="iw-kicker">{t(lang, 'featured.kicker')}</p>
+        <h2 class="iw-h2">{t(lang, 'featured.title')}</h2>
+      </div>
+      <div class="iw-featured-arrows">
+        <button class="iw-featured-arrow" data-iw-featured-prev aria-label="Previous fabrics" type="button">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M12.5 1L5.5 8l7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button class="iw-featured-arrow" data-iw-featured-next aria-label="Next fabrics" type="button">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M5.5 1l7 7-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="iw-featured-track" data-iw-featured-track>
+      {products.map((product, i) => (
+        <div class="iw-featured-item" data-iw-reveal data-iw-delay={i}>
+          <ProductCard product={product} lang={lang} />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const track = document.querySelector('[data-iw-featured-track]');
+  const prev = document.querySelector('[data-iw-featured-prev]');
+  const next = document.querySelector('[data-iw-featured-next]');
+  prev?.addEventListener('click', () => track?.scrollBy({ left: -320, behavior: 'smooth' }));
+  next?.addEventListener('click', () => track?.scrollBy({ left: 320, behavior: 'smooth' }));
+</script>
+
+<style>
+  .iw-featured-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: clamp(32px, 5vw, 56px);
+  }
+
+  .iw-featured-head .iw-h2 {
+    margin-top: 12px;
+  }
+
+  .iw-featured-arrows {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .iw-featured-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1.5px solid var(--iw-gray-200);
+    background: #fff;
+    color: var(--iw-ink);
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .iw-featured-arrow:hover {
+    background: var(--iw-purple);
+    border-color: var(--iw-purple);
+    color: #fff;
+  }
+
+  .iw-featured-track {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .iw-featured-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .iw-featured-item {
+    flex: 0 0 300px;
+    scroll-snap-align: start;
+  }
+
+  @media (max-width: 640px) {
+    .iw-featured-item {
+      flex-basis: 78%;
+    }
+  }
+</style>
