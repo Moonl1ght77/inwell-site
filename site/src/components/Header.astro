@@ -1,0 +1,305 @@
+---
+import { t, localePath } from '../i18n/t.js';
+import site from '../data/site.json';
+
+const { lang = 'en', path = '/' } = Astro.props;
+
+const navItems = [
+  { key: 'nav.fabrics', href: '/fabrics' },
+  { key: 'nav.technology', href: '/technology' },
+  { key: 'nav.about', href: '/about' },
+  { key: 'nav.blog', href: '/blog' },
+  { key: 'nav.contact', href: '/contact' },
+];
+
+const langs = [
+  { code: 'en', label: 'EN' },
+  { code: 'zh', label: '中文' },
+  { code: 'bn', label: 'বাংলা' },
+];
+---
+
+<header class="iw-header" data-iw-header>
+  <div class="iw-header-inner">
+    <a class="iw-header-logo" href={localePath(lang, '/')}>
+      <img src="/img/logo.png" alt={site.brand} width="32" height="32" />
+      <span class="iw-header-brand">{site.brand}</span>
+    </a>
+
+    <nav class="iw-header-nav" aria-label="Primary">
+      {navItems.map((item) => (
+        <a href={localePath(lang, item.href)}>{t(lang, item.key)}</a>
+      ))}
+    </nav>
+
+    <div class="iw-header-actions">
+      <div class="iw-header-langs" aria-label="Language">
+        {langs.map((l) => (
+          <a href={localePath(l.code, path)} aria-current={l.code === lang ? 'true' : undefined}>
+            {l.label}
+          </a>
+        ))}
+      </div>
+
+      <a class="iw-header-inquiry" href={localePath(lang, '/contact')} aria-label={t(lang, 'nav.contact')}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M4 5h16M4 12h16M4 19h10" stroke-linecap="round" />
+        </svg>
+        <span class="iw-header-inquiry-badge" data-iw-inquiry-count hidden></span>
+      </a>
+
+      <a class="iw-btn iw-btn--sm" href={localePath(lang, '/contact')}>{t(lang, 'cta.quote')}</a>
+    </div>
+
+    <button
+      class="iw-header-burger"
+      data-iw-burger
+      aria-label={t(lang, 'nav.menu')}
+      aria-expanded="false"
+      aria-controls="iw-header-drawer"
+    >
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="iw-header-drawer" data-iw-drawer id="iw-header-drawer">
+    <nav aria-label="Mobile primary">
+      {navItems.map((item) => (
+        <a href={localePath(lang, item.href)}>{t(lang, item.key)}</a>
+      ))}
+    </nav>
+    <div class="iw-header-langs iw-header-langs--drawer" aria-label="Language">
+      {langs.map((l) => (
+        <a href={localePath(l.code, path)} aria-current={l.code === lang ? 'true' : undefined}>
+          {l.label}
+        </a>
+      ))}
+    </div>
+    <a class="iw-btn" href={localePath(lang, '/contact')}>{t(lang, 'cta.quote')}</a>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector('[data-iw-header]');
+  const burger = document.querySelector('[data-iw-burger]');
+  const drawer = document.querySelector('[data-iw-drawer]');
+
+  const onScroll = () => {
+    header?.classList.toggle('is-scrolled', window.scrollY > 60);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  burger?.addEventListener('click', () => {
+    const open = drawer?.classList.toggle('is-open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.classList.toggle('iw-no-scroll', !!open);
+  });
+
+  drawer?.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', () => {
+      drawer.classList.remove('is-open');
+      burger?.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('iw-no-scroll');
+    });
+  });
+</script>
+
+<style>
+  .iw-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    transition: background 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease;
+  }
+
+  .iw-header.is-scrolled {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom-color: var(--iw-gray-200);
+  }
+
+  .iw-header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding: 18px var(--iw-gutter);
+  }
+
+  .iw-header-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--iw-ink);
+    margin-right: auto;
+  }
+
+  .iw-header-logo img {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--iw-radius-sm);
+    object-fit: cover;
+  }
+
+  .iw-header-brand {
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.2px;
+  }
+
+  .iw-header-nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .iw-header-nav a {
+    color: var(--iw-ink);
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+
+  .iw-header-nav a:hover {
+    color: var(--iw-purple);
+  }
+
+  .iw-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .iw-header-langs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  .iw-header-langs a {
+    color: var(--iw-gray-600);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .iw-header-langs a[aria-current='true'] {
+    color: var(--iw-purple);
+    font-weight: 700;
+  }
+
+  .iw-header-inquiry {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    color: var(--iw-ink);
+  }
+
+  .iw-header-inquiry-badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--iw-purple);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+  }
+
+  .iw-btn--sm {
+    padding: 10px 22px;
+    font-size: 14px;
+  }
+
+  .iw-header-burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 36px;
+    height: 36px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .iw-header-burger span {
+    display: block;
+    height: 2px;
+    background: var(--iw-ink);
+    border-radius: 2px;
+  }
+
+  .iw-header-drawer {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    .iw-header-nav,
+    .iw-header-actions .iw-header-langs,
+    .iw-header-actions .iw-btn {
+      display: none;
+    }
+
+    .iw-header-burger {
+      display: flex;
+    }
+
+    .iw-header-drawer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      position: fixed;
+      inset: 0;
+      background: #fff;
+      transform: translateX(100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+      z-index: 60;
+    }
+
+    .iw-header-drawer.is-open {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .iw-header-drawer nav {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .iw-header-drawer nav a {
+      color: var(--iw-ink);
+      text-decoration: none;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .iw-header-langs--drawer {
+      font-size: 16px;
+      gap: 18px;
+    }
+  }
+</style>

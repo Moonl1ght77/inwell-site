@@ -24,6 +24,10 @@ img {
   max-width: 100%;
 }
 
+.iw-no-scroll {
+  overflow: hidden;
+}
+
 :lang(bn) body,
 :lang(bn) {
   font-family: 'Noto Sans Bengali', 'Inter', system-ui, sans-serif;

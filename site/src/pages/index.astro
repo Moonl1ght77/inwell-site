@@ -1,26 +1,11 @@
 ---
-import '../styles/tokens.css';
-import '../styles/base.css';
+import Base from '../layouts/Base.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>InWELL — 脚手架验证</title>
-	</head>
-	<body>
-		<section class="iw-section">
-			<p class="iw-kicker">InWELL 英维尔</p>
-			<h1 class="iw-h2" data-iw-reveal>科技面料，为极限运动而生</h1>
-			<a class="iw-btn" href="#">Get a Quote</a>
-		</section>
-		<script>
-			import { initMotion } from '../scripts/motion.js';
-			initMotion();
-		</script>
-	</body>
-</html>
+<Base lang="en" path="/" title="脚手架验证" description="InWELL performance fabrics.">
+	<section class="iw-section">
+		<p class="iw-kicker">InWELL 英维尔</p>
+		<h1 class="iw-h2" data-iw-reveal>科技面料，为极限运动而生</h1>
+		<a class="iw-btn" href="#">Get a Quote</a>
+	</section>
+</Base>

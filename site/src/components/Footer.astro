@@ -1,0 +1,182 @@
+---
+import { t, localePath } from '../i18n/t.js';
+import site from '../data/site.json';
+
+const { lang = 'en' } = Astro.props;
+
+const navItems = [
+  { key: 'nav.fabrics', href: '/fabrics' },
+  { key: 'nav.technology', href: '/technology' },
+  { key: 'nav.about', href: '/about' },
+  { key: 'nav.blog', href: '/blog' },
+  { key: 'nav.contact', href: '/contact' },
+];
+
+const contactRows = [
+  { key: 'contact.email', value: site.email },
+  { key: 'contact.whatsapp', value: site.whatsapp },
+  { key: 'contact.address', value: site.address },
+].filter((row) => row.value);
+---
+
+<footer class="iw-footer">
+  <div class="iw-footer-inner iw-container">
+    <div class="iw-footer-col">
+      <a class="iw-footer-brand" href={localePath(lang, '/')}>
+        <img src="/img/logo.png" alt={site.brand} width="28" height="28" />
+        <span>{site.brand}</span>
+      </a>
+      <p class="iw-footer-tagline">{t(lang, 'footer.tagline')}</p>
+    </div>
+
+    <div class="iw-footer-col">
+      <h3 class="iw-footer-heading">{t(lang, 'footer.links')}</h3>
+      <nav class="iw-footer-links">
+        {navItems.map((item) => (
+          <a href={localePath(lang, item.href)}>{t(lang, item.key)}</a>
+        ))}
+      </nav>
+    </div>
+
+    {contactRows.length > 0 && (
+      <div class="iw-footer-col">
+        <h3 class="iw-footer-heading">{t(lang, 'footer.contact')}</h3>
+        <ul class="iw-footer-contact">
+          {contactRows.map((row) => (
+            <li><span class="iw-footer-contact-label">{t(lang, row.key)}</span>{row.value}</li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </div>
+
+  <div class="iw-footer-bottom iw-container">
+    <div class="iw-footer-certs">
+      <span class="iw-footer-badge">OEKO-TEX&reg; STANDARD 100</span>
+      <span class="iw-footer-badge">GRS</span>
+    </div>
+    <p class="iw-footer-copyright">{t(lang, 'footer.copyright')}</p>
+  </div>
+</footer>
+
+<style>
+  .iw-footer {
+    background: #fff;
+    border-top: 1px solid var(--iw-gray-200);
+    padding: var(--iw-pad) var(--iw-gutter) 0;
+  }
+
+  .iw-footer-inner {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: clamp(32px, 5vw, 64px);
+    padding-bottom: 48px;
+  }
+
+  .iw-footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--iw-ink);
+    font-weight: 700;
+    font-size: 18px;
+  }
+
+  .iw-footer-brand img {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--iw-radius-sm);
+    object-fit: cover;
+  }
+
+  .iw-footer-tagline {
+    margin: 14px 0 0;
+    color: var(--iw-gray-600);
+    font-size: 14.5px;
+    line-height: 1.6;
+    max-width: 32ch;
+  }
+
+  .iw-footer-heading {
+    margin: 0 0 16px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--iw-ink);
+  }
+
+  .iw-footer-links,
+  .iw-footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .iw-footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .iw-footer-links a {
+    color: var(--iw-gray-600);
+    text-decoration: none;
+    font-size: 14.5px;
+    transition: color 0.2s ease;
+  }
+
+  .iw-footer-links a:hover {
+    color: var(--iw-purple);
+  }
+
+  .iw-footer-contact {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    color: var(--iw-gray-600);
+    font-size: 14.5px;
+  }
+
+  .iw-footer-contact-label {
+    display: block;
+    font-size: 12px;
+    color: var(--iw-gray-600);
+    opacity: 0.7;
+  }
+
+  .iw-footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 24px 0;
+    border-top: 1px solid var(--iw-gray-200);
+  }
+
+  .iw-footer-certs {
+    display: flex;
+    gap: 20px;
+  }
+
+  .iw-footer-badge {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--iw-gray-600);
+  }
+
+  .iw-footer-copyright {
+    margin: 0;
+    font-size: 13px;
+    color: var(--iw-gray-600);
+  }
+
+  @media (max-width: 720px) {
+    .iw-footer-inner {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
