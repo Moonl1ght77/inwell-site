@@ -6,13 +6,16 @@ const RAMP = ['#C4B5FD', '#7C3AED', '#A78BFA']; // 横向渐变的循环色序
 const GRAD_STEPS = 24; // 渐变相位量化档数：同档复用缓存的渐变对象，别每帧重建
 
 // 三簇：后簇细而淡、波长长、漂移大（远），前簇粗而亮、波长短、跑得快（近）。18+14+8=40 条
+// 性能约束（2026-08-21 真机掉帧后定的，改前先看踩坑记录）：
+// - 线宽一律 ≤1：>1 掉出 Skia hairline 快速路径，光栅贵 4~5 倍
+// - 渐变描边只给前簇（grad:true）：渐变描边约是实色的 6 倍开销，32 条底线用实色
 const CLUSTERS = [
-  { n: 18, lw: 0.7, a: 0.05, waveSpeed: 0.55, waveLen: 0.0030, amp: 22, drift: 26, driftSpeed: 0.18, gradSpeed: 0.035 },
-  { n: 14, lw: 1.0, a: 0.09, waveSpeed: 0.80, waveLen: 0.0045, amp: 16, drift: 16, driftSpeed: 0.26, gradSpeed: 0.055 },
-  { n: 8, lw: 1.7, a: 0.16, waveSpeed: 1.15, waveLen: 0.0065, amp: 11, drift: 9, driftSpeed: 0.34, gradSpeed: 0.080 },
+  { n: 18, lw: 0.7, a: 0.05, color: '#C4B5FD', waveSpeed: 0.55, waveLen: 0.0030, amp: 22, drift: 26, driftSpeed: 0.18, gradSpeed: 0.035 },
+  { n: 14, lw: 0.9, a: 0.09, color: '#A78BFA', waveSpeed: 0.80, waveLen: 0.0045, amp: 16, drift: 16, driftSpeed: 0.26, gradSpeed: 0.055 },
+  { n: 8, lw: 1.0, a: 0.20, grad: true, waveSpeed: 1.15, waveLen: 0.0065, amp: 11, drift: 9, driftSpeed: 0.34, gradSpeed: 0.080 },
 ];
 
-const STEP = 8; // px，折线采样步长
+const STEP = 10; // px，折线采样步长
 const BREATHE_PERIOD = 9; // s，整体波幅 0.75~1.25 慢周期呼吸
 const SWEEP_CYCLE = 6; // s，每隔多久来一道光带
 const SWEEP_DUR = 2.5; // s，一道光带扫完全屏用时
@@ -20,7 +23,12 @@ const SWEEP_SIGMA = 240; // px，高亮区半宽（平方衰减的半强度点�
 const SWEEP_SPAN = SWEEP_SIGMA * 1.5; // px，覆盖层实际重绘的半宽（再往外衰减到看不见）
 const SWEEP_CHUNKS = 6; // 覆盖层按 x 分档，同档所有线共用一档 alpha/线宽 → 一次 stroke
 const SWEEP_ALPHA = 1.2; // 覆盖层最多再叠 1.2 倍 → 光带正中合计约 2.2 倍
-const SWEEP_WIDTH = 0.4; // px，光带正中的线宽增量
+const SWEEP_WIDTH = 0; // 线宽增量归零：加宽会掉出 hairline 快速路径，光带只靠 alpha 抬亮
+
+// 自适应降级阈值：绘制耗时的滑动平均超过它就往下降一档（先丢后簇+光带，再不行冻结成静帧）。
+// 一路单向降，不回升——参展机宁可素一点也不能卡。
+const DEGRADE_MS = 8;
+const DEGRADE_WARMUP = 120; // 帧，起步预热期不判定（首帧 JIT/缓存冷）
 
 const X_SIGMA = 180; // px，鼠标 x 方向扰动的水平衰减半宽
 const ROW_SIGMA = 70; // px，扰动在垂直方向只影响鼠标所在行附近的几条线
@@ -31,6 +39,10 @@ export class IwFabric {
     this.c = canvas; this.ctx = canvas.getContext('2d');
     this.t = 0; this.last = performance.now();
     this.alphaK = dim ? 0.5 : 1; // Cta 那块非交互 canvas 整体压一半
+    // dim 实例（Cta 背景）本来就压得很淡，动不动肉眼几乎分不出——画一帧当静态底纹，
+    // 不进 rAF 循环，白省一整块 canvas 的每帧开销
+    this.static = dim;
+    this.frames = 0; this.ema = 0; this.level = 0; // 自适应降级：0 全效 → 1 lite → 2 冻结
     // 触屏没有悬停手感，鼠标跟随扰动只在桌面开
     this.interactive = interactive && !window.matchMedia('(pointer: coarse)').matches;
     this.mx = this.my = this.tmx = this.tmy = -9999;
@@ -51,7 +63,9 @@ export class IwFabric {
   }
 
   resize() {
-    const dpr = Math.min(devicePixelRatio, 2);
+    // 定死 DPR=1：高分屏上 2 倍 DPR 意味着 4 倍像素光栅量，是掉帧主因之一；
+    // 半透明细线效果在 1 倍下的轻微柔化完全可接受
+    const dpr = 1;
     this.w = this.c.clientWidth; this.h = this.c.clientHeight;
     this.c.width = this.w * dpr; this.c.height = this.h * dpr;
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -108,7 +122,7 @@ export class IwFabric {
   }
 
   frame() {
-    if (this.visible) {
+    if (this.visible && this.level < 2) {
       const now = performance.now();
       this.t += Math.min((now - this.last) / 1000, 0.05); // 标签页切回来别跳一大段
       this.last = now;
@@ -117,15 +131,16 @@ export class IwFabric {
         this.mx += (this.tmx - this.mx) * 0.12;
         this.my += (this.tmy - this.my) * 0.12;
       }
+      const t0 = performance.now();
       const { ctx, w, h } = this;
       ctx.clearRect(0, 0, w, h);
       ctx.lineCap = 'round';
       const br = 1 + 0.25 * Math.sin((this.t / BREATHE_PERIOD) * Math.PI * 2);
-      const sx = this.sweepX();
+      const sx = this.level >= 1 ? null : this.sweepX(); // lite 起停光带
 
-      for (let ci = 0; ci < CLUSTERS.length; ci++) {
+      for (let ci = this.level >= 1 ? 1 : 0; ci < CLUSTERS.length; ci++) { // lite 起丢后簇
         const cl = CLUSTERS[ci];
-        ctx.strokeStyle = this.grad(ci);
+        ctx.strokeStyle = cl.grad ? this.grad(ci) : cl.color;
 
         for (let i = 0; i < cl.n; i++) {
           const ripple = this.rippleFor(cl, i);
@@ -139,11 +154,11 @@ export class IwFabric {
           ctx.stroke();
         }
 
-        // 光带覆盖层：在原线之上把带内那段重描一遍，alpha/线宽按到光带中心的
+        // 光带覆盖层：在原线之上把带内那段重描一遍，alpha 按到光带中心的
         // 距离平方衰减。按 x 分档 → 一档一次 stroke（40 条线各切一次太贵）。
-        // 后簇（ci=0）不参与：它 alpha 才 0.05 上下，抬亮了肉眼也分不出，
-        // 却要多描 18 条线——渐变描边是这套效果里最贵的一笔，省在这最划算。
-        if (sx !== null && ci > 0) {
+        // 只描前簇（ci=2）：它最亮，光带效果全在它身上；中后簇抬亮了肉眼
+        // 也分不出，却要多描 32 条线，省在这最划算。
+        if (sx !== null && ci === 2) {
           const cw = (SWEEP_SPAN * 2) / SWEEP_CHUNKS;
           for (let k = 0; k < SWEEP_CHUNKS; k++) {
             const x0 = Math.max(0, sx - SWEEP_SPAN + k * cw);
@@ -167,7 +182,21 @@ export class IwFabric {
         }
       }
       ctx.globalAlpha = 1;
+
+      // 自适应降级：绘制耗时 EMA 超阈值就降一档，单向不回升。
+      // 注意只量到 JS+命令录制这半（GPU 光栅量不到），所以阈值给得保守。
+      this.frames++;
+      const cost = performance.now() - t0;
+      this.ema = this.ema === 0 ? cost : this.ema * 0.95 + cost * 0.05;
+      if (this.frames > DEGRADE_WARMUP && this.ema > DEGRADE_MS) {
+        this.level++;
+        this.frames = 0; this.ema = 0; // 降档后重新预热再判
+      }
+      this.drewOnce = true;
     }
+    // dim 实例：真正画出过一帧才停（初始在屏外时 visible=false，要等滚到可见画上第一帧）
+    if (this.static && this.drewOnce) return;
+    if (this.level >= 2) return; // 冻结档：保留最后一帧，彻底停 rAF
     requestAnimationFrame(() => this.frame());
   }
 }
