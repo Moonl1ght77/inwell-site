@@ -9,9 +9,12 @@ function stubCtx() {
   const log = [];
   const ctx = { log, _gco: 'source-over' };
   for (const m of ['clearRect', 'fillRect', 'beginPath', 'moveTo', 'lineTo',
-    'quadraticCurveTo', 'closePath', 'fill', 'stroke', 'drawImage', 'fillText']) {
+    'quadraticCurveTo', 'closePath', 'fill', 'stroke', 'drawImage', 'fillText',
+    'translate', 'scale', 'arc']) {
     ctx[m] = (...a) => log.push([m, ...a]);
   }
+  ctx.createRadialGradient = (...a) => { log.push(['createRadialGradient', ...a]); return { addColorStop() {} }; };
+  ctx.createLinearGradient = (...a) => { log.push(['createLinearGradient', ...a]); return { addColorStop() {} }; };
   Object.defineProperty(ctx, 'globalCompositeOperation', {
     get() { return ctx._gco; },
     set(v) { ctx._gco = v; log.push(['gco', v]); },
@@ -57,14 +60,15 @@ const clear = (inst) => { inst.main.log.length = 0; inst.fctx.log.length = 0; in
 
 // ---- 断言 ----
 
-test('主画布：一帧画 64 个墨团点，且巨字走 drawImage 不走 fillText', () => {
+test('主画布：整摊墨 = 主团+副瓣 各 96 点 + 3 颗墨滴，巨字走 drawImage 不走 fillText', () => {
   const w = make();
   w.enter(); w.t = 5;
   clear(w);
   w.render();
-  assert.equal(count(w.main.log, 'quadraticCurveTo'), 64, '墨团 64 个采样点');
+  assert.equal(count(w.main.log, 'quadraticCurveTo'), 192, '主团+副瓣 = 96×2 个采样点');
+  assert.equal(count(w.main.log, 'arc'), 3, '3 颗绕行墨滴');
   assert.equal(count(w.main.log, 'fillText'), 0, '主画布每帧不许 fillText');
-  assert.equal(count(w.main.log, 'drawImage'), 2, '巨字位图 + 布纹层各 blit 一次');
+  assert.equal(count(w.main.log, 'drawImage'), 2, '巨字位图 + 布褶层各 blit 一次');
 });
 
 test('巨字只在 resize / 字体就绪时 fillText 一次，连画 5 帧不再重排', () => {
@@ -89,39 +93,49 @@ test('布纹层：两次遮罩都在 destination-in 下，顺序是先字形后�
   assert.ok(on > 0 && off > on, '进出 destination-in 各一次');
   const inside = log.slice(on, off);
   assert.equal(count(inside, 'drawImage'), 1, '遮罩一：字形位图');
-  assert.equal(count(inside, 'quadraticCurveTo'), 64, '遮罩二：墨团路径');
-  assert.equal(count(inside, 'fill'), 1, '墨团 fill');
-  // 顺序：drawImage(字) 必须在 墨团 fill 之前 —— 反了就成了「布∩墨团」不受字约束
+  assert.equal(count(inside, 'quadraticCurveTo'), 192, '遮罩二：整摊墨路径（96×2）');
+  assert.equal(count(inside, 'fill'), 1, '墨 fill');
+  // 顺序：drawImage(字) 必须在 墨 fill 之前 —— 反了就成了「布∩墨」不受字约束
   assert.ok(inside.findIndex((r) => r[0] === 'drawImage')
-    < inside.findIndex((r) => r[0] === 'fill'), '先字后墨团');
-  // destination-in 之外不许再有绘制指令（布纹画完就进遮罩）
-  assert.equal(count(log.slice(off), 'stroke'), 0);
+    < inside.findIndex((r) => r[0] === 'fill'), '先字后墨');
+  // destination-in 之外不许再有绘制指令（布褶画完就进遮罩）
+  assert.equal(count(log.slice(off), 'drawImage'), 0);
 });
 
-test('布纹线：条数 ≤46、线宽 ≤1、只铺在字带里', () => {
+test('布褶：全是贴图盖章（drawImage），无逐针描线，章心不越出字带', () => {
   const w = make();
   w.enter(); w.t = 5;
   clear(w);
   w.render();
-  const lines = count(w.fctx.log, 'stroke');
-  assert.ok(lines > 0 && lines <= 46, `布纹线 ${lines} 条，应在 1~46`);
-  for (const r of w.fctx.log.filter((r) => r[0] === 'lineWidth')) {
-    assert.ok(r[1] <= 1, `线宽 ${r[1]} 超过 hairline 红线`);
-  }
-  const ys = w.fctx.log.filter((r) => r[0] === 'moveTo' || r[0] === 'lineTo').map((r) => r[2]);
+  const log = w.fctx.log;
+  const off = log.findIndex((r) => r[0] === 'gco' && r[1] === 'destination-in');
+  const before = log.slice(0, off); // 遮罩前 = 布褶绘制段
+  assert.equal(count(before, 'stroke'), 0, '布褶不再逐针描线');
+  const stamps = count(before, 'drawImage');
+  // 上限按本测试桩的几何算：stub 的 measureText 字带偏窄导致行更多，真实视口约 150~250。
+  // 真正的性能闸门是下面"单帧 ≤4ms"那条；这里只防"椭圆剔除整个失效"级别的回归。
+  assert.ok(stamps >= 8 && stamps <= 450, `盖章 ${stamps} 次，应在 8~450（超了先查椭圆剔除是不是失效）`);
+  // 章的落点（drawImage 的 y + h/2 ≈ 章心）大致落在字带扩一行的范围里
   const band = [w.bandTop, w.bandBottom];
   assert.ok(band[1] > band[0] && band[1] - band[0] < w.h, '字带比整块画布窄');
-  assert.ok(Math.min(...ys) > band[0] - 20 && Math.max(...ys) < band[1] + 20, '布纹不越出字带');
+  const rowH = (band[1] - band[0]) / 4;
+  for (const r of before.filter((r) => r[0] === 'drawImage')) {
+    const cyStamp = r[2] + r[4] / 2;
+    assert.ok(cyStamp > band[0] - rowH * 2 && cyStamp < band[1] + rowH * 2, '章不远离字带');
+  }
 });
 
-test('降级档：lite 砍到 40 个墨团点 + 28 条布纹线，冻结档停 rAF', () => {
+test('降级档：lite 砍到 56 个墨团点（×2 瓣）+ 3 行布褶，冻结档停 rAF', () => {
   const w = make();
   w.enter(); w.t = 5;
   w.level = 1;
   clear(w);
   w.render();
-  assert.equal(count(w.main.log, 'quadraticCurveTo'), 40);
-  assert.equal(count(w.fctx.log, 'stroke'), 28);
+  assert.equal(count(w.main.log, 'quadraticCurveTo'), 112, 'lite: 56×2');
+  const full = make(); full.enter(); full.t = 5; clear(full); full.render();
+  const liteStamps = count(w.fctx.log, 'drawImage');
+  const fullStamps = count(full.fctx.log, 'drawImage');
+  assert.ok(liteStamps < fullStamps, `lite 盖章数(${liteStamps})应少于全效(${fullStamps})`);
   // EMA 超阈值自动降档
   const w2 = make();
   w2.enter(); w2.frames = 999; w2.ema = 20;

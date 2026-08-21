@@ -13,23 +13,27 @@
 
 const WORD_FALLBACK = 'InWELL';
 const INK = '#191026'; // 深紫黑：墨团和巨字同色，重叠处天然融为一体
-const FABRIC_BASE = '#F3EFFB';
-// 布纹线色阶：暗 → 亮。每条线按一条慢速正弦在这个色阶上取色，就得到一片宽窄
-// 不一的明暗带（布褶阴影）沿着字缓缓流动。实色交替就够，别上渐变。
-const WEAVE = ['rgba(25, 16, 38, 0.30)', 'rgba(25, 16, 38, 0.14)', '#C4B5FD',
-  '#DDD3F5', '#F3EFFB', '#FFFFFF', '#FFFFFF', '#F3EFFB'];
+const FABRIC_BASE = '#EFEAF7';
+// 布褶用"枕头贴图盖章"：resize 时预渲染一枚高光枕（径向渐变，白心→紫灰边）和
+// 一枚软阴影，每帧只做几十次小 drawImage 盖章——比逐针画线又便宜又立体。
+const PILLOW_LIGHT = '#FFFFFF', PILLOW_EDGE = '#AE9DCB', PILLOW_MID = '#E9E2F5';
 
-const LINES = 46, LINES_LITE = 28; // 布纹线条数（降级档减半）
-const PTS = 64, PTS_LITE = 40;     // 墨团采样点数
-const STEP = 12;                   // px，布纹折线采样步长
+const ROWS = 4, ROWS_LITE = 3;   // 布褶行数：少而大才像抓皱的布，多了像泡泡纸
+const PTS = 96, PTS_LITE = 56;   // 墨团采样点数
 
-const DRIFT_PERIOD = 18, DRIFT_X = 0.30; // 整团横向来回：18s 一个来回，幅度 30% 屏宽
-const BOB_PERIOD = 23, BOB_Y = 0.06;
-const BREATHE_PERIOD = 13, BREATHE = 0.06; // 尺寸呼吸
-// 极坐标谐波 [频率, 幅度, 相位速度, 初相] ×3，叠出不规则又圆润的大墨滴
-const HARM = [3, 0.16, 0.70, 0.0, 5, 0.11, -0.50, 1.3, 7, 0.07, 0.31, 2.1];
-const BULGE = 0.34; // = Σ 幅度，算保守 bbox 用
-const KX = 1.32, KY = 0.92; // 横向拉宽一点，别像个圆
+const DRIFT_PERIOD = 18, DRIFT_X = 0.34; // 整团横向来回：18s 一个来回
+const BOB_PERIOD = 23, BOB_Y = 0.05;
+const BREATHE_PERIOD = 13, BREATHE = 0.07; // 尺寸呼吸
+// 极坐标谐波 [频率, 幅度, 相位速度, 初相]：低频给大起伏、高频给墨边细节，
+// 幅度压低（Σ≈0.27）——上一版 0.34 配超大 R 看着像撕纸，圆润为先
+const HARM = [2, 0.11, 0.42, 0.0, 3, 0.08, -0.33, 1.3, 5, 0.05, 0.51, 2.1, 9, 0.03, -0.74, 0.6];
+const BULGE = 0.27; // = Σ 幅度，算保守 bbox 用
+const KX = 1.18, KY = 1.0;
+// 副瓣（跟在主团斜后方的小墨团）和绕行墨滴：让它像一摊活墨不是一个圆
+const LOBE = { dx: -0.62, dy: 0.40, r: 0.46, seed: 2.4 };
+const DROPS = [ // [角度速度, 轨道半径/R, 滴半径/R, 初相]
+  [0.21, 1.34, 0.085, 0.4], [-0.16, 1.46, 0.055, 2.5], [0.12, 1.28, 0.045, 4.4],
+];
 
 const MOUSE_MAX = 0.06, MOUSE_PULL = 0.12, MOUSE_LERP = 0.06;
 const ENTER_DUR = 1.4, ENTER_FALLBACK_MS = 1200;
@@ -87,7 +91,40 @@ export class IwHeroWord {
     this.h = this.c.clientHeight || 0;
     // DPR 定 1；离屏画布尺寸跟主画布一致，drawImage 才能同坐标对齐
     for (const c of [this.c, this.word, this.fab]) { c.width = this.w; c.height = this.h; }
+    this.makeSprites();
     this.layoutWord();
+  }
+
+  // 预渲染两枚小贴图：高光枕（布褶的鼓包）和软阴影（褶缝）。渐变只在这里建一次，
+  // 每帧全是 drawImage 盖章，不踩"渐变描边贵 6 倍"的坑。
+  makeSprites() {
+    const mk = (w, h, paint) => {
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      paint(c.getContext('2d'), w, h);
+      return c;
+    };
+    // 竖长枕：参考图的布是竖向抓皱的鼓褶，高光偏上、下缘和侧缘压得比较深
+    this.pillow = mk(88, 128, (g, w, h) => {
+      g.translate(w / 2, h / 2); g.scale(w / h, 1);
+      const rg = g.createRadialGradient(0, -h * 0.14, h * 0.04, 0, 0, h / 2);
+      rg.addColorStop(0, PILLOW_LIGHT);
+      rg.addColorStop(0.42, PILLOW_MID);
+      rg.addColorStop(0.78, PILLOW_EDGE);
+      rg.addColorStop(1, 'rgba(174, 157, 203, 0)');
+      g.fillStyle = rg;
+      g.fillRect(-h / 2, -h / 2, h, h);
+    });
+    // 竖褶缝：列与列之间的深色窄条，明暗对比全靠它拉开
+    this.crease = mk(48, 128, (g, w, h) => {
+      g.translate(w / 2, h / 2); g.scale(w / h, 1);
+      const rg = g.createRadialGradient(0, 0, 0, 0, 0, h / 2);
+      rg.addColorStop(0, 'rgba(25, 16, 38, 0.50)');
+      rg.addColorStop(0.7, 'rgba(25, 16, 38, 0.18)');
+      rg.addColorStop(1, 'rgba(25, 16, 38, 0)');
+      g.fillStyle = rg;
+      g.fillRect(-h / 2, -h / 2, h, h);
+    });
   }
 
   // 巨字排版 + fillText：只在 resize / 字体就绪时跑，参数和位图都缓存下来
@@ -95,10 +132,12 @@ export class IwHeroWord {
     if (!this.fontsReady || !this.w || !this.h) return;
     const g = this.wctx;
     g.clearRect(0, 0, this.w, this.h);
+    // noth.in 那种重而挤的字：字距收紧（Chromium 支持 ctx.letterSpacing，不支持就算了）
+    try { g.letterSpacing = '-0.045em'; } catch (e) {}
     g.font = '800 100px Inter, system-ui, sans-serif';
     const probe = g.measureText(this.text).width || 1;
     // 按实测宽度缩放到几乎占满屏宽（≈22vw 的观感），再用高度封顶
-    const size = Math.min((this.w * 0.92 / probe) * 100, this.h * 0.86);
+    const size = Math.min((this.w * 0.94 / probe) * 100, this.h * 0.86);
     g.font = `800 ${size}px Inter, system-ui, sans-serif`;
     g.textAlign = 'center';
     g.textBaseline = 'middle';
@@ -132,26 +171,29 @@ export class IwHeroWord {
   center() {
     const { w, h, t } = this;
     return {
+      // R 比上一版小一大截：原 0.42w 拉宽后整团一屏宽，字全被吞，参考站里
+      // 大部分字形保持黑色、墨只盖住一段——覆盖感靠"扫过"而不是"糊满"
       cx: w / 2 + Math.sin((t / DRIFT_PERIOD) * TAU) * w * DRIFT_X + this.mx + this.enterOffset(),
       cy: h / 2 + Math.sin((t / BOB_PERIOD) * TAU + 1.1) * h * BOB_Y + this.my,
-      R: Math.min(w * 0.42, h * 0.78) * (1 + BREATHE * Math.sin((t / BREATHE_PERIOD) * TAU)),
+      R: Math.min(w * 0.26, h * 0.52) * (1 + BREATHE * Math.sin((t / BREATHE_PERIOD) * TAU)),
     };
   }
 
-  // 极坐标谐波取点 → 过相邻点中点的二次贝塞尔（控制点用采样点本身），闭合平滑
-  traceBlob(ctx, cx, cy, R) {
+  // 极坐标谐波取点 → 过相邻点中点的二次贝塞尔，闭合平滑。seed 移谐波相位，
+  // 主团/副瓣用不同 seed 长得不一样。subpath=true 时不 beginPath（并进同一路径做并集）
+  traceBlob(ctx, cx, cy, R, seed = 0, subpath = false) {
     const n = this.level >= 1 ? PTS_LITE : PTS;
     const { px, py, t } = this;
     for (let i = 0; i < n; i++) {
       const a = (i / n) * TAU;
       let k = 1;
       for (let j = 0; j < HARM.length; j += 4) {
-        k += HARM[j + 1] * Math.sin(HARM[j] * a + t * HARM[j + 2] + HARM[j + 3]);
+        k += HARM[j + 1] * Math.sin(HARM[j] * a + t * HARM[j + 2] + HARM[j + 3] + seed);
       }
       px[i] = cx + Math.cos(a) * R * k * KX;
       py[i] = cy + Math.sin(a) * R * k * KY;
     }
-    ctx.beginPath();
+    if (!subpath) ctx.beginPath();
     ctx.moveTo((px[n - 1] + px[0]) / 2, (py[n - 1] + py[0]) / 2);
     for (let i = 0; i < n; i++) {
       const j = (i + 1) % n;
@@ -160,47 +202,66 @@ export class IwHeroWord {
     ctx.closePath();
   }
 
-  // 布纹层：密集起伏细线 → destination-in 字形 → destination-in 墨团 → 得到 布∩字∩墨团。
-  // 全程只在「墨团 bbox ∩ 字带」这块矩形里做。返回该矩形（主画布按它 blit）。
+  // 整摊墨 = 主团 + 斜后方副瓣 + 几颗绕行墨滴，并进同一条路径一次 fill（非零环绕自然并集）
+  traceInk(ctx, cx, cy, R) {
+    this.traceBlob(ctx, cx, cy, R);
+    this.traceBlob(ctx, cx + R * LOBE.dx, cy + R * LOBE.dy, R * LOBE.r, LOBE.seed, true);
+    for (const [spd, orbit, dr, ph] of DROPS) {
+      const a = this.t * spd * TAU * 0.1 + ph;
+      ctx.moveTo(cx + Math.cos(a) * R * orbit * KX + R * dr, cy + Math.sin(a) * R * orbit * KY);
+      ctx.arc(cx + Math.cos(a) * R * orbit * KX, cy + Math.sin(a) * R * orbit * KY, R * dr, 0, TAU);
+    }
+  }
+
+  // 布褶层：底色 + 褶缝阴影 + 交错的高光枕盖章（鼓胀布褶）→ destination-in 字形
+  // → destination-in 整摊墨 → 得到 布∩字∩墨。全程只在「墨 bbox ∩ 字带」矩形里做。
   drawFabric(cx, cy, R) {
     if (!this.wordReady) return null;
-    const reach = R * (1 + BULGE);
+    const reach = R * (1 + BULGE) * 1.55; // ×1.55 把副瓣和墨滴也罩进 bbox
     const x0 = Math.max(0, Math.floor(cx - reach * KX));
     const x1 = Math.min(this.w, Math.ceil(cx + reach * KX));
     const y0 = Math.max(this.bandTop, Math.floor(cy - reach * KY));
     const y1 = Math.min(this.bandBottom, Math.ceil(cy + reach * KY));
-    if (x1 - x0 < 1 || y1 - y0 < 1) return null; // 墨团还在屏外 / 没盖到字带
+    if (x1 - x0 < 1 || y1 - y0 < 1) return null; // 墨还在屏外 / 没盖到字带
     const g = this.fctx, bw = x1 - x0, bh = y1 - y0;
 
     g.clearRect(x0, y0, bw, bh);
-    g.fillStyle = FABRIC_BASE; // 打底再铺线：只靠线的话缝隙占比太大，整块会发黑
+    g.fillStyle = FABRIC_BASE;
     g.fillRect(x0, y0, bw, bh);
 
-    const n = this.level >= 1 ? LINES_LITE : LINES;
-    const gap = (this.bandBottom - this.bandTop) / n;
-    g.lineWidth = 1; // 红线：>1 掉出 hairline 快路径
-    for (let i = 0; i < n; i++) {
-      const base = this.bandTop + gap * (i + 0.5);
-      if (base < y0 - gap || base > y1 + gap) continue;
-      // 明暗带：一条慢正弦在色阶上取色，带子沿字缓缓下移 = 布褶在动
-      const shade = (Math.sin(i * 0.42 - this.t * 0.5) + 1) * 0.5;
-      g.strokeStyle = WEAVE[Math.min(WEAVE.length - 1, (shade * WEAVE.length) | 0)];
-      g.beginPath();
-      // 双频正弦 + 慢速横向流动；相邻线相位只差一点点，整片像一块布在起伏
-      for (let x = x0; x < x1 + STEP; x += STEP) {
-        const xx = x > x1 ? x1 : x;
-        const y = base
-          + Math.sin(xx * 0.0080 + this.t * 0.55 + i * 0.16) * gap * 1.7
-          + Math.sin(xx * 0.0260 - this.t * 0.90 + i * 0.10) * gap * 0.7;
-        xx === x0 ? g.moveTo(xx, y) : g.lineTo(xx, y);
+    // 交错网格盖章。行内错半格像叠起来的布卷；每枚章各自慢速squash/摆动=布在蠕动
+    const rows = this.level >= 1 ? ROWS_LITE : ROWS;
+    const band = this.bandBottom - this.bandTop;
+    const rowH = band / rows;
+    const colW = rowH * 0.9; // 列距略小于行高：竖长枕横向紧挨（枕宽 1.9×colW 有富余重叠）
+    const t = this.t;
+    // 章心在这个椭圆外的直接跳过——反正会被墨遮罩吃掉，画了也白画。
+    // 椭圆取主团+谐波最大外扩再放一点余量，副瓣/墨滴在主团近旁也罩得住。
+    const ex = R * KX * (1 + BULGE) * 1.25, ey = R * KY * (1 + BULGE) * 1.25;
+    for (let r = -1; r <= rows; r++) {
+      const yBase = this.bandTop + rowH * (r + 0.5);
+      if (yBase < y0 - rowH || yBase > y1 + rowH) continue;
+      const stag = (r % 2) * colW * 0.5;
+      const c0 = Math.floor((x0 - colW * 2 - stag) / colW), c1 = Math.ceil((x1 + colW * 2 - stag) / colW);
+      for (let c = c0; c <= c1; c++) {
+        const seed = r * 37.7 + c * 11.3;
+        const x = c * colW + stag + Math.sin(seed * 3.1) * colW * 0.22;
+        const y = yBase + Math.sin(seed * 5.7) * rowH * 0.18;
+        const dx = (x - cx) / ex, dy = (y - cy) / ey;
+        if (dx * dx + dy * dy > 1) continue;
+        const sq = 1 + 0.14 * Math.sin(t * 0.4 + seed);              // 呼吸 squash
+        const vary = 1 + 0.30 * Math.sin(seed * 7.9);                // 每枕尺寸差异拉大
+        const pw = colW * 1.9 * vary / sq, ph = rowH * 1.6 * vary * sq;
+        // 先竖褶缝再高光枕：缝垫在枕的右侧缘，列与列之间就有了深沟
+        g.drawImage(this.crease, x + pw * 0.30, y - ph * 0.55, pw * 0.55, ph * 1.1);
+        g.drawImage(this.pillow, x - pw / 2, y - ph / 2, pw, ph);
       }
-      g.stroke();
     }
 
-    // 两次遮罩都在 destination-in 下：先只留字形，再只留墨团内部
+    // 两次遮罩都在 destination-in 下：先只留字形，再只留整摊墨内部
     g.globalCompositeOperation = 'destination-in';
     g.drawImage(this.word, x0, y0, bw, bh, x0, y0, bw, bh);
-    this.traceBlob(g, cx, cy, R);
+    this.traceInk(g, cx, cy, R);
     g.fillStyle = '#000'; // destination-in 只看 alpha，颜色无所谓
     g.fill();
     g.globalCompositeOperation = 'source-over';
@@ -212,7 +273,7 @@ export class IwHeroWord {
     if (!w || !h) return;
     const { cx, cy, R } = this.center();
     ctx.clearRect(0, 0, w, h);
-    this.traceBlob(ctx, cx, cy, R);
+    this.traceInk(ctx, cx, cy, R);
     ctx.fillStyle = INK;
     ctx.fill();
     if (this.wordReady) {
