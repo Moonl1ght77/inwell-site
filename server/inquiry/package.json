@@ -1,0 +1,16 @@
+{
+  "name": "inwell-inquiry",
+  "version": "1.0.0",
+  "description": "InWELL 询盘邮件接口",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "nodemailer": "^6.9.16"
+  }
+}

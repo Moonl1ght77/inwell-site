@@ -1,0 +1,19 @@
+# 部署时把下面两处 example.com / www.example.com 换成真实域名，再放到服务器的 /etc/caddy/Caddyfile
+
+example.com, www.example.com {
+	encode gzip zstd
+
+	# /api/* 优先反代到询盘接口，其余走静态文件——handle 块互斥（switch 语义），
+	# 顺序无所谓，但必须用 handle 分组，否则 file_server 会抢在 reverse_proxy 前面处理 /api/* 请求。
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8787
+	}
+
+	handle {
+		root * /var/www/inwell/dist
+		file_server
+	}
+
+	header /fonts/* Cache-Control "public, max-age=31536000, immutable"
+	header /img/* Cache-Control "public, max-age=2592000"
+}
