@@ -6,8 +6,6 @@ const { lang = 'en' } = Astro.props;
 ---
 
 <section class="iw-hero">
-  <canvas class="iw-hero-canvas" data-iw-fabric data-iw-fabric-interactive aria-hidden="true"></canvas>
-
   {site.heroVideo && (
     <div class="iw-hero-video-wrap" aria-hidden="true">
       <video
@@ -25,76 +23,81 @@ const { lang = 'en' } = Astro.props;
     </div>
   )}
 
-  <div class="iw-hero-inner iw-container">
-    <p class="iw-kicker" data-iw-hero="kicker">{t(lang, 'hero.kicker')}</p>
-
-    <h1 class="iw-hero-title">
-      <span class="iw-hero-line"><span class="iw-hero-line-inner" data-iw-hero="line1">{t(lang, 'hero.title1')}</span></span>
-      <span class="iw-hero-line"><span class="iw-hero-line-inner iw-hero-title-accent" data-iw-hero="line2">{t(lang, 'hero.title2')}</span></span>
-    </h1>
-
-    <p class="iw-hero-subtitle" data-iw-hero="subtitle">{t(lang, 'hero.subtitle')}</p>
-
+  <div class="iw-hero-top iw-container">
+    <p class="iw-hero-eyebrow" data-iw-hero="eyebrow">{t(lang, 'hero.kicker')}</p>
+    <p class="iw-hero-lede" data-iw-hero="lede">{t(lang, 'hero.subtitle')}</p>
     <div class="iw-hero-actions" data-iw-hero="actions">
-      <a class="iw-btn" href={localePath(lang, '/fabrics')}>{t(lang, 'hero.exploreCta')}</a>
-      <a class="iw-btn iw-btn--ghost" href={localePath(lang, '/contact')}>{t(lang, 'hero.quoteCta')}</a>
+      <a class="iw-btn" href={localePath(lang, '/contact')}>{t(lang, 'hero.quoteCta')}</a>
+      <a class="iw-btn iw-btn--ghost" href={localePath(lang, '/fabrics')}>{t(lang, 'hero.exploreCta')}</a>
     </div>
   </div>
 
-  <div class="iw-hero-scroll" aria-hidden="true">
-    <span class="iw-hero-scroll-line"></span>
-    <svg width="14" height="8" viewBox="0 0 14 8" fill="none">
-      <path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-    </svg>
+  <div class="iw-hero-word" data-iw-hero="word">
+    <canvas class="iw-hero-word-canvas" data-iw-hero-word={site.brand} aria-hidden="true"></canvas>
+    {/* JS 挂了/被拦了就是这个纯文字巨字兜底（同排版），canvas 起来后 JS 把它视觉隐藏
+        但留在无障碍树里——canvas 是 aria-hidden，页面的 h1 只能靠它。 */}
+    <h1 class="iw-hero-word-fallback">{site.brand}</h1>
+  </div>
+
+  <div class="iw-hero-foot iw-container">
+    <p class="iw-hero-tagline" data-iw-hero="tagline">{t(lang, 'hero.tagline')}</p>
   </div>
 </section>
 
 <script>
   import gsap from 'gsap';
+  import { initHeroWord } from '../scripts/hero-word.js';
 
   const hero = document.querySelector('.iw-hero');
-  if (hero && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const kicker = hero.querySelector('[data-iw-hero="kicker"]');
-    const line1 = hero.querySelector('[data-iw-hero="line1"]');
-    const line2 = hero.querySelector('[data-iw-hero="line2"]');
-    const subtitle = hero.querySelector('[data-iw-hero="subtitle"]');
-    const actions = hero.querySelector('[data-iw-hero="actions"]');
+  if (hero) {
+    // 先起 canvas：这行抛错/返回 null 的话下面的 gsap.set 都不会执行，
+    // h1 巨字兜底原样显示，不会出现"字被藏了 canvas 又没画"的黑屏。
+    const word = initHeroWord();
 
-    // JS sets the hidden starting state right before playing — if this script
-    // never runs (JS disabled/blocked), the CSS default (fully visible) stands.
-    gsap.set([kicker, subtitle, actions], { opacity: 0, y: 24 });
-    gsap.set([line1, line2], { yPercent: 100 });
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const q = (n) => hero.querySelector(`[data-iw-hero="${n}"]`);
+      const [eyebrow, lede, actions, wordBox, tagline] =
+        ['eyebrow', 'lede', 'actions', 'word', 'tagline'].map(q);
 
-    // 等 Loader.astro 揭幕完再播（自定义事件 iw:loaded）；800ms 内没收到就直接播
-    // ——loader 被跳过（二次访问 / reduced-motion 已在 Loader 里判过一次会立即派发
-    // 事件）或 Loader 组件本身出错时的兜底，避免 Hero 卡着不动。
-    let played = false;
-    function playHeroIntro() {
-      if (played) return;
-      played = true;
-      gsap.timeline()
-        .to(kicker, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' })
-        .to([line1, line2], { yPercent: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out' }, '-=0.4')
-        .to(subtitle, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, '-=0.45')
-        .to(actions, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, '-=0.35');
+      // 隐藏起始态由 JS 现设：脚本没跑（JS 禁用/被拦）时 CSS 默认就是全显示。
+      gsap.set([eyebrow, lede, actions, tagline], { opacity: 0, y: 24 });
+      gsap.set(wordBox, { opacity: 0, scaleY: 0.92, transformOrigin: '50% 60%' });
+
+      // 等 Loader.astro 揭幕完再播（iw:loaded）；800ms 内没收到就直接播——loader 被
+      // 跳过或组件出错时的兜底，避免 Hero 卡着不动。
+      let played = false;
+      function playHeroIntro() {
+        if (played) return;
+        played = true;
+        gsap.timeline()
+          .to(eyebrow, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' })
+          .to(lede, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, '-=0.45')
+          .to(actions, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, '-=0.4')
+          // 巨字整体展开的同时喊墨团从屏外左侧滑进来
+          .to(wordBox, {
+            opacity: 1, scaleY: 1, duration: 0.9, ease: 'power3.out',
+            onStart: () => word?.enter(),
+          }, '-=0.35')
+          .to(tagline, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, '-=0.5');
+      }
+      window.addEventListener('iw:loaded', playHeroIntro, { once: true });
+      setTimeout(playHeroIntro, 800);
     }
-    window.addEventListener('iw:loaded', playHeroIntro, { once: true });
-    setTimeout(playHeroIntro, 800);
   }
 </script>
 
 <style>
   .iw-hero {
-    position: relative;
-    min-height: 100svh;
+    /* 头部是 sticky，会占掉 76px 版面高度，减掉才刚好一屏不溢出 */
+    min-height: calc(100svh - 76px);
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    position: relative;
     overflow: hidden;
     background: radial-gradient(circle at 70% 30%, var(--iw-purple-100), #fff 60%);
   }
 
-  /* 第二层紫色光晕：叠在上面那条静态径向渐变之上，20s 一圈缓慢位移+缩放。
-     ::before 是 .iw-hero 的第一个子层，所以画在 canvas 织物和文字（z-index:1）下面。 */
+  /* 第二层紫色光晕：在墨团下面，很淡，20s 一圈缓慢位移+缩放 */
   .iw-hero::before {
     content: '';
     position: absolute;
@@ -109,27 +112,7 @@ const { lang = 'en' } = Astro.props;
     50% { transform: translate3d(7%, -5%, 0) scale(1.15); }
   }
 
-  .iw-hero-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .iw-hero-canvas {
-      display: none;
-    }
-
-    .iw-hero::before {
-      animation: none;
-    }
-  }
-
-  /* 视频位预留：site.json 的 heroVideo 填了路径才会渲染，铺在 canvas 之上、
-     文字内容之下（DOM 顺序在 canvas 后、.iw-hero-inner 前，配合各自的
-     position/z-index 得到这个叠放关系）。 */
+  /* 视频位预留：site.json 的 heroVideo 填了路径才渲染，垫在墨团层下面 */
   .iw-hero-video-wrap {
     position: absolute;
     inset: 0;
@@ -147,87 +130,103 @@ const { lang = 'en' } = Astro.props;
     background: linear-gradient(100deg, #fff 0%, rgba(255, 255, 255, 0.7) 32%, rgba(255, 255, 255, 0) 68%);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .iw-hero-video-wrap {
-      display: none;
-    }
-  }
-
-  .iw-hero-inner {
+  .iw-hero-top,
+  .iw-hero-foot {
     position: relative;
     z-index: 1;
-    max-width: 720px;
-    padding-top: var(--iw-pad);
-    padding-bottom: var(--iw-pad);
+    width: 100%;
+    padding-left: var(--iw-gutter);
+    padding-right: var(--iw-gutter);
   }
 
-  .iw-hero-title {
-    margin: 20px 0 0;
-    font-size: clamp(44px, 7vw, 92px);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -1.5px;
+  .iw-hero-top {
+    padding-top: clamp(28px, 6vh, 64px);
   }
 
-  .iw-hero-line {
-    display: block;
-    overflow: hidden;
+  .iw-hero-eyebrow {
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--iw-ink);
   }
 
-  .iw-hero-line-inner {
-    display: block;
-  }
-
-  .iw-hero-title-accent {
-    background: linear-gradient(90deg, var(--iw-purple), var(--iw-purple-300));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .iw-hero-subtitle {
-    margin: 28px 0 0;
-    max-width: 520px;
+  .iw-hero-lede {
+    margin: 10px 0 0;
+    max-width: 34ch;
+    font-size: 15px;
+    line-height: 1.55;
     color: var(--iw-gray-600);
-    font-size: 18px;
-    line-height: 1.6;
   }
 
   .iw-hero-actions {
     display: flex;
-    align-items: center;
     flex-wrap: wrap;
-    gap: 16px;
-    margin-top: 40px;
-  }
-
-  .iw-hero-scroll {
-    position: absolute;
-    z-index: 1;
-    bottom: 32px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 8px;
-    color: var(--iw-gray-600);
-    animation: iw-hero-scroll-bounce 2s ease-in-out infinite;
+    gap: 12px;
+    margin-top: 22px;
   }
 
-  .iw-hero-scroll-line {
+  .iw-hero-actions .iw-btn {
+    padding: 11px 26px;
+    font-size: 15px;
+  }
+
+  /* 巨字区：占中屏，canvas 铺满它 */
+  .iw-hero-word {
+    position: relative;
+    z-index: 1;
+    /* flex:1 吃掉上下小字之外的全部高度（常规视口下就是约 72svh）；
+       min-height 只在超矮视口兜底，别写死 72svh——写死会把底部标语顶出首屏 */
+    flex: 1 1 auto;
+    min-height: min(38svh, 52vw);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .iw-hero-word-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .iw-hero-word-fallback {
+    margin: 0;
+    font-size: 22vw;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: #191026;
+    white-space: nowrap;
+  }
+
+  /* canvas 起来后给 h1 加的类：视觉隐藏但仍在无障碍树和 DOM 里 */
+  .iw-hero-word-fallback--off {
+    position: absolute;
     width: 1px;
-    height: 40px;
-    background: var(--iw-gray-200);
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
-  @keyframes iw-hero-scroll-bounce {
-    0%, 100% { transform: translate(-50%, 0); }
-    50% { transform: translate(-50%, 8px); }
+  .iw-hero-foot {
+    padding-bottom: clamp(20px, 4vh, 40px);
+  }
+
+  .iw-hero-tagline {
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--iw-gray-600);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .iw-hero-scroll {
+    .iw-hero::before {
       animation: none;
     }
   }
