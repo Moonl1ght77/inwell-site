@@ -60,7 +60,7 @@ const countries = ['Bangladesh', 'India', 'Pakistan', 'Sri Lanka', 'Vietnam', 'C
     <div class="iw-card iw-contact-card" data-iw-reveal data-iw-delay="1">
       <div class="iw-contact-selected">
         <p class="iw-contact-selected-title">{t(lang, 'contact.selected')}</p>
-        <div data-iw-inquiry-render data-empty-text={t(lang, 'contact.emptyList')}></div>
+        <div data-iw-inquiry-render data-empty-text={t(lang, 'contact.emptyList')} data-remove-label={t(lang, 'contact.remove')}></div>
       </div>
 
       <form class="iw-contact-form" data-iw-inquiry-form method="post" action="/api/inquiry">
@@ -105,6 +105,7 @@ const countries = ['Bangladesh', 'India', 'Pakistan', 'Sri Lanka', 'Vietnam', 'C
         data-iw-form-msg
         data-ok-text={t(lang, 'contact.sent')}
         data-fail-text={t(lang, 'contact.failed')}
+        data-too-many-text={t(lang, 'contact.tooMany')}
         hidden
       >
       </div>

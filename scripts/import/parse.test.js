@@ -27,3 +27,12 @@ test('missing required field throws with row id', () => {
 test('unknown category throws', () => {
   assert.throws(() => rowToProduct({ ...row, '分类': '不存在' }), /未知分类/);
 });
+
+test('货号为数字（Excel 数字单元格）能正常解析', () => {
+  const p = rowToProduct({ ...row, '货号': 8021 });
+  assert.equal(p.handle, '8021');
+});
+
+test('功能标签不在白名单内报错', () => {
+  assert.throws(() => rowToProduct({ ...row, '功能标签': '速干,超能力' }), /IW-8021/);
+});

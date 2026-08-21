@@ -4,8 +4,13 @@ import '../styles/base.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Whatsapp from '../components/Whatsapp.astro';
+import { localePath } from '../i18n/t.js';
 
 const { lang = 'en', title, description = '', path = '/' } = Astro.props;
+
+// path 是不带语言前缀的相对路径（Header.astro 里也这么用），localePath 拼出各语言版本的完整路径。
+const LOCALES = ['en', 'zh', 'bn'];
+const canonicalUrl = new URL(localePath(lang, path), Astro.site);
 ---
 
 <html lang={lang}>
@@ -16,6 +21,12 @@ const { lang = 'en', title, description = '', path = '/' } = Astro.props;
     <meta property="og:title" content={`${title} — InWELL`} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <link rel="canonical" href={canonicalUrl} />
+    {LOCALES.map((l) => (
+      <link rel="alternate" hreflang={l} href={new URL(localePath(l, path), Astro.site)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={new URL(path, Astro.site)} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />

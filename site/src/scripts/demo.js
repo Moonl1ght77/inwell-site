@@ -1,5 +1,8 @@
-const PLAYLIST = ['/', '/technology', '/fabrics', '/about'];
+const BASE_PLAYLIST = ['/', '/technology', '/fabrics', '/about'];
 const KEY = 'iw-demo';
+// 跟 i18n/t.js 的 localePath 同逻辑，本地复制一份（demo.js 没有 node:test 直接跑的
+// 顾虑，但保持跟 inquiry.js 一致的零依赖风格，不为一行函数新增 import）。
+const localePath = (lang, path) => (lang === 'en' ? path : `/${lang}${path}`);
 
 export function initDemo() {
   const q = new URLSearchParams(location.search);
@@ -7,10 +10,13 @@ export function initDemo() {
   if (q.get('demo') === '0') sessionStorage.removeItem(KEY);
   if (sessionStorage.getItem(KEY) !== '1') return;
 
+  const lang = document.documentElement.lang || 'en';
+  const PLAYLIST = BASE_PLAYLIST.map((p) => localePath(lang, p));
+
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       sessionStorage.removeItem(KEY);
-      location.href = '/';
+      location.href = localePath(lang, '/');
     }
   });
 

@@ -5,7 +5,9 @@ import sharp from 'sharp';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { rowToProduct, CATEGORIES } from './parse.js';
+import { rowToProduct, CATEGORIES, cellText } from './parse.js';
+
+const HANDLE_RE = /^[a-z0-9-]+$/;
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = path.resolve(__dirname, '../..');
@@ -34,7 +36,7 @@ async function readProductRows(xlsxPath) {
     if (rowNumber === 1) return; // 表头
     const obj = {};
     for (let i = 1; i < headers.length; i++) {
-      if (headers[i]) obj[headers[i]] = row.getCell(i).value;
+      if (headers[i]) obj[headers[i]] = cellText(row.getCell(i).value);
     }
     if (!String(obj['货号'] || '').trim()) return; // 空行跳过
     rows.push({ rowNumber, obj });
@@ -52,7 +54,7 @@ async function findImageFile(imgFolder, filename) {
   }
 }
 
-async function buildImages(handle, sourceImages, imgFolder, imgOutDir) {
+async function buildImages(handle, sourceImages, imgFolder, imgOutDir, rowNumber, errors) {
   const images = [];
   const imagesLarge = [];
   let n = 0;
@@ -63,12 +65,18 @@ async function buildImages(handle, sourceImages, imgFolder, imgOutDir) {
       continue;
     }
     n += 1;
-    const out640 = path.join(imgOutDir, `${handle}-${n}-640.webp`);
-    const out1600 = path.join(imgOutDir, `${handle}-${n}-1600.webp`);
-    await sharp(srcPath).resize({ width: 640, withoutEnlargement: true }).webp({ quality: 82 }).toFile(out640);
-    await sharp(srcPath).resize({ width: 1600, withoutEnlargement: true }).webp().toFile(out1600);
-    images.push(`/img/products/${handle}-${n}-640.webp`);
-    imagesLarge.push(`/img/products/${handle}-${n}-1600.webp`);
+    // 单张坏图（损坏/非法格式导致 sharp 抛错）不该拖垮整批导入——记错误继续下一张。
+    try {
+      const out640 = path.join(imgOutDir, `${handle}-${n}-640.webp`);
+      const out1600 = path.join(imgOutDir, `${handle}-${n}-1600.webp`);
+      await sharp(srcPath).resize({ width: 640, withoutEnlargement: true }).webp({ quality: 82 }).toFile(out640);
+      await sharp(srcPath).resize({ width: 1600, withoutEnlargement: true }).webp().toFile(out1600);
+      images.push(`/img/products/${handle}-${n}-640.webp`);
+      imagesLarge.push(`/img/products/${handle}-${n}-1600.webp`);
+    } catch (err) {
+      console.log(`⚠ ${handle}: 图片处理失败 ${filename} — ${err.message}`);
+      errors.push({ rowNumber, id: handle, message: `图片处理失败 ${filename}: ${err.message}` });
+    }
   }
   return { images, imagesLarge };
 }
@@ -89,6 +97,7 @@ async function main() {
   const rows = await readProductRows(xlsxPath);
   const errors = [];
   const products = [];
+  const seenHandles = new Set();
 
   for (const { rowNumber, obj } of rows) {
     let product;
@@ -98,8 +107,19 @@ async function main() {
       errors.push({ rowNumber, id: obj['货号'], message: err.message });
       continue;
     }
+
+    if (!HANDLE_RE.test(product.handle)) {
+      errors.push({ rowNumber, id: product.handle, message: `货号「${product.handle}」含非法字符，只能用小写字母、数字和连字符` });
+      continue;
+    }
+    if (seenHandles.has(product.handle)) {
+      errors.push({ rowNumber, id: product.handle, message: `货号「${product.handle}」重复` });
+      continue;
+    }
+    seenHandles.add(product.handle);
+
     const { sourceImages, ...rest } = product;
-    const { images, imagesLarge } = await buildImages(product.handle, sourceImages, imgFolder, imgOutDir);
+    const { images, imagesLarge } = await buildImages(product.handle, sourceImages, imgFolder, imgOutDir, rowNumber, errors);
     const finalProduct = { ...rest, images, imagesLarge };
     products.push(finalProduct);
     console.log(`✓ ${product.handle} (${images.length} images)`);

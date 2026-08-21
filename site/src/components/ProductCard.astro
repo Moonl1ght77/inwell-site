@@ -3,7 +3,7 @@ import { t, localePath } from '../i18n/t.js';
 
 const { product, lang = 'en' } = Astro.props;
 
-const name = lang === 'zh' ? product.nameZh : product.nameEn;
+const name = lang === 'zh' ? (product.nameZh || product.nameEn) : product.nameEn;
 const chips = product.functions.slice(0, 3);
 
 // Woven-texture placeholder for products without a real photo yet. Same

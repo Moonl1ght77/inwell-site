@@ -20,6 +20,10 @@
 #      sudo mkdir -p /var/www/inwell/dist /opt/inwell-inquiry
 #      sudo chown -R "$USER":"$USER" /var/www/inwell /opt/inwell-inquiry
 #
+#    询盘日志文件要预先建好并属主给 www-data（服务用 www-data 跑，见下面第 6 步 systemd unit），
+#    不然服务起来后第一次写日志会因为没权限创建文件而报错：
+#      sudo touch /opt/inwell-inquiry/inquiries.log && sudo chown www-data:www-data /opt/inwell-inquiry/inquiries.log
+#
 # 4. 放 Caddyfile（先把 deploy/Caddyfile 里的 example.com 换成真实域名）：
 #      sudo cp deploy/Caddyfile /etc/caddy/Caddyfile
 #      sudo systemctl reload caddy
@@ -57,12 +61,23 @@ SSH_OPTS=(-i "$PEM" -o StrictHostKeyChecking=accept-new)
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
+# rsync -e 吃的是一整条会被 /bin/sh -c 重新解析的字符串，直接 "${SSH_OPTS[*]}" 拼接
+# 在 pem 路径带空格时会被错误拆词导致连不上；用 printf %q 逐个元素转义再拼接。
+ssh_cmd_str() {
+  local out="ssh"
+  local opt
+  for opt in "${SSH_OPTS[@]}"; do
+    out+=" $(printf '%q' "$opt")"
+  done
+  printf '%s' "$out"
+}
+
 # 同步一个目录到远端；rsync 不在就退化用 scp -r（scp 不支持增量/排除，慢一点但能用）。
 sync_dir() {
   local src="$1" dst="$2" extra_args="$3"
   if command -v rsync >/dev/null 2>&1; then
     # shellcheck disable=SC2086
-    rsync -avz -e "ssh ${SSH_OPTS[*]}" $extra_args "$src" "$TARGET:$dst"
+    rsync -avz -e "$(ssh_cmd_str)" $extra_args "$src" "$TARGET:$dst"
   else
     echo "未装 rsync，退化用 scp -r（不支持 --delete/--exclude，node_modules 较大会慢）"
     scp -r "${SSH_OPTS[@]}" "$src" "$TARGET:$dst"
@@ -79,6 +94,9 @@ echo "==> 同步询盘接口代码到 /opt/inwell-inquiry（排除 node_modules 
 sync_dir "$ROOT_DIR/server/inquiry/" "/opt/inwell-inquiry" "--exclude=node_modules --exclude=.env"
 
 echo "==> 远端安装依赖并重启服务"
+# sudo systemctl restart 需要免密权限（服务器上把这条命令加进 /etc/sudoers.d 走 NOPASSWD），
+# 否则这里非交互 ssh 拿不到 tty 输密码，这一步会卡住/失败——退化方案是本命令改成不 sudo，
+# 部署时手动跳到服务器上敲一次 `sudo systemctl restart inwell-inquiry` 输密码。
 ssh "${SSH_OPTS[@]}" "$TARGET" "cd /opt/inwell-inquiry && npm i --omit=dev && sudo systemctl restart inwell-inquiry"
 
 echo "==> 部署完成"

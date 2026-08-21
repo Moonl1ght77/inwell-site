@@ -35,7 +35,7 @@ export function removeItem(l, handle) {
   return l.filter((i) => i.handle !== handle);
 }
 
-function buildRow(item) {
+function buildRow(item, removeLabel) {
   const row = document.createElement('div');
   row.className = 'iw-inquiry-row';
   row.setAttribute('data-iw-inquiry-row', '');
@@ -65,7 +65,7 @@ function buildRow(item) {
   rm.className = 'iw-inquiry-remove';
   rm.setAttribute('data-iw-remove-inquiry', '');
   rm.dataset.handle = item.handle;
-  rm.setAttribute('aria-label', 'Remove');
+  rm.setAttribute('aria-label', removeLabel || 'Remove');
   rm.textContent = '×';
   row.appendChild(rm);
 
@@ -82,12 +82,19 @@ function render(box) {
     box.appendChild(p);
     return;
   }
-  items.forEach((item) => box.appendChild(buildRow(item)));
+  items.forEach((item) => box.appendChild(buildRow(item, box.dataset.removeLabel)));
 }
 
 function renderEmptyIfNeeded() {
   const box = document.querySelector('[data-iw-inquiry-render]');
   if (box && list().length === 0) render(box);
+}
+
+// 提交成功后清空询盘清单：localStorage 清空 + 徽标更新（save 里已带）+ 联系页清单重渲染。
+function clearInquiryList() {
+  save([]);
+  const box = document.querySelector('[data-iw-inquiry-render]');
+  if (box) render(box);
 }
 
 function fillProducts(form) {
@@ -99,7 +106,8 @@ function showMsg(form, kind) {
   const msg = document.querySelector('[data-iw-form-msg]');
   if (!msg) return;
   msg.hidden = false;
-  msg.textContent = kind === 'ok' ? msg.dataset.okText || '' : msg.dataset.failText || '';
+  const textByKind = { ok: msg.dataset.okText, tooMany: msg.dataset.tooManyText, fail: msg.dataset.failText };
+  msg.textContent = textByKind[kind] || msg.dataset.failText || '';
   msg.classList.toggle('iw-contact-msg--error', kind !== 'ok');
 }
 
@@ -133,12 +141,42 @@ export function initInquiry() {
   if (form) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (form.querySelector('.iw-hp')?.value) return; // 蜜罐命中，静默丢弃，不弹成功提示
+
+      if (form.querySelector('.iw-hp')?.value) {
+        // 蜜罐命中：服务端也是原地假装成功、不处理；前端不发请求但照样给"成功"反馈，
+        // 免得浏览器自动填充误触这个隐藏字段时，用户以为点了提交没反应。
+        showMsg(form, 'ok');
+        form.reset();
+        return;
+      }
+
       fillProducts(form);
-      // 阶段 7 接真接口；演示期本地打印 + 显示成功提示
-      console.log('[inquiry payload]', Object.fromEntries(new FormData(form)));
-      showMsg(form, 'ok');
-      form.reset();
+      const payload = new FormData(form);
+      const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+
+      fetch(form.action, { method: 'POST', body: new URLSearchParams(payload) })
+        .then((res) => {
+          if (res.ok) {
+            showMsg(form, 'ok');
+            form.reset();
+            clearInquiryList();
+          } else if (res.status === 429) {
+            showMsg(form, 'tooMany');
+          } else {
+            throw new Error('request_failed');
+          }
+        })
+        .catch(() => {
+          // 本地 dev 没起询盘接口是预期情况（阶段 7 部署后才有）：照旧打印 payload 演示 + 显示成功词条。
+          // 线上真失败才显示失败词条。
+          if (isLocal) {
+            console.log('[inquiry payload]', Object.fromEntries(payload));
+            showMsg(form, 'ok');
+            form.reset();
+          } else {
+            showMsg(form, 'fail');
+          }
+        });
     });
   }
 }

@@ -12,7 +12,8 @@ const LOG_PATH = path.join(__dirname, 'inquiries.log');
 
 const MAX_BODY_BYTES = 64 * 1024;
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
-const RATE_LIMIT_MAX = 5;
+// 40（原 5）——展馆/办公室常见的共享出口 IP 场景下，5 次/10 分钟太容易被多个访客一起误杀。
+export const RATE_LIMIT_MAX = 40;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const rateLimitMap = new Map();
@@ -29,7 +30,11 @@ export function validate(fields) {
 
 // 每 IP 每 10 分钟最多 RATE_LIMIT_MAX 次；过窗口自动重置。
 // 会 mutate map（记一次命中），调用一次即算一次请求。
+// 顺手清理过期条目，防止 map 常驻进程里无界增长（每个不同 IP 一条记录）。
 export function isRateLimited(map, ip, now = Date.now()) {
+  for (const [key, rec] of map) {
+    if (now - rec.start > RATE_LIMIT_WINDOW_MS) map.delete(key);
+  }
   const rec = map.get(ip);
   if (!rec || now - rec.start > RATE_LIMIT_WINDOW_MS) {
     map.set(ip, { start: now, count: 1 });
@@ -65,9 +70,14 @@ function readBody(req, maxBytes) {
   });
 }
 
+// 写盘失败（磁盘满/权限问题）不该拖垮发信——只记一条错误日志，照常往下走。
 function logInquiry(ip, fields) {
-  const line = JSON.stringify({ time: new Date().toISOString(), ip, fields });
-  appendFileSync(LOG_PATH, line + '\n');
+  try {
+    const line = JSON.stringify({ time: new Date().toISOString(), ip, fields });
+    appendFileSync(LOG_PATH, line + '\n');
+  } catch (err) {
+    console.error('[inquiry] log write failed:', err.message);
+  }
 }
 
 async function sendInquiryMail(fields) {
@@ -85,6 +95,7 @@ async function sendInquiryMail(fields) {
   await transporter.sendMail({
     from: process.env.SMTP_USER,
     to: process.env.MAIL_TO,
+    replyTo: fields.email,
     subject,
     text,
   });

@@ -7,7 +7,7 @@ import ProductCard from '../components/ProductCard.astro';
 
 const { product, lang = 'en' } = Astro.props;
 
-const name = lang === 'zh' ? product.nameZh : product.nameEn;
+const name = lang === 'zh' ? (product.nameZh || product.nameEn) : product.nameEn;
 
 // key = 中文类名，与 FabricsList.astro 的 15 分类表一致（该表未导出为共享模块，
 // 沿用现有惯例本地复制一份 —— Categories.astro/FabricsList.astro 各自也都有一份）。

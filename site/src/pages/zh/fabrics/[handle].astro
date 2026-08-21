@@ -13,7 +13,7 @@ const { product } = Astro.props;
 <Base
   lang="zh"
   path={`/fabrics/${product.handle}`}
-  title={product.nameZh}
+  title={product.nameZh || product.nameEn}
   description={product.descriptionEn}
 >
   <ProductDetail product={product} lang="zh" />
