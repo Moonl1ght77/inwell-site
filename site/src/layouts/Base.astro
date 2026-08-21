@@ -13,6 +13,9 @@ const { lang = 'en', title, description = '', path = '/' } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta property="og:title" content={`${title} — InWELL`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
@@ -20,7 +23,9 @@ const { lang = 'en', title, description = '', path = '/' } = Astro.props;
   </head>
   <body>
     <Header lang={lang} path={path} />
-    <slot />
+    <main>
+      <slot />
+    </main>
     <Footer lang={lang} />
     <Whatsapp />
     <script>
