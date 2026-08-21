@@ -1,0 +1,100 @@
+---
+import { t, localePath } from '../i18n/t.js';
+import { getCollection } from 'astro:content';
+
+const { lang = 'en' } = Astro.props;
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const fmtDate = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+---
+
+<section class="iw-section iw-blog">
+  <div class="iw-container">
+    <div class="iw-blog-head" data-iw-reveal>
+      <h1 class="iw-h2">{t(lang, 'blog.title')}</h1>
+      <p class="iw-blog-sub">{t(lang, 'blog.subtitle')}</p>
+    </div>
+
+    <div class="iw-blog-grid">
+      {posts.map((post, i) => (
+        <a class="iw-card iw-blog-card" href={localePath(lang, `/blog/${post.id}`)} data-iw-reveal data-iw-delay={i}>
+          <span class="iw-blog-date">{fmtDate(post.data.date)}</span>
+          <h2 class="iw-blog-card-title">{post.data.title}</h2>
+          <p class="iw-blog-card-excerpt">{post.data.excerpt}</p>
+          <span class="iw-blog-card-more">{t(lang, 'blog.readMore')}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .iw-blog-head {
+    margin-bottom: clamp(28px, 4vw, 40px);
+  }
+
+  .iw-blog-head .iw-h2 {
+    margin-top: 0;
+  }
+
+  .iw-blog-sub {
+    margin: 16px 0 0;
+    max-width: 60ch;
+    color: var(--iw-gray-600);
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  .iw-blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .iw-blog-card {
+    display: flex;
+    flex-direction: column;
+    padding: 28px;
+    text-decoration: none;
+    color: var(--iw-ink);
+  }
+
+  .iw-blog-date {
+    color: var(--iw-gray-600);
+    font-size: 12.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .iw-blog-card-title {
+    margin: 12px 0 0;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .iw-blog-card-excerpt {
+    margin: 12px 0 0;
+    color: var(--iw-gray-600);
+    font-size: 14.5px;
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .iw-blog-card-more {
+    margin-top: 20px;
+    color: var(--iw-purple);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 900px) {
+    .iw-blog-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

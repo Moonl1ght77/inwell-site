@@ -99,5 +99,19 @@
   "detail.spec.width": "幅宽",
   "detail.spec.functions": "功能",
   "detail.spec.applications": "应用",
-  "detail.spec.moq": "MOQ"
+  "detail.spec.moq": "MOQ",
+  "about.kicker": "关于英维尔",
+  "about.title": "根植纤维科学",
+  "about.subtitle": "位于中国福建的一体化针织工厂——织造、染整、后整理与品控全部在同一屋檐下完成，专为容不下一批不合格面料的运动品牌而生。",
+  "about.tagline": "位于中国福建的织造与染整车间。",
+  "about.t1": "英维尔在福建创立，从一间织造车间和一支小团队起步，只专注一件事：让每一批面料都精准符合规格。",
+  "about.t2": "针织产线持续扩建，以匹配运动品牌不断增长的需求，新增圆机产能，并将染整车间整合到同一屋檐下。",
+  "about.t3": "英维尔通过 OEKO-TEX® STANDARD 100 认证，将原本已融入每批生产的化学安全检测正式制度化。",
+  "about.t4": "英维尔面料出口至 20 多个国家的运动与休闲品牌，每一卷出货前都经过品控实验室的严格检测。",
+  "about.shop1": "生产车间的圆机织造设备",
+  "about.shop2": "染整车间",
+  "about.shop3": "品控实验室面料检测",
+  "blog.title": "面料资讯",
+  "blog.subtitle": "关于面料克重、纤维选择与弹性表现的采购指南——写给采购团队看的，不是写给化学老师看的。",
+  "blog.readMore": "阅读更多 →"
 }

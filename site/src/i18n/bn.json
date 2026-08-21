@@ -99,5 +99,19 @@
   "detail.spec.width": "Width",
   "detail.spec.functions": "Functions",
   "detail.spec.applications": "Applications",
-  "detail.spec.moq": "MOQ"
+  "detail.spec.moq": "MOQ",
+  "about.kicker": "ABOUT INWELL",
+  "about.title": "Built on Fiber Science",
+  "about.subtitle": "A vertically integrated knitwear factory in Fujian, China — knitting, dyeing, finishing and quality control under one roof, built for activewear brands that can't afford an off-spec batch.",
+  "about.tagline": "Our knitting and dyeing floor in Fujian, China.",
+  "about.t1": "InWELL is founded in Fujian with a single knitting workshop and a small team committed to one thing: fabric that performs exactly as specified, batch after batch.",
+  "about.t2": "The knitting lines expand to keep pace with demand from activewear brands, adding circular knitting capacity and an in-house dyeing and finishing workshop under one roof.",
+  "about.t3": "InWELL earns OEKO-TEX® STANDARD 100 certification, formalizing the chemical safety testing already built into every production batch.",
+  "about.t4": "InWELL fabrics ship to activewear and sportswear brands in more than 20 countries, backed by a QC lab that tests every roll before it leaves the factory.",
+  "about.shop1": "Circular knitting machines on the production floor",
+  "about.shop2": "Dyeing and finishing workshop",
+  "about.shop3": "QC lab testing fabric samples",
+  "blog.title": "Fabric Insights",
+  "blog.subtitle": "Buyer's guides on fabric weight, fiber choice and stretch performance — written for sourcing teams, not chemists.",
+  "blog.readMore": "Read more →"
 }
