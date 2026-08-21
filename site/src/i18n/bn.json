@@ -61,5 +61,22 @@
   "cta.title": "Get a Quote in 24h",
   "cta.subtitle": "Share your fabric spec and target volume — our team replies within one business day.",
   "cta.primary": "Request a Quote",
-  "cta.whatsapp": "Chat on WhatsApp"
+  "cta.whatsapp": "Chat on WhatsApp",
+  "tech.title": "Science You Can Wear",
+  "tech.subtitle": "Five performance systems, engineered into the yarn. Scroll to see how each one works.",
+  "tech.related": "Related fabrics",
+  "tech.p1.desc": "Capillary channels move moisture to the surface, where it evaporates up to 3× faster than cotton.",
+  "tech.p1.l1": "Moisture rises",
+  "tech.p1.l2": "Dryness 100%",
+  "tech.p2.desc": "Spandex is knitted into both warp and weft, so the fabric stretches in four directions and recovers its shape after every rep.",
+  "tech.p2.l1": "Warp + weft",
+  "tech.p2.l2": "Full recovery",
+  "tech.p3.desc": "A high-density weave with UV-absorbing additives blocks over 98% of UVA and UVB, rated UPF 50+.",
+  "tech.p3.l1": "UV rays blocked",
+  "tech.p4.desc": "An open mesh structure opens continuous airflow channels that carry body heat and water vapour out through the fabric.",
+  "tech.p4.l1": "Air in",
+  "tech.p4.l2": "Heat out",
+  "tech.p5.desc": "A brushed double-layer structure traps a stable pocket of still air against the skin, holding body heat without added weight.",
+  "tech.p5.l1": "Warm air trapped",
+  "tech.p5.l2": "Cold blocked out"
 }

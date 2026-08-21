@@ -1,0 +1,408 @@
+---
+import { t, localePath } from '../i18n/t.js';
+
+const { lang = 'en', id, index = 0, flip = false, fnKey, descKey, cat } = Astro.props;
+
+const num = String(index + 1).padStart(2, '0');
+const r1 = (n) => Math.round(n * 10) / 10;
+
+/* 所有 SVG 都按「动画完成态」画：JS 不跑 / reduced-motion / 窄屏时看到的就是终态，语义完整。
+   GSAP 只负责 from(初始态) → 终态 的 scrub 回放。 */
+
+/* p1 速干：终态 = 水滴已上升汽化（小、淡、靠上）。dy = 回落到面料表面的位移 */
+const drops = [
+  { x: 92, y: 168 }, { x: 152, y: 138 }, { x: 214, y: 184 },
+  { x: 274, y: 146 }, { x: 334, y: 174 }, { x: 392, y: 142 },
+].map((d) => ({ ...d, dy: 288 - d.y }));
+
+/* p2 四面弹：6×6 网格 = 每向 7 条线；四角箭头 ax/ay = 内收的初始位移 */
+const gridPos = Array.from({ length: 7 }, (_, i) => 114 + i * 42);
+const arrows = [
+  { d: 'M356,124 L402,78 M402,78 L388,78 M402,78 L402,92', ax: -15, ay: 15 },
+  { d: 'M124,124 L78,78 M78,78 L92,78 M78,78 L78,92', ax: 15, ay: 15 },
+  { d: 'M356,356 L402,402 M402,402 L388,402 M402,402 L402,388', ax: -15, ay: -15 },
+  { d: 'M124,356 L78,402 M78,402 L92,402 M78,402 L78,388', ax: 15, ay: -15 },
+];
+
+/* p3 防晒：盾弧 = 圆心 (240,405.4) 半径 200 的上凸弧；
+   射线自太阳中心打向盾弧，终态止于盾弧（被挡短），初始态穿透到 1.3 倍处 */
+const sun = { x: 240, y: 76 };
+const rays = Array.from({ length: 8 }, (_, i) => {
+  const phi = ((-58 + (116 / 7) * i) * Math.PI) / 180;
+  const px = 240 + 200 * Math.sin(phi);
+  const py = 405.4 - 200 * Math.cos(phi);
+  const dx = px - sun.x;
+  const dy = py - sun.y;
+  const len = Math.hypot(dx, dy);
+  return {
+    x1: r1(sun.x + (dx / len) * 58), y1: r1(sun.y + (dy / len) * 58),
+    x2: r1(px), y2: r1(py),
+    fx: r1(sun.x + dx * 1.3), fy: r1(sun.y + dy * 1.3),
+  };
+});
+const spikes = Array.from({ length: 8 }, (_, i) => {
+  const a = (i * Math.PI) / 4;
+  return {
+    x1: r1(sun.x + Math.cos(a) * 38), y1: r1(sun.y + Math.sin(a) * 38),
+    x2: r1(sun.x + Math.cos(a) * 48), y2: r1(sun.y + Math.sin(a) * 48),
+  };
+});
+
+/* p4 透气：终态 = 粒子已穿过织物停在右侧（浅紫）；网点 = 织物截面的孔隙 */
+const airDots = Array.from({ length: 9 }, (_, i) => ({ x: 336 + (i % 3) * 32, y: 108 + i * 33 }));
+const meshDots = Array.from({ length: 8 }, (_, i) => ({ y: 104 + i * 38 }));
+
+/* p5 保暖：空气层内 3 条热浪；外侧冷点（雪花简笔）终态已淡出到 0.15 */
+const waves = [
+  'M96,206 q24,-18 48,0 t48,0 t48,0 t48,0 t48,0',
+  'M96,240 q24,18 48,0 t48,0 t48,0 t48,0 t48,0',
+  'M96,274 q24,-18 48,0 t48,0 t48,0 t48,0 t48,0',
+];
+const snow = [
+  { x: 104, y: 92 }, { x: 208, y: 62 }, { x: 306, y: 70 },
+  { x: 402, y: 96 }, { x: 150, y: 396 }, { x: 340, y: 392 },
+].map((s) => ({
+  d: `M${s.x - 8},${s.y} L${s.x + 8},${s.y} M${s.x - 4},${s.y - 7} L${s.x + 4},${s.y + 7} M${s.x - 4},${s.y + 7} L${s.x + 4},${s.y - 7}`,
+}));
+---
+
+<section
+  class:list={['iw-techpanel', { 'is-alt': flip }]}
+  id={`tech-${index + 1}`}
+  data-tech-panel={id}
+  data-panel-index={index}
+>
+  <div class:list={['iw-container', 'iw-techpanel-grid', { 'is-flip': flip }]}>
+    <div class="iw-techpanel-visual" data-iw-reveal>
+      {id === 'dry' && (
+        <svg viewBox="0 0 480 480" fill="none" aria-hidden="true">
+          <text class="iw-tp-label" data-tech-label x="240" y="86" text-anchor="middle">{t(lang, 'tech.p1.l1')}</text>
+          {drops.map((d) => (
+            <circle class="iw-tp-drop" data-drop={d.dy} cx={d.x} cy={d.y} r="4" opacity="0.18" />
+          ))}
+          <path
+            d="M60,300 Q120,282 180,300 T300,300 T420,300"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          />
+          <path
+            d="M60,318 Q120,300 180,318 T300,318 T420,318"
+            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.4"
+          />
+          <text class="iw-tp-label" data-tech-label x="60" y="362">{t(lang, 'tech.p1.l2')}</text>
+          <rect class="iw-tp-track" x="60" y="376" width="360" height="8" rx="4" />
+          <rect class="iw-tp-bar" data-dry-bar x="60" y="376" width="360" height="8" rx="4" />
+        </svg>
+      )}
+
+      {id === 'stretch' && (
+        <svg viewBox="0 0 480 480" fill="none" aria-hidden="true">
+          <text class="iw-tp-label" data-tech-label x="240" y="52" text-anchor="middle">{t(lang, 'tech.p2.l1')}</text>
+          <g data-grid stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            {gridPos.map((p) => <line x1={p} y1="114" x2={p} y2="366" />)}
+            {gridPos.map((p) => <line x1="114" y1={p} x2="366" y2={p} />)}
+          </g>
+          {arrows.map((a) => (
+            <path
+              data-arrow data-ax={a.ax} data-ay={a.ay} d={a.d}
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            />
+          ))}
+          <text class="iw-tp-label" data-tech-label x="240" y="444" text-anchor="middle">{t(lang, 'tech.p2.l2')}</text>
+        </svg>
+      )}
+
+      {id === 'uv' && (
+        <svg viewBox="0 0 480 480" fill="none" aria-hidden="true">
+          <circle cx="240" cy="76" r="30" stroke="currentColor" stroke-width="2" />
+          {spikes.map((s) => (
+            <line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          ))}
+          {rays.map((r) => (
+            <line
+              data-ray data-rx={r.fx} data-ry={r.fy}
+              x1={r.x1} y1={r.y1} x2={r.x2} y2={r.y2}
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"
+            />
+          ))}
+          <path
+            data-shield d="M70,300 A200,200 0 0 1 410,300"
+            stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+          />
+          <text class="iw-tp-upf" data-tech-label x="240" y="268" text-anchor="middle">UPF 50+</text>
+          <path d="M70,360 Q240,336 410,360" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <path d="M70,378 Q240,354 410,378" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.4" />
+          <text class="iw-tp-label" data-tech-label x="240" y="430" text-anchor="middle">{t(lang, 'tech.p3.l1')}</text>
+        </svg>
+      )}
+
+      {id === 'breathe' && (
+        <svg viewBox="0 0 480 480" fill="none" aria-hidden="true">
+          <text class="iw-tp-label" data-tech-label x="110" y="60" text-anchor="middle">{t(lang, 'tech.p4.l1')}</text>
+          <text class="iw-tp-label" data-tech-label x="380" y="60" text-anchor="middle">{t(lang, 'tech.p4.l2')}</text>
+          <path d="M220,84 C238,148 202,212 220,276 C238,340 202,372 220,404" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <path d="M260,84 C278,148 242,212 260,276 C278,340 242,372 260,404" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          {meshDots.map((m) => <circle class="iw-tp-mesh" cx="240" cy={m.y} r="2.5" />)}
+          {airDots.map((a) => <circle class="iw-tp-air" data-air cx={a.x} cy={a.y} r="5" />)}
+        </svg>
+      )}
+
+      {id === 'thermal' && (
+        <svg viewBox="0 0 480 480" fill="none" aria-hidden="true">
+          <defs>
+            <radialGradient id="iw-tp-warm" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.15" />
+              <stop offset="100%" stop-color="#7C3AED" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <path data-warm d="M60,170 Q240,132 420,170 L420,310 Q240,272 60,310 Z" fill="url(#iw-tp-warm)" />
+          {snow.map((s) => (
+            <path data-cold d={s.d} stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.15" />
+          ))}
+          <path d="M60,170 Q240,132 420,170" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <path d="M60,310 Q240,272 420,310" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <text class="iw-tp-label" data-tech-label x="240" y="180" text-anchor="middle">{t(lang, 'tech.p5.l1')}</text>
+          {waves.map((d) => (
+            <path data-wave d={d} stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.75" />
+          ))}
+          <text class="iw-tp-label" data-tech-label x="240" y="446" text-anchor="middle">{t(lang, 'tech.p5.l2')}</text>
+        </svg>
+      )}
+    </div>
+
+    <div class="iw-techpanel-copy" data-iw-reveal>
+      <p class="iw-kicker">{num}</p>
+      <h3 class="iw-h2">{t(lang, fnKey)}</h3>
+      <p class="iw-techpanel-desc">{t(lang, descKey)}</p>
+      <a class="iw-techpanel-link" href={localePath(lang, `/fabrics?cat=${encodeURIComponent(cat)}`)}>
+        {t(lang, 'tech.related')}
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  // SVG 构建时即为动画完成态：reduced-motion 与 ≤768px 直接早退，看到的就是终态。
+  // 窄屏另由 motion.js 的 data-iw-reveal 做普通渐入。
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const small = window.matchMedia('(max-width: 768px)').matches;
+
+  if (!reduce && !small) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const q = (panel, sel) => Array.from(panel.querySelectorAll(sel));
+
+    document.querySelectorAll('[data-tech-panel]').forEach((panel) => {
+      const trig = () => ({ trigger: panel, start: 'top 70%', end: 'bottom 60%', scrub: 0.5 });
+      const tl = gsap.timeline({ scrollTrigger: trig() });
+
+      q(panel, '[data-tech-label]').forEach((el, i) => {
+        tl.from(el, { opacity: 0, y: 10, duration: 0.5, ease: 'none' }, i * 0.15);
+      });
+
+      switch (panel.dataset.techPanel) {
+        case 'dry':
+          // 水滴自面料表面上升汽化 + 干爽条 30% → 100%
+          q(panel, '[data-drop]').forEach((el, i) => {
+            tl.from(el, {
+              y: Number(el.dataset.drop), opacity: 1, attr: { r: 9 },
+              duration: 0.7, ease: 'none',
+            }, i * 0.08);
+          });
+          tl.from(panel.querySelector('[data-dry-bar]'), {
+            scaleX: 0.3, transformOrigin: 'left center', duration: 1, ease: 'none',
+          }, 0);
+          break;
+
+        case 'stretch': {
+          // 网格自中心四向拉伸 1 → 1.22 → 1.05，四角箭头同步外扩渐显
+          const grid = panel.querySelector('[data-grid]');
+          tl.fromTo(grid,
+            { scale: 1, transformOrigin: 'center' },
+            { scale: 1.22, duration: 0.6, ease: 'none' }, 0)
+            .to(grid, { scale: 1.06, duration: 0.4, ease: 'none' }, 0.6);
+          q(panel, '[data-arrow]').forEach((el, i) => {
+            tl.from(el, {
+              opacity: 0, x: Number(el.dataset.ax), y: Number(el.dataset.ay),
+              duration: 0.7, ease: 'none',
+            }, i * 0.06);
+          });
+          break;
+        }
+
+        case 'uv': {
+          // 盾弧描边 0 → 100%，射线在盾弧处折断变短，UPF 标签渐显
+          const shield = panel.querySelector('[data-shield]');
+          const len = shield.getTotalLength();
+          tl.fromTo(shield,
+            { strokeDasharray: len, strokeDashoffset: len },
+            { strokeDashoffset: 0, duration: 0.8, ease: 'none' }, 0);
+          q(panel, '[data-ray]').forEach((el, i) => {
+            tl.from(el, {
+              attr: { x2: Number(el.dataset.rx), y2: Number(el.dataset.ry) },
+              duration: 0.6, ease: 'none',
+            }, 0.4 + i * 0.05);
+          });
+          break;
+        }
+
+        case 'breathe':
+          // 气流粒子自左侧穿过织物到右侧（x 平移 + y 波动），穿过后转浅紫
+          q(panel, '[data-air]').forEach((el, i) => {
+            const at = i * 0.07;
+            tl.fromTo(el, { x: -230 }, { x: 0, duration: 1, ease: 'none' }, at)
+              .fromTo(el, { fill: '#7C3AED' }, { fill: '#C4B5FD', duration: 1, ease: 'none' }, at)
+              .fromTo(el, { y: -16 }, { y: 14, duration: 0.5, ease: 'sine.inOut' }, at)
+              .to(el, { y: 0, duration: 0.5, ease: 'sine.inOut' }, at + 0.5);
+          });
+          break;
+
+        case 'thermal':
+          // 热浪波幅增大 + 空气层暖紫径向渐变填充 + 外侧冷点渐隐
+          q(panel, '[data-wave]').forEach((el, i) => {
+            tl.from(el, { scaleY: 0.2, transformOrigin: 'center', duration: 0.8, ease: 'none' }, i * 0.1);
+          });
+          tl.from(panel.querySelector('[data-warm]'), { opacity: 0, duration: 1, ease: 'none' }, 0);
+          q(panel, '[data-cold]').forEach((el, i) => {
+            tl.from(el, { opacity: 0.85, scale: 1.4, transformOrigin: 'center', duration: 0.8, ease: 'none' }, i * 0.06);
+          });
+          break;
+      }
+    });
+  }
+</script>
+
+<style>
+  .iw-techpanel {
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    padding: var(--iw-pad) var(--iw-gutter);
+    background: #fff;
+  }
+
+  .iw-techpanel.is-alt {
+    background: #F7F4FE;
+  }
+
+  .iw-techpanel-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--iw-gutter);
+    align-items: center;
+    width: 100%;
+  }
+
+  .iw-techpanel-grid.is-flip .iw-techpanel-visual {
+    order: 2;
+  }
+
+  .iw-techpanel-visual {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    aspect-ratio: 1;
+    color: var(--iw-purple);
+  }
+
+  .iw-techpanel-visual svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .iw-tp-label {
+    fill: var(--iw-gray-600);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+  }
+
+  .iw-tp-upf {
+    fill: var(--iw-purple);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .iw-tp-drop,
+  .iw-tp-mesh {
+    fill: var(--iw-purple);
+  }
+
+  .iw-tp-mesh {
+    opacity: 0.35;
+  }
+
+  .iw-tp-air {
+    fill: var(--iw-purple-300);
+  }
+
+  .iw-tp-track {
+    fill: var(--iw-gray-200);
+  }
+
+  .iw-tp-bar {
+    fill: var(--iw-purple);
+  }
+
+  .iw-techpanel-copy .iw-h2 {
+    margin-top: 12px;
+    font-size: clamp(26px, 3.4vw, 44px);
+  }
+
+  .iw-techpanel-desc {
+    margin: 20px 0 28px;
+    max-width: 46ch;
+    color: var(--iw-gray-600);
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  .iw-techpanel-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--iw-purple);
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+  }
+
+  .iw-techpanel-link span {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .iw-techpanel-link:hover span {
+    transform: translateX(5px);
+  }
+
+  @media (max-width: 768px) {
+    .iw-techpanel {
+      min-height: auto;
+    }
+
+    .iw-techpanel-grid,
+    .iw-techpanel-grid.is-flip {
+      grid-template-columns: 1fr;
+    }
+
+    .iw-techpanel-grid.is-flip .iw-techpanel-visual {
+      order: 0;
+    }
+
+    .iw-techpanel-visual {
+      max-width: 360px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .iw-techpanel-link span {
+      transition: none;
+    }
+  }
+</style>

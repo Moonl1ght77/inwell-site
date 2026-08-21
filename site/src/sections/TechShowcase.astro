@@ -1,0 +1,133 @@
+---
+import { t } from '../i18n/t.js';
+import TechPanel from './TechPanel.astro';
+
+const { lang = 'en' } = Astro.props;
+
+// cat 用中文类名，与 Categories.astro / Excel 建品模板一致，直接对接 /fabrics?cat=
+const panels = [
+  { id: 'dry', fnKey: 'fn.速干', descKey: 'tech.p1.desc', cat: 'T恤面料' },
+  { id: 'stretch', fnKey: 'fn.四面弹', descKey: 'tech.p2.desc', cat: '瑜伽面料' },
+  { id: 'uv', fnKey: 'fn.防晒', descKey: 'tech.p3.desc', cat: '防晒面料' },
+  { id: 'breathe', fnKey: 'fn.透气', descKey: 'tech.p4.desc', cat: '运动休闲套装面料' },
+  { id: 'thermal', fnKey: 'fn.保暖', descKey: 'tech.p5.desc', cat: '保暖套装面料' },
+];
+---
+
+<section class="iw-section iw-techhero">
+  <div class="iw-container" data-iw-reveal>
+    <p class="iw-kicker">{t(lang, 'techprev.kicker')}</p>
+    <h1 class="iw-h2">{t(lang, 'tech.title')}</h1>
+    <p class="iw-techhero-sub">{t(lang, 'tech.subtitle')}</p>
+  </div>
+</section>
+
+<nav class="iw-techdots" aria-label={t(lang, 'techprev.kicker')}>
+  {panels.map((p, i) => (
+    <a href={`#tech-${i + 1}`} data-tech-dot={i} aria-label={t(lang, p.fnKey)}>
+      <span></span>
+    </a>
+  ))}
+</nav>
+
+{panels.map((p, i) => (
+  <TechPanel lang={lang} id={p.id} index={i} flip={i % 2 === 1} fnKey={p.fnKey} descKey={p.descKey} cat={p.cat} />
+))}
+
+<script>
+  // 进度点高亮：视口中线命中哪个 panel 就高亮哪个点。点击走原生锚点 + CSS 平滑滚动。
+  const dots = Array.from(document.querySelectorAll('[data-tech-dot]'));
+  const panels = Array.from(document.querySelectorAll('[data-tech-panel]'));
+
+  if (dots.length && panels.length) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const active = Number(e.target.dataset.panelIndex);
+          dots.forEach((d, i) => {
+            d.classList.toggle('is-active', i === active);
+            if (i === active) d.setAttribute('aria-current', 'true');
+            else d.removeAttribute('aria-current');
+          });
+        });
+      },
+      { rootMargin: '-50% 0px -50% 0px' }
+    );
+    panels.forEach((p) => io.observe(p));
+  }
+</script>
+
+<style is:global>
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+</style>
+
+<style>
+  .iw-techhero {
+    background: #fff;
+    padding-bottom: clamp(32px, 5vw, 64px);
+  }
+
+  .iw-techhero .iw-h2 {
+    margin-top: 14px;
+  }
+
+  .iw-techhero-sub {
+    margin: 18px 0 0;
+    max-width: 52ch;
+    color: var(--iw-gray-600);
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  .iw-techdots {
+    position: fixed;
+    right: clamp(14px, 2vw, 34px);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .iw-techdots a {
+    display: block;
+    padding: 5px;
+    line-height: 0;
+  }
+
+  .iw-techdots span {
+    display: block;
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: var(--iw-gray-200);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease;
+  }
+
+  .iw-techdots a.is-active span {
+    background: var(--iw-purple);
+    transform: scale(1.7);
+  }
+
+  @media (max-width: 768px) {
+    .iw-techdots {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .iw-techdots span {
+      transition: none;
+    }
+  }
+</style>
