@@ -1,0 +1,113 @@
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--iw-bg);
+  color: var(--iw-ink);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+img {
+  max-width: 100%;
+}
+
+:lang(bn) body,
+:lang(bn) {
+  font-family: 'Noto Sans Bengali', 'Inter', system-ui, sans-serif;
+}
+
+/* layout */
+.iw-section {
+  padding: var(--iw-pad) var(--iw-gutter);
+}
+
+.iw-container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* type */
+.iw-kicker {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--iw-purple);
+  font-weight: 600;
+}
+
+.iw-h2 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 52px);
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+}
+
+/* buttons */
+.iw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 32px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  background: var(--iw-purple);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.iw-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--iw-shadow);
+  background: var(--iw-purple-deep);
+}
+
+.iw-btn--ghost {
+  background: transparent;
+  color: var(--iw-purple);
+  border-color: var(--iw-purple);
+}
+
+.iw-btn--ghost:hover {
+  background: var(--iw-purple);
+  color: #fff;
+}
+
+/* cards */
+.iw-card {
+  background: #fff;
+  border-radius: var(--iw-radius);
+  border: 1px solid var(--iw-gray-200);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.iw-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--iw-shadow);
+}
+
+/* sections */
+.iw-dark-section {
+  background: var(--iw-dark);
+  color: #fff;
+}

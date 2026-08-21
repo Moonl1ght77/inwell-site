@@ -1,0 +1,16 @@
+:root {
+  --iw-purple: #7C3AED;
+  --iw-purple-deep: #5B21B6;
+  --iw-purple-300: #C4B5FD;
+  --iw-purple-100: #EDE9FE;
+  --iw-ink: #111827;
+  --iw-gray-600: #6B7280;
+  --iw-gray-200: #E5E7EB;
+  --iw-bg: #FAFAFA;
+  --iw-dark: #0F0F14;
+  --iw-radius: 14px;
+  --iw-radius-sm: 8px;
+  --iw-pad: clamp(48px, 8vw, 110px);
+  --iw-gutter: clamp(20px, 4vw, 64px);
+  --iw-shadow: 0 20px 50px rgba(124, 58, 237, 0.10);
+}
