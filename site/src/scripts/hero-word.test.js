@@ -120,7 +120,8 @@ test('布褶：全是贴图盖章（drawImage），无逐针描线，章心不�
   assert.ok(band[1] > band[0] && band[1] - band[0] < w.h, '字带比整块画布窄');
   const rowH = (band[1] - band[0]) / 4;
   for (const r of before.filter((r) => r[0] === 'drawImage')) {
-    const cyStamp = r[2] + r[4] / 2;
+    // 5 参 drawImage(img, dx, dy, dw, dh)：log 里 r[3]=dy、r[5]=dh
+    const cyStamp = r[3] + r[5] / 2;
     assert.ok(cyStamp > band[0] - rowH * 2 && cyStamp < band[1] + rowH * 2, '章不远离字带');
   }
 });
