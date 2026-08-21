@@ -4,6 +4,7 @@ import '../styles/base.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Whatsapp from '../components/Whatsapp.astro';
+import Loader from '../components/Loader.astro';
 import { localePath } from '../i18n/t.js';
 
 const { lang = 'en', title, description = '', path = '/' } = Astro.props;
@@ -31,8 +32,25 @@ const canonicalUrl = new URL(localePath(lang, path), Astro.site);
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
     <title>{title} — InWELL</title>
+    <script is:inline>
+      // Loader 显示控制第一、二条：先在首帧前给 <html> 打 .iw-js 标记（loader 默认
+      // display:none，只在 .iw-js 下才显示——JS 挂了/被拦截时页面正常裸显，不会被
+      // 遮住）；同步判断本会话是否已经播过 / 是否 reduced-motion，是则加 .iw-no-loader
+      // 让 loader 从第一帧起就不显示，避免先闪一下再被 JS 藏起来。
+      (function () {
+        var html = document.documentElement;
+        html.classList.add('iw-js');
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var played = sessionStorage.getItem('iw-loaded') === '1';
+        if (reduced || played) {
+          html.classList.add('iw-no-loader');
+          sessionStorage.setItem('iw-loaded', '1');
+        }
+      })();
+    </script>
   </head>
   <body>
+    <Loader />
     <Header lang={lang} path={path} />
     <main>
       <slot />
@@ -41,14 +59,19 @@ const canonicalUrl = new URL(localePath(lang, path), Astro.site);
     <Whatsapp />
     <script>
       import { initMotion } from '../scripts/motion.js';
+      import { initSmooth } from '../scripts/smooth.js';
       import { initFabric } from '../scripts/fabric.js';
       import { initInquiry } from '../scripts/inquiry.js';
       import { initDemo } from '../scripts/demo.js';
       import { initFilter } from '../scripts/filter.js';
+      // initDemo 先跑：?demo=1 首访时它会同步把 sessionStorage 'iw-demo' 写上，
+      // initSmooth 的早退判断依赖这个值——顺序反了会导致演示模式第一页 Lenis
+      // 没被拦住，跟 demo.js 自己的逐帧 scrollTo 打架。
+      initDemo();
+      initSmooth();
       initMotion();
       initFabric();
       initInquiry();
-      initDemo();
       initFilter();
     </script>
   </body>

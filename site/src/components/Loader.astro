@@ -1,0 +1,109 @@
+---
+// 开场 loader：全屏数字计数揭幕，每 sessionStorage 会话只播一次。
+// 显示控制三条见下方 CSS + 内联脚本注释；Hero.astro 的进场动画等本组件
+// 播完后派发的 window 'iw:loaded' 事件（自带 800ms 兜底，loader 被跳过时不会卡住）。
+---
+
+<div class="iw-loader" data-iw-loader aria-hidden="true">
+  <div class="iw-loader-word" data-iw-loader-word>
+    <span class="iw-loader-word-in">In</span><span class="iw-loader-word-well">WELL</span>
+  </div>
+  <div class="iw-loader-count"><span data-iw-loader-count>0</span></div>
+</div>
+
+<script>
+  import gsap from 'gsap';
+
+  const STORAGE_KEY = 'iw-loaded';
+  const root = document.documentElement;
+  const el = document.querySelector('[data-iw-loader]');
+  if (el) {
+    if (root.classList.contains('iw-no-loader')) {
+      // 内联头脚本已判定跳过（二次访问 / reduced-motion）：CSS 已经把它藏起来了，
+      // 这里只需要立刻放行 Hero 的进场动画，不必等 800ms 兜底。
+      window.dispatchEvent(new Event('iw:loaded'));
+    } else {
+      const word = el.querySelector('[data-iw-loader-word]');
+      const countEl = el.querySelector('[data-iw-loader-count]');
+      const COUNT_DUR = 1.6;
+
+      gsap.set(word, { opacity: 0, y: 16 });
+
+      const counter = { val: 0 };
+      gsap.timeline()
+        .to(word, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0)
+        .to(counter, {
+          val: 100,
+          duration: COUNT_DUR,
+          ease: 'power2.inOut',
+          onUpdate() { countEl.textContent = Math.round(counter.val); },
+        }, 0)
+        .to(el, {
+          yPercent: -100,
+          duration: 0.9,
+          ease: 'power4.inOut',
+          onComplete() {
+            el.style.pointerEvents = 'none';
+            sessionStorage.setItem(STORAGE_KEY, '1');
+            window.dispatchEvent(new Event('iw:loaded'));
+          },
+        }, COUNT_DUR + 0.15);
+    }
+  }
+</script>
+
+<style is:global>
+  /* 第一条防线：JS 挂了页面正常裸显——loader 默认不显示，只有 <head> 内联脚本
+     在首帧前加了 .iw-js 才会显示；.iw-no-loader（会话已播过 / reduced-motion）
+     则始终盖过 .iw-js，保证不闪一下。 */
+  .iw-loader {
+    display: none;
+  }
+
+  html.iw-js:not(.iw-no-loader) .iw-loader {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .iw-loader {
+      display: none !important;
+    }
+  }
+
+  .iw-loader-word {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  .iw-loader-word-in {
+    color: var(--iw-ink);
+  }
+
+  .iw-loader-word-well {
+    background: linear-gradient(90deg, var(--iw-purple), var(--iw-purple-deep));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .iw-loader-count {
+    position: absolute;
+    right: var(--iw-gutter);
+    bottom: var(--iw-gutter);
+    font-size: clamp(64px, 10vw, 140px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -2px;
+    background: linear-gradient(180deg, var(--iw-purple-100), var(--iw-purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+</style>

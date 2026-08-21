@@ -1,11 +1,29 @@
 ---
 import { t, localePath } from '../i18n/t.js';
+import site from '../data/site.json';
 
 const { lang = 'en' } = Astro.props;
 ---
 
 <section class="iw-hero">
-  <canvas class="iw-hero-canvas" data-iw-fabric aria-hidden="true"></canvas>
+  <canvas class="iw-hero-canvas" data-iw-fabric data-iw-fabric-interactive aria-hidden="true"></canvas>
+
+  {site.heroVideo && (
+    <div class="iw-hero-video-wrap" aria-hidden="true">
+      <video
+        class="iw-hero-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster={site.heroPoster || undefined}
+      >
+        <source src={site.heroVideo} />
+      </video>
+      <div class="iw-hero-video-mask"></div>
+    </div>
+  )}
 
   <div class="iw-hero-inner iw-container">
     <p class="iw-kicker" data-iw-hero="kicker">{t(lang, 'hero.kicker')}</p>
@@ -47,11 +65,21 @@ const { lang = 'en' } = Astro.props;
     gsap.set([kicker, subtitle, actions], { opacity: 0, y: 24 });
     gsap.set([line1, line2], { yPercent: 100 });
 
-    gsap.timeline()
-      .to(kicker, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' })
-      .to([line1, line2], { yPercent: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out' }, '-=0.4')
-      .to(subtitle, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, '-=0.45')
-      .to(actions, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, '-=0.35');
+    // 等 Loader.astro 揭幕完再播（自定义事件 iw:loaded）；800ms 内没收到就直接播
+    // ——loader 被跳过（二次访问 / reduced-motion 已在 Loader 里判过一次会立即派发
+    // 事件）或 Loader 组件本身出错时的兜底，避免 Hero 卡着不动。
+    let played = false;
+    function playHeroIntro() {
+      if (played) return;
+      played = true;
+      gsap.timeline()
+        .to(kicker, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' })
+        .to([line1, line2], { yPercent: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out' }, '-=0.4')
+        .to(subtitle, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, '-=0.45')
+        .to(actions, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, '-=0.35');
+    }
+    window.addEventListener('iw:loaded', playHeroIntro, { once: true });
+    setTimeout(playHeroIntro, 800);
   }
 </script>
 
@@ -75,6 +103,32 @@ const { lang = 'en' } = Astro.props;
 
   @media (prefers-reduced-motion: reduce) {
     .iw-hero-canvas {
+      display: none;
+    }
+  }
+
+  /* 视频位预留：site.json 的 heroVideo 填了路径才会渲染，铺在 canvas 之上、
+     文字内容之下（DOM 顺序在 canvas 后、.iw-hero-inner 前，配合各自的
+     position/z-index 得到这个叠放关系）。 */
+  .iw-hero-video-wrap {
+    position: absolute;
+    inset: 0;
+  }
+
+  .iw-hero-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .iw-hero-video-mask {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, #fff 0%, rgba(255, 255, 255, 0.7) 32%, rgba(255, 255, 255, 0) 68%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .iw-hero-video-wrap {
       display: none;
     }
   }
