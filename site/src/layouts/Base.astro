@@ -38,7 +38,8 @@ const canonicalUrl = new URL(localePath(lang, path), Astro.site);
       // 遮住）；再同步判断要不要跳过，是则加 .iw-no-loader 让 loader 从第一帧起就
       // 不显示，避免先闪一下再被 JS 藏起来。
       // 跳过条件：reduced-motion，或"站内跳转进来"（document.referrer 同源）。
-      // 直接打开/刷新时 referrer 为空或是外站，每次都播——这是 loader 的记忆点，
+      // 直接打开、以及任何 F5 刷新（含站内跳转后的刷新，referrer 会沿用跳转来源，
+      // 单靠它判不出刷新，所以再看 navigation type）都播——这是 loader 的记忆点，
       // 别再退回"每会话只播一次"。referrer 首帧前就可读，不需要等 DOM。
       (function () {
         var html = document.documentElement;
@@ -49,7 +50,12 @@ const canonicalUrl = new URL(localePath(lang, path), Astro.site);
           internal = !!document.referrer
             && new URL(document.referrer).origin === location.origin;
         } catch (e) {}
-        if (reduced || internal) html.classList.add('iw-no-loader');
+        var isReload = false;
+        try {
+          var nav = performance.getEntriesByType('navigation')[0];
+          isReload = !!nav && nav.type === 'reload';
+        } catch (e) {}
+        if (reduced || (internal && !isReload)) html.classList.add('iw-no-loader');
       })();
     </script>
   </head>
