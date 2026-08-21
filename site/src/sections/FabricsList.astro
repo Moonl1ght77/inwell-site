@@ -1,0 +1,197 @@
+---
+import { t } from '../i18n/t.js';
+import ProductCard from '../components/ProductCard.astro';
+import allProducts from '../data/products.json';
+
+const { lang = 'en' } = Astro.props;
+
+// 15 分类，顺序与 scripts/import/parse.js 的 CATEGORIES 一致。key 为中文原值，
+// 与 products.json 的 category 字段、URL ?cat= 参数保持一致；显示文案走 labelKey 走 i18n。
+// 前 8 个 labelKey 复用 Categories.astro 已有词条；新增 7 个用 categories.<中文名> 命名，
+// 跟现有 fn.* 词条同一套「key=前缀+中文原词」的命名规则。
+const categories = [
+  { key: '运动休闲套装面料', labelKey: 'categories.activeSets' },
+  { key: '商务休闲polo系列', labelKey: 'categories.polo' },
+  { key: 'T恤面料', labelKey: 'categories.tshirt' },
+  { key: '瑜伽面料', labelKey: 'categories.yoga' },
+  { key: '泳装面料', labelKey: 'categories.swimwear' },
+  { key: '防晒面料', labelKey: 'categories.sunProtection' },
+  { key: '美体面料', labelKey: 'categories.美体面料' },
+  { key: '功能性面料', labelKey: 'categories.功能性面料' },
+  { key: '保暖套装面料', labelKey: 'categories.thermal' },
+  { key: '保暖内衣面料', labelKey: 'categories.保暖内衣面料' },
+  { key: '床上用品系列', labelKey: 'categories.床上用品系列' },
+  { key: '运动系列', labelKey: 'categories.运动系列' },
+  { key: '商务防晒系列', labelKey: 'categories.商务防晒系列' },
+  { key: '商务系列', labelKey: 'categories.商务系列' },
+  { key: '印花系列', labelKey: 'categories.prints' },
+];
+
+// 8 个功能标签，与 products.json 里 functions 字段的白名单、fn.* 词条一致。
+const functionTags = ['速干', '四面弹', '防晒', '透气', '保暖', '吸湿排汗', '抗菌', '凉感'];
+
+const countSuffix = t(lang, 'fabrics.countSuffix');
+---
+
+<section class="iw-section iw-fabrics">
+  <div class="iw-container">
+    <div class="iw-fabrics-head">
+      <p class="iw-kicker">{t(lang, 'categories.kicker')}</p>
+      <h1 class="iw-h2">{t(lang, 'fabrics.title')}</h1>
+      <p class="iw-fabrics-count" data-fabric-count data-fabric-suffix={countSuffix}>
+        {allProducts.length}{countSuffix}
+      </p>
+    </div>
+
+    <div class="iw-fabrics-chiprow" data-fabric-cat-row>
+      <button type="button" class="iw-fabrics-chip is-active" data-fabric-cat-chip data-cat="all">
+        {t(lang, 'categories.all')}
+      </button>
+      {categories.map((cat) => (
+        <button type="button" class="iw-fabrics-chip" data-fabric-cat-chip data-cat={cat.key}>
+          {t(lang, cat.labelKey)}
+        </button>
+      ))}
+    </div>
+
+    <div class="iw-fabrics-chiprow iw-fabrics-chiprow--fn" data-fabric-fn-row>
+      {functionTags.map((fn) => (
+        <button type="button" class="iw-fabrics-chip iw-fabrics-chip--sm" data-fabric-fn-chip data-fn={fn}>
+          {t(lang, 'fn.' + fn)}
+        </button>
+      ))}
+    </div>
+
+    <div class="iw-fabrics-grid" data-fabric-grid>
+      {allProducts.map((product) => (
+        <div
+          class="iw-fabric-item"
+          data-fabric-item
+          data-category={product.category}
+          data-functions={product.functions.join(',')}
+        >
+          <ProductCard product={product} lang={lang} />
+        </div>
+      ))}
+    </div>
+
+    <div class="iw-fabrics-empty" data-fabric-empty hidden>
+      <p>{t(lang, 'fabrics.empty')}</p>
+      <button type="button" class="iw-btn iw-btn--ghost" data-fabric-clear>{t(lang, 'fabrics.clear')}</button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .iw-fabrics-head {
+    margin-bottom: 28px;
+  }
+
+  .iw-fabrics-head .iw-h2 {
+    margin-top: 10px;
+  }
+
+  .iw-fabrics-count {
+    margin: 8px 0 0;
+    color: var(--iw-gray-600);
+    font-size: 14px;
+  }
+
+  .iw-fabrics-chiprow {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  .iw-fabrics-chiprow::-webkit-scrollbar {
+    display: none;
+  }
+
+  [data-fabric-cat-row] {
+    margin-bottom: 14px;
+  }
+
+  [data-fabric-fn-row] {
+    margin-bottom: 8px;
+  }
+
+  .iw-fabrics-chip {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1.5px solid var(--iw-gray-200);
+    background: #fff;
+    color: var(--iw-ink);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .iw-fabrics-chip:hover {
+    border-color: var(--iw-purple);
+  }
+
+  .iw-fabrics-chip.is-active {
+    background: var(--iw-purple);
+    border-color: var(--iw-purple);
+    color: #fff;
+  }
+
+  .iw-fabrics-chip--sm {
+    padding: 7px 16px;
+    font-size: 12.5px;
+  }
+
+  .iw-fabrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: clamp(28px, 4vw, 40px);
+  }
+
+  @media (max-width: 1024px) {
+    .iw-fabrics-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .iw-fabrics-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .iw-fabric-item[hidden] {
+    display: none;
+  }
+
+  .iw-fabric-item.iw-fade-in {
+    animation: iwFabricFadeIn 0.25s ease;
+  }
+
+  @keyframes iwFabricFadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .iw-fabrics-empty {
+    text-align: center;
+    padding: 80px 20px;
+  }
+
+  .iw-fabrics-empty p {
+    margin: 0 0 20px;
+    color: var(--iw-gray-600);
+    font-size: 16px;
+  }
+</style>

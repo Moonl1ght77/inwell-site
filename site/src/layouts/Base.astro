@@ -28,10 +28,12 @@ const { lang = 'en', title, description = '', path = '/' } = Astro.props;
       import { initFabric } from '../scripts/fabric.js';
       import { initInquiry } from '../scripts/inquiry.js';
       import { initDemo } from '../scripts/demo.js';
+      import { initFilter } from '../scripts/filter.js';
       initMotion();
       initFabric();
       initInquiry();
       initDemo();
+      initFilter();
     </script>
   </body>
 </html>
