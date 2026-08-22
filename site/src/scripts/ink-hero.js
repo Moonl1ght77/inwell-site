@@ -163,7 +163,7 @@ export class InkHero {
       this.scrollMode = true;
       document.documentElement.style.overflow = '';
     };
-    if (instant) { this.showSlide(0); this.showVideo(); arm(); return; }
+    if (instant) { this.showVideo(); arm(); return; }
     this.enterTimer = setTimeout(arm, 1000);
     this.floodTimer = setTimeout(() => { this.sweep = null; this.startWipe(0); }, 650);
   }
@@ -193,14 +193,9 @@ export class InkHero {
     for (const im of this.slides.children) { im.style.opacity = (k === i) ? '1' : '0'; k++; }
     this.slideIdx = i; this.dirty = true;
   }
-  onCovered(i) { this.showSlide(i); this.queueNext(i); }
-  queueNext(i) {
-    const n = this.slides.children.length;
-    this.dwellTimer = setTimeout(() => {
-      if (i + 1 < n) { this.showSlide(i + 1); this.queueNext(i + 1); }
-      else this.showVideo();
-    }, this.opts.textureDwell * 1000 + (i === 0 ? 900 : 0));
-  }
+  // 泼墨盖满即直接淡入视频（图 1-5 轮播已按 Joe 要求砍掉：进入后不轮播，
+  // 泼墨里露的图 1 只当过渡帧；图组仍留在 DOM——玩墨阶段的画墨露图还在用）
+  onCovered() { this.showVideo(); }
   showVideo() {
     this.videoOn = true;
     if (this.video) {
