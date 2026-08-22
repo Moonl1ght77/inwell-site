@@ -19,7 +19,8 @@ export class InkHero {
     this.t = 0; this.lastPtrT = -1; this.lx = 0; this.ly = 0;
     this.w = 0; this.h = 0; this.cy = 0; this.bandTop = 0; this.bandBottom = 0;
     this.dirty = true; this.wordReady = false;
-    this.TRANS = 'transform .95s cubic-bezier(.65,0,.15,1),border-radius .95s cubic-bezier(.65,0,.15,1),box-shadow .95s cubic-bezier(.65,0,.15,1),background .8s ease .2s';
+    // background 无延迟快速渐墨：原 .8s ease .2s 那 0.2s 延迟在收框时露白（Joe: 不要闪白）
+    this.TRANS = 'transform .95s cubic-bezier(.65,0,.15,1),border-radius .95s cubic-bezier(.65,0,.15,1),box-shadow .95s cubic-bezier(.65,0,.15,1),background .45s ease';
     this.init();
   }
   init() {
@@ -164,11 +165,13 @@ export class InkHero {
       document.documentElement.style.overflow = '';
     };
     if (instant) { this.showVideo(); arm(); return; }
-    // 纯 crossfade 过渡（Joe 定稿：不要泼墨闪图那下"轮播感"）：
-    // 玩墨残迹立即清掉 → 收框 .95s 与 背景白→墨 .8s 同步进行 → 视频 0.7s 淡入。
+    // Joe 定稿的过渡：不闪白、保留泼墨、墨滴里露的是视频（不是图 1）。
+    // 先偷偷起播视频给 canvas 供帧（<video> 本身仍 opacity 0）→ 收框+快速渐墨
+    // → 泼墨（paintTex 进入态画视频帧）→ 盖满后真 <video> 同画面淡入 → 墨散。
     this.sweep = null; this.wipe = null;
     this.pts = []; this.dirty = true;
-    this.videoTimer = setTimeout(() => this.showVideo(), 550);
+    if (this.video) { const pr = this.video.play && this.video.play(); if (pr && pr.catch) pr.catch(() => {}); }
+    this.floodTimer = setTimeout(() => this.startWipe(0), 450);
     this.enterTimer = setTimeout(arm, 1000);
   }
   replay() {
@@ -247,12 +250,19 @@ export class InkHero {
     const img = this.texImgs[idx % this.texImgs.length];
     g.fillStyle = this.entered ? this.INK : this.FABRIC_BASE;
     g.fillRect(x0, y0, bw, bh);
+    if (this.entered) {
+      // 进入态墨滴里露"正在播的视频帧"（与 <video> object-fit:cover 同参对齐，
+      // 真视频元素淡入时画面完全重合 = 无缝）；视频没帧就先纯墨色，不闪图不闪白
+      const v = this.video;
+      if (v && v.readyState >= 2 && v.videoWidth) {
+        const s = Math.max(this.w / v.videoWidth, this.h / v.videoHeight);
+        const dw = v.videoWidth * s, dh = v.videoHeight * s;
+        g.drawImage(v, (this.w - dw) / 2, (this.h - dh) / 2, dw, dh);
+      }
+      return;
+    }
     if (!(img && img.complete && img.naturalWidth)) return;
-    if (this.entered) { // 与 <img> object-fit:cover 对齐，墨散无缝
-      const s = Math.max(this.w / img.naturalWidth, this.h / img.naturalHeight);
-      const dw = img.naturalWidth * s, dh = img.naturalHeight * s;
-      g.drawImage(img, (this.w - dw) / 2, (this.h - dh) / 2, dw, dh);
-    } else { // 图内字母对齐画布巨字
+    { // 图内字母对齐画布巨字
       const bandH = Math.max(1, this.bandBottom - this.bandTop);
       const dh = bandH / this.opts.imgBandRatio, dw = this.w * 1.045;
       g.fillStyle = this.INK; g.fillRect(x0, y0, bw, bh);
