@@ -3,6 +3,16 @@
    see docs/性能优化记录.md for how these were fetched). font-weight:750 in
    iw-h2 falls back to the nearest available face (800) since there's no
    variable axis anymore — visually near-identical. */
+/* Poppins 900 只给 InkHero 巨字用（latin 子集 7.6KB），缺字形回退 Inter */
+@font-face {
+  font-family: 'Poppins';
+  src: url('/fonts/poppins-900.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @font-face {
   font-family: 'Inter';
   src: url('/fonts/inter-latin-400.woff2') format('woff2');

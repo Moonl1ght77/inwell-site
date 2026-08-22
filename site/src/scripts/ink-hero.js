@@ -1,0 +1,352 @@
+// InWELL Ink Hero — 独立站版（无依赖 vanilla JS，从 Design Component 原型移植）
+// 流程：全屏白底黑巨字 + 鼠标墨迹透出面料成品图（图内字母对齐巨字）
+// → 点击：收框成小屏、底色渐变墨色、泼一次墨（墨滴里露图1）
+// → 图 1→5 丝滑交叉淡化 → 淡入视频 → 滚轮：原地长满全屏再上移让位。
+// 用法见 InkHero.astro；派发 window 'iw:loaded'（与原 Loader 契约一致）。
+export class InkHero {
+  constructor(root, opts = {}) {
+    this.root = root;
+    this.o = root.querySelector('[data-ih-overlay]');
+    this.canvas = root.querySelector('[data-ih-canvas]');
+    this.video = root.querySelector('[data-ih-video]');
+    this.slides = root.querySelector('[data-ih-slides]');
+    this.hint = root.querySelector('[data-ih-hint]');
+    this.opts = Object.assign({ word: 'INWELL', lingerSec: 3, textureDwell: 1.6, panelScale: 0.62, autoSweep: true, imgBandRatio: 0.44 }, opts);
+    this.INK = '#191026'; this.FABRIC_BASE = '#EFEAF7'; this.TAU = Math.PI * 2;
+    this.pts = []; this.sweep = null; this.wipe = null;
+    this.texIdx = 0; this.everStroked = false; this.entered = false;
+    this.scrollMode = false; this.smoothScroll = 0; this.slideIdx = -1;
+    this.t = 0; this.lastPtrT = -1; this.lx = 0; this.ly = 0;
+    this.w = 0; this.h = 0; this.cy = 0; this.bandTop = 0; this.bandBottom = 0;
+    this.dirty = true; this.wordReady = false;
+    this.TRANS = 'transform .95s cubic-bezier(.65,0,.15,1),border-radius .95s cubic-bezier(.65,0,.15,1),box-shadow .95s cubic-bezier(.65,0,.15,1),background .8s ease .2s';
+    this.init();
+  }
+  init() {
+    if (!this.canvas || !this.canvas.getContext) return;
+    this.ctx = this.canvas.getContext('2d');
+    this.word = document.createElement('canvas'); this.wctx = this.word.getContext('2d');
+    this.fab = document.createElement('canvas'); this.fctx = this.fab.getContext('2d');
+    this.texImgs = [...this.slides.querySelectorAll('img')].map((el) => {
+      const im = new Image();
+      im.src = el.currentSrc || el.src;
+      im.onload = () => { this.dirty = true; };
+      return im;
+    });
+    this.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.coarse = matchMedia('(pointer: coarse)').matches;
+    document.documentElement.style.overflow = 'hidden'; // 进入前锁滚动
+    this.ro = new ResizeObserver(() => this.resize());
+    this.ro.observe(this.canvas);
+    this.onMove = (e) => this.pointer(e);
+    if (!this.coarse && !this.reduced) addEventListener('pointermove', this.onMove, { passive: true });
+    this.onKey = (e) => { if (e.key === 'Escape' && this.entered) this.replay(); };
+    addEventListener('keydown', this.onKey);
+    this.o.addEventListener('click', () => (this.entered ? this.replay() : this.enter()));
+    const go = () => this.resize();
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(go); }
+    this.resize();
+    this.last = performance.now();
+    if (this.reduced) { this.enter(true); return; } // 减动效：直接进入内容
+    this.sweepTimer = setTimeout(() => this.startSweep(1), 700);
+    this.dirState = 1;
+    this.loopTimer = setInterval(() => {
+      if (this.entered) return;
+      if (this.coarse || this.lastPtrT < 0 || performance.now() - this.lastPtrT > 7000) {
+        this.dirState = -this.dirState;
+        this.startSweep(this.dirState);
+      }
+    }, 8200);
+    this.raf = requestAnimationFrame(() => this.frame());
+  }
+  destroy() {
+    cancelAnimationFrame(this.raf);
+    [this.sweepTimer, this.enterTimer, this.floodTimer, this.coverTimer, this.dwellTimer, this.videoTimer, this.cleanTimer].forEach(clearTimeout);
+    clearInterval(this.loopTimer);
+    removeEventListener('pointermove', this.onMove);
+    removeEventListener('keydown', this.onKey);
+    if (this.ro) this.ro.disconnect();
+    document.documentElement.style.overflow = '';
+  }
+  linger() { return this.opts.lingerSec; }
+  resize() {
+    this.w = this.canvas.clientWidth | 0; this.h = this.canvas.clientHeight | 0;
+    for (const k of [this.canvas, this.word, this.fab]) { k.width = this.w; k.height = this.h; }
+    this.layoutWord();
+    this.dirty = true;
+  }
+  layoutWord() {
+    if (!this.w || !this.h) return;
+    const g = this.wctx, W = this.opts.word;
+    g.clearRect(0, 0, this.w, this.h);
+    this.cy = this.h * 0.52;
+    try { g.letterSpacing = '-0.03em'; } catch (e) {}
+    const font = (s) => '900 ' + s + 'px Poppins, Inter, system-ui, sans-serif';
+    g.font = font(100);
+    const probe = g.measureText(W).width || 1;
+    const size = Math.min((this.w * 0.94 / probe) * 100, this.h * 0.44);
+    g.font = font(size);
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = this.INK;
+    g.fillText(W, this.w / 2, this.cy);
+    const m = g.measureText(W);
+    const asc = m.actualBoundingBoxAscent || size * 0.72, desc = m.actualBoundingBoxDescent || size * 0.06;
+    const pad = size * 0.06;
+    this.bandTop = Math.max(0, Math.floor(this.cy - asc - pad));
+    this.bandBottom = Math.min(this.h, Math.ceil(this.cy + desc + pad));
+    this.wordReady = true;
+  }
+  baseR() { return Math.max(18, Math.min(this.w * 0.06, this.h * 0.14)); }
+  spawn(x, y, speed, extra) {
+    const sp = Math.min(1, speed / 1900);
+    this.pts.push(Object.assign({ x, y, born: this.t, seed: Math.random() * 1000, r0: this.baseR() * (0.68 + 0.75 * sp), drop: Math.random() < 0.12 }, extra));
+    if (this.pts.length > 260) this.pts.shift();
+    this.dirty = true;
+  }
+  pointer(e) {
+    if (this.entered) return;
+    const r = this.canvas.getBoundingClientRect();
+    if (!r.width || e.clientY < r.top || e.clientY > r.bottom) return;
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    const now = performance.now();
+    const gap = this.lastPtrT < 0 ? 1e9 : now - this.lastPtrT;
+    if (gap > 600) {
+      if (this.everStroked) this.nextTex();
+      this.everStroked = true;
+      this.sweep = null;
+      this.lx = x; this.ly = y;
+      this.spawn(x, y, 0);
+    } else {
+      const dx = x - this.lx, dy = y - this.ly;
+      const dist = Math.hypot(dx, dy);
+      const speed = dist / Math.max(gap, 1) * 1000;
+      const steps = Math.floor(dist / 12);
+      for (let i = 1; i <= steps; i++) this.spawn(this.lx + dx * i / steps, this.ly + dy * i / steps, speed);
+      if (steps > 0) { this.lx = x; this.ly = y; }
+    }
+    this.lastPtrT = now;
+  }
+  nextTex() { this.texPrev = this.texIdx; this.texIdx = (this.texIdx + 1) % this.texImgs.length; this.texMix = 0; this.dirty = true; }
+  texMix = 1; texPrev = null;
+  startSweep(dir) {
+    if (this.reduced || !this.wordReady || !this.opts.autoSweep) return;
+    if (this.everStroked) this.nextTex();
+    this.everStroked = true;
+    this.sweep = { p: 0, emitted: 0, dir, dur: 1.15 };
+  }
+  startWipe(i) { this.texIdx = i; this.texPrev = null; this.texMix = 1; this.wipe = { p: 0, emitted: 0, dur: 0.55, img: i }; }
+  enter(instant) {
+    if (this.entered) return;
+    this.entered = true;
+    const k = this.opts.panelScale;
+    this.o.style.background = this.INK;
+    this.o.style.transform = 'translateY(' + Math.round(-0.05 * this.h) + 'px) scale(' + k + ')';
+    this.o.style.borderRadius = '18px';
+    this.o.style.boxShadow = '0 60px 140px rgba(25,16,38,.3), 0 0 0 1px rgba(25,16,38,.1)';
+    if (this.hint) this.hint.style.opacity = '0';
+    const arm = () => {
+      window.dispatchEvent(new Event('iw:loaded'));
+      this.o.style.transition = 'none';
+      this.smoothScroll = 0;
+      this.scrollMode = true;
+      document.documentElement.style.overflow = '';
+    };
+    if (instant) { this.showSlide(0); this.showVideo(); arm(); return; }
+    this.enterTimer = setTimeout(arm, 1000);
+    this.floodTimer = setTimeout(() => { this.sweep = null; this.startWipe(0); }, 650);
+  }
+  replay() {
+    if (!this.entered) return;
+    this.scrollMode = false; this.smoothScroll = 0;
+    document.documentElement.style.overflow = 'hidden';
+    (document.scrollingElement || document.documentElement).scrollTop = 0;
+    this.o.style.transition = this.TRANS;
+    [this.enterTimer, this.floodTimer, this.coverTimer, this.dwellTimer, this.videoTimer, this.cleanTimer].forEach(clearTimeout);
+    this.entered = false; this.wipe = null; this.videoOn = false;
+    if (this.video) { this.video.style.opacity = '0'; this.video.pause && this.video.pause(); }
+    for (const im of this.slides.children) im.style.opacity = '0';
+    this.slideIdx = -1;
+    this.pts = []; this.lastPtrT = -1;
+    this.o.style.transform = 'none';
+    this.o.style.background = '#FFFFFF';
+    this.o.style.borderRadius = '0';
+    this.o.style.boxShadow = 'none';
+    if (this.hint) this.hint.style.opacity = '1';
+    this.dirty = true;
+    this.sweepTimer = setTimeout(() => this.startSweep(1), 1000);
+  }
+  showSlide(i) {
+    let k = 0;
+    for (const im of this.slides.children) { im.style.opacity = (k === i) ? '1' : '0'; k++; }
+    this.slideIdx = i; this.dirty = true;
+  }
+  onCovered(i) { this.showSlide(i); this.queueNext(i); }
+  queueNext(i) {
+    const n = this.slides.children.length;
+    this.dwellTimer = setTimeout(() => {
+      if (i + 1 < n) { this.showSlide(i + 1); this.queueNext(i + 1); }
+      else this.showVideo();
+    }, this.opts.textureDwell * 1000 + (i === 0 ? 900 : 0));
+  }
+  showVideo() {
+    this.videoOn = true;
+    if (this.video) {
+      this.video.style.opacity = '1';
+      const pr = this.video.play && this.video.play();
+      if (pr && pr.catch) pr.catch(() => {});
+    }
+    this.cleanTimer = setTimeout(() => { this.pts = []; this.dirty = true; }, 800);
+  }
+  ptR(p) {
+    const age = this.t - p.born;
+    const a = Math.min(1, age / 0.16), grow = a * (2 - a);
+    const L = p.life != null ? p.life : this.linger(), hold = L * 0.3, fade = L * 0.7;
+    const d = age <= hold ? 1 : Math.pow(Math.max(0, 1 - (age - hold) / fade), 1.7);
+    if (d <= 0) return 0;
+    const wob = 1 + 0.15 * Math.sin(p.seed + this.t * 2.1) + 0.09 * Math.sin(p.seed * 2.7 - this.t * 3.3);
+    const bl = p.bloom ? 1 + (p.bloom - 1) * Math.min(1, age / 2.6) : 1;
+    return p.r0 * grow * d * wob * bl;
+  }
+  computeCircles() {
+    const out = [];
+    for (const p of this.pts) {
+      const r = this.ptR(p);
+      if (r < 0.6) continue;
+      const x = p.x + Math.sin(p.seed * 3 + this.t * 0.7) * 3, y = p.y + Math.cos(p.seed * 2 + this.t * 0.6) * 2;
+      out.push({ x, y, r });
+      if (p.drop) {
+        const fl = 1.35 + (this.t - p.born) * 0.25;
+        out.push({ x: x + Math.sin(p.seed) * r * fl, y: y + Math.cos(p.seed * 1.3) * r * fl, r: r * 0.18 });
+      }
+    }
+    this._circles = out;
+    return out;
+  }
+  traceTrail(g, k) {
+    const s = k || 1;
+    g.beginPath();
+    for (const c of this._circles) {
+      const r = c.r * s;
+      g.moveTo(c.x + r, c.y);
+      g.arc(c.x, c.y, r, 0, this.TAU);
+    }
+  }
+  paintTex(g, idx, x0, y0, bw, bh) {
+    const img = this.texImgs[idx % this.texImgs.length];
+    g.fillStyle = this.entered ? this.INK : this.FABRIC_BASE;
+    g.fillRect(x0, y0, bw, bh);
+    if (!(img && img.complete && img.naturalWidth)) return;
+    if (this.entered) { // 与 <img> object-fit:cover 对齐，墨散无缝
+      const s = Math.max(this.w / img.naturalWidth, this.h / img.naturalHeight);
+      const dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+      g.drawImage(img, (this.w - dw) / 2, (this.h - dh) / 2, dw, dh);
+    } else { // 图内字母对齐画布巨字
+      const bandH = Math.max(1, this.bandBottom - this.bandTop);
+      const dh = bandH / this.opts.imgBandRatio, dw = this.w * 1.045;
+      g.fillStyle = this.INK; g.fillRect(x0, y0, bw, bh);
+      g.drawImage(img, this.w / 2 - dw / 2, this.cy - dh / 2, dw, dh);
+    }
+  }
+  drawFabric(x0, y0, x1, y1) {
+    if (!this.wordReady) return null;
+    x0 = Math.max(0, Math.floor(x0)); x1 = Math.min(this.w, Math.ceil(x1));
+    y0 = Math.max(0, Math.floor(y0)); y1 = Math.min(this.h, Math.ceil(y1));
+    if (x1 - x0 < 1 || y1 - y0 < 1) return null;
+    const g = this.fctx, bw = x1 - x0, bh = y1 - y0;
+    g.clearRect(x0, y0, bw, bh);
+    const mix = this.texMix;
+    if (mix < 1 && this.texPrev != null) {
+      this.paintTex(g, this.texPrev, x0, y0, bw, bh);
+      g.globalAlpha = mix < 0.5 ? 2 * mix * mix : 1 - Math.pow(-2 * mix + 2, 2) / 2;
+      this.paintTex(g, this.texIdx, x0, y0, bw, bh);
+      g.globalAlpha = 1;
+    } else this.paintTex(g, this.texIdx, x0, y0, bw, bh);
+    g.globalCompositeOperation = 'destination-in';
+    this.traceTrail(g, 0.88);
+    g.fillStyle = '#000';
+    g.fill();
+    g.globalCompositeOperation = 'source-over';
+    return [x0, y0, bw, bh];
+  }
+  render() {
+    const { ctx, w, h } = this;
+    if (!ctx || !w || !h) return;
+    ctx.clearRect(0, 0, w, h);
+    const cs = this.computeCircles();
+    const live = cs.length;
+    let bx0 = 1e9, by0 = 1e9, bx1 = -1e9, by1 = -1e9;
+    for (const c of cs) {
+      if (c.x - c.r < bx0) bx0 = c.x - c.r;
+      if (c.x + c.r > bx1) bx1 = c.x + c.r;
+      if (c.y - c.r < by0) by0 = c.y - c.r;
+      if (c.y + c.r > by1) by1 = c.y + c.r;
+    }
+    if (live) { this.traceTrail(ctx); ctx.fillStyle = this.INK; ctx.fill(); }
+    if (this.wordReady && !this.entered) {
+      const bh = this.bandBottom - this.bandTop;
+      ctx.drawImage(this.word, 0, this.bandTop, w, bh, 0, this.bandTop, w, bh);
+    }
+    if (live) {
+      const reg = this.drawFabric(bx0, by0, bx1, by1);
+      if (reg) ctx.drawImage(this.fab, reg[0], reg[1], reg[2], reg[3], reg[0], reg[1], reg[2], reg[3]);
+    }
+    if (!live && !this.sweep && !this.wipe) this.dirty = false;
+  }
+  frame() {
+    const now = performance.now();
+    this.t += Math.min((now - this.last) / 1000, 0.05);
+    this.last = now;
+    const L = this.linger();
+    while (this.pts.length && this.t - this.pts[0].born > 0.16 + Math.max(L, this.pts[0].life || 0) * 1.01 + 1.6) this.pts.shift();
+    if (this.texMix < 1) { this.texMix = Math.min(1, this.texMix + Math.min((now - this.last) / 1000 + 0.016, 0.05) / 0.45); this.dirty = true; }
+    if (this.wipe) {
+      const f = this.wipe;
+      f.p = Math.min(1, f.p + Math.min((now - (f.lastT || now)) / 1000, 0.05) / f.dur);
+      f.lastT = now;
+      while (f.emitted < f.p) {
+        this.pts.push({ x: Math.random() * this.w, y: Math.random() * this.h, born: this.t + Math.random() * 0.1, seed: Math.random() * 1000, r0: this.baseR() * (0.55 + Math.random() * 0.6), drop: Math.random() < 0.4, life: 1.6, bloom: 1.25 + Math.random() * 1.3 });
+        f.emitted += 0.0038;
+      }
+      if (f.p >= 1) {
+        const img = f.img;
+        this.wipe = null;
+        this.coverTimer = setTimeout(() => this.onCovered(img), 300);
+      }
+      this.dirty = true;
+    }
+    if (this.sweep) {
+      const s = this.sweep;
+      s.p = Math.min(1, s.p + Math.min((now - (s.lastT || now)) / 1000, 0.05) / s.dur);
+      s.lastT = now;
+      const bandH = Math.max(40, this.bandBottom - this.bandTop);
+      while (s.emitted < s.p) {
+        const q = s.emitted;
+        const x = s.dir > 0 ? -0.1 * this.w + q * 1.2 * this.w : 1.1 * this.w - q * 1.2 * this.w;
+        const y = this.cy + Math.sin(q * 5.2 + 0.6) * bandH * 0.55 - bandH * 0.05;
+        this.spawn(x, y, 900 * Math.sin(q * Math.PI));
+        s.emitted += 0.018;
+      }
+      if (s.p >= 1) this.sweep = null;
+      this.dirty = true;
+    }
+    if (this.scrollMode && this.entered) {
+      const sc = (document.scrollingElement || document.documentElement).scrollTop;
+      this.smoothScroll += (sc - this.smoothScroll) * 0.14;
+      if (Math.abs(sc - this.smoothScroll) < 0.4) this.smoothScroll = sc;
+      const k = this.opts.panelScale, H = this.h || 800;
+      const grow = H;
+      const p = Math.min(this.smoothScroll / grow, 1);
+      const e = p * p * p * (p * (p * 6 - 15) + 10);
+      const scale = k + (1 - k) * e;
+      const y = Math.round(-0.05 * H * (1 - e)) - Math.max(0, this.smoothScroll - grow);
+      this.o.style.transform = 'translateY(' + y + 'px) scale(' + scale + ')';
+      this.o.style.borderRadius = Math.round(18 * (1 - e)) + 'px';
+      this.o.style.boxShadow = '0 ' + Math.round(60 * (1 - e)) + 'px ' + Math.round(140 * (1 - e)) + 'px rgba(25,16,38,' + (0.3 * (1 - e)).toFixed(2) + '), 0 0 0 1px rgba(25,16,38,' + (0.1 * (1 - e)).toFixed(2) + ')';
+    }
+    if (this.pts.length || this.dirty) this.render();
+    this.raf = requestAnimationFrame(() => this.frame());
+  }
+}
+export function mountInkHero(sel, opts) {
+  const root = document.querySelector(sel || '[data-ink-hero]');
+  return root ? new InkHero(root, opts) : null;
+}

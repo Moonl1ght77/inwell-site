@@ -4,7 +4,6 @@ import '../styles/base.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Whatsapp from '../components/Whatsapp.astro';
-import Loader from '../components/Loader.astro';
 import { localePath } from '../i18n/t.js';
 
 const { lang = 'en', title, description = '', path = '/' } = Astro.props;
@@ -32,35 +31,8 @@ const canonicalUrl = new URL(localePath(lang, path), Astro.site);
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
     <title>{title} — InWELL</title>
-    <script is:inline>
-      // Loader 显示控制第一、二条：先在首帧前给 <html> 打 .iw-js 标记（loader 默认
-      // display:none，只在 .iw-js 下才显示——JS 挂了/被拦截时页面正常裸显，不会被
-      // 遮住）；再同步判断要不要跳过，是则加 .iw-no-loader 让 loader 从第一帧起就
-      // 不显示，避免先闪一下再被 JS 藏起来。
-      // 跳过条件：reduced-motion，或"站内跳转进来"（document.referrer 同源）。
-      // 直接打开、以及任何 F5 刷新（含站内跳转后的刷新，referrer 会沿用跳转来源，
-      // 单靠它判不出刷新，所以再看 navigation type）都播——这是 loader 的记忆点，
-      // 别再退回"每会话只播一次"。referrer 首帧前就可读，不需要等 DOM。
-      (function () {
-        var html = document.documentElement;
-        html.classList.add('iw-js');
-        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var internal = false;
-        try {
-          internal = !!document.referrer
-            && new URL(document.referrer).origin === location.origin;
-        } catch (e) {}
-        var isReload = false;
-        try {
-          var nav = performance.getEntriesByType('navigation')[0];
-          isReload = !!nav && nav.type === 'reload';
-        } catch (e) {}
-        if (reduced || (internal && !isReload)) html.classList.add('iw-no-loader');
-      })();
-    </script>
   </head>
   <body>
-    <Loader />
     <Header lang={lang} path={path} />
     <main>
       <slot />

@@ -33,10 +33,7 @@ const { lang = 'en' } = Astro.props;
   </div>
 
   <div class="iw-hero-word" data-iw-hero="word">
-    <canvas class="iw-hero-word-canvas" data-iw-hero-word={site.brand} data-gl-source aria-hidden="true"></canvas>
-    {/* WebGL 鼠标流体位移层：上面那块 2D canvas 当纹理源，这里按流场偏移 uv 重画。
-        WebGL 起不来时 hero-gl.js 把这块 display:none，2D 层原样显示。 */}
-    <canvas class="iw-hero-gl-canvas" data-iw-hero-gl aria-hidden="true"></canvas>
+    <canvas class="iw-hero-word-canvas" data-iw-hero-word={site.brand} aria-hidden="true"></canvas>
     {/* JS 挂了/被拦了就是这个纯文字巨字兜底（同排版），canvas 起来后 JS 把它视觉隐藏
         但留在无障碍树里——canvas 是 aria-hidden，页面的 h1 只能靠它。 */}
     <h1 class="iw-hero-word-fallback">{site.brand}</h1>
@@ -50,17 +47,13 @@ const { lang = 'en' } = Astro.props;
 <script>
   import gsap from 'gsap';
   import { initHeroWord } from '../scripts/hero-word.js';
-  import { initHeroGL } from '../scripts/hero-gl.js';
 
   const hero = document.querySelector('.iw-hero');
   if (hero) {
     // 先起 canvas：这行抛错/返回 null 的话下面的 gsap.set 都不会执行，
     // h1 巨字兜底原样显示，不会出现"字被藏了 canvas 又没画"的黑屏。
+    // （原 WebGL 位移层已随 InkHero 方案移除——首屏交互整体由 InkHero 覆盖层接管。）
     const word = initHeroWord();
-    // 再叠 WebGL 位移层（内部查不到节点/WebGL 不可用就自己 return，2D 层不受影响）。
-    // 挂在这里而不是 Base.astro：initHeroWord 就在这个文件，顺序才有保证，
-    // 而且这段脚本只随含 Hero 的页面下发，其余 51 页零成本。
-    initHeroGL();
 
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const q = (n) => hero.querySelector(`[data-iw-hero="${n}"]`);
@@ -194,8 +187,7 @@ const { lang = 'en' } = Astro.props;
     justify-content: center;
   }
 
-  .iw-hero-word-canvas,
-  .iw-hero-gl-canvas {
+  .iw-hero-word-canvas {
     position: absolute;
     inset: 0;
     width: 100%;

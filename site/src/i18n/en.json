@@ -131,5 +131,6 @@
   "contact.f.country": "Country",
   "contact.f.email": "Email",
   "contact.f.phone": "Phone (WhatsApp)",
-  "contact.f.message": "Message"
+  "contact.f.message": "Message",
+  "inkhero.hint": "Click anywhere to enter"
 }
