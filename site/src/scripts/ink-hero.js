@@ -76,7 +76,13 @@ export class InkHero {
   linger() { return this.opts.lingerSec; }
   resize() {
     this.w = this.canvas.clientWidth | 0; this.h = this.canvas.clientHeight | 0;
-    for (const k of [this.canvas, this.word, this.fab]) { k.width = this.w; k.height = this.h; }
+    // DPR 适配：backing store 按物理像素建，坐标系用 setTransform 缩回逻辑像素——
+    // 不做这步，屏幕缩放/浏览器缩放下巨字整体发糊。封顶 2，高分屏别烧 4 倍以上光栅。
+    this.dpr = Math.min(devicePixelRatio || 1, 2);
+    for (const k of [this.canvas, this.word, this.fab]) {
+      k.width = this.w * this.dpr; k.height = this.h * this.dpr;
+      k.getContext('2d').setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    }
     this.layoutWord();
     this.dirty = true;
   }
@@ -286,13 +292,16 @@ export class InkHero {
       if (c.y + c.r > by1) by1 = c.y + c.r;
     }
     if (live) { this.traceTrail(ctx); ctx.fillStyle = this.INK; ctx.fill(); }
+    // 跨 canvas 的 9 参 drawImage：源矩形按源画布的物理像素算（×dpr），
+    // 目标矩形在 transform 下按逻辑像素——两边混着写就会糊或错位。
+    const k = this.dpr || 1;
     if (this.wordReady && !this.entered) {
       const bh = this.bandBottom - this.bandTop;
-      ctx.drawImage(this.word, 0, this.bandTop, w, bh, 0, this.bandTop, w, bh);
+      ctx.drawImage(this.word, 0, this.bandTop * k, w * k, bh * k, 0, this.bandTop, w, bh);
     }
     if (live) {
       const reg = this.drawFabric(bx0, by0, bx1, by1);
-      if (reg) ctx.drawImage(this.fab, reg[0], reg[1], reg[2], reg[3], reg[0], reg[1], reg[2], reg[3]);
+      if (reg) ctx.drawImage(this.fab, reg[0] * k, reg[1] * k, reg[2] * k, reg[3] * k, reg[0], reg[1], reg[2], reg[3]);
     }
     if (!live && !this.sweep && !this.wipe) this.dirty = false;
   }
