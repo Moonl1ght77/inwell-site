@@ -132,5 +132,6 @@
   "contact.f.email": "邮箱",
   "contact.f.phone": "电话（WhatsApp）",
   "contact.f.message": "留言",
-  "inkhero.hint": "点击任意位置进入"
+  "inkhero.hint": "点击任意位置进入",
+  "inkhero.scroll": "向下滚动继续"
 }

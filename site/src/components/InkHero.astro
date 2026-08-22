@@ -37,7 +37,7 @@ const { lang = 'en' } = Astro.props;
     </div>
     <canvas data-ih-canvas></canvas>
     <video data-ih-video src="/hero/hero-video.mp4" muted loop playsinline preload="auto"></video>
-    <p class="ih-hint" data-ih-hint>{t(lang, 'inkhero.hint')}</p>
+    <p class="ih-hint" data-ih-hint data-scroll-text={t(lang, 'inkhero.scroll')}>{t(lang, 'inkhero.hint')}</p>
   </div>
 </div>
 
@@ -49,10 +49,10 @@ const { lang = 'en' } = Astro.props;
 </noscript>
 
 <style is:global>
-  /* 跑道：占两个视口高。第 1 个视口是面板长满全屏的行程，第 2 个视口是它上移
-     让位的行程——正文从跑道之后才开始，长满时背景必然空白、滑走时正文刚好
-     顶到视口顶，一比一无缝交接（ink-hero.js 里 grow=H、超出后 1:1 上移）。 */
-  .ih-root { position: relative; height: 200svh; }
+  /* 跑道 = 1 屏拉远（全屏→展厅屏框）+ 0.6 屏展厅停留 + 1 屏让位上移。
+     正文从跑道之后才开始，交接时正文刚好顶到视口顶（1:1 上移）。
+     0.6 这个数与 ink-hero.js 的 HOLD 常量对应，改一个要同步改另一个。 */
+  .ih-root { position: relative; height: 260svh; }
 
   /* 面板态藏 header：margins 里露导航文字很脏。让位行程过半再还回来。 */
   body.ih-open .iw-header { opacity: 0; pointer-events: none; }

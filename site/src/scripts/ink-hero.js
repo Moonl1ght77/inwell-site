@@ -8,6 +8,11 @@
 // 墨溶在视频里，不会有残留描边挂在画面上
 const INK_OUT_DUR = 0.55;
 
+// 展厅停留行程（单位：视口高）。镜头拉远到位后停这么久再让位给正文，
+// 不然刚看清展厅就滑走了。跑道总高 = 1(拉远) + HOLD(停留) + 1(让位)，
+// 改这个数要同步改 InkHero.astro 里 .ih-root 的 height。
+const HOLD = 0.6;
+
 // 展厅渲染图（/hero/stage.png）里那块嵌墙黑屏的几何，比例来自实测：
 // 图 1536×1024，黑屏 x 27.9%~72.3%（宽 44.4%）、y 33.5%~64.8%（高 31.3%）。
 // 背景用 cover 铺满，所以要按同样的 cover 缩放把这几个比例换算成视口像素。
@@ -168,16 +173,20 @@ export class InkHero {
   enter(instant) {
     if (this.entered) return;
     this.entered = true;
-    const f = this.panelFit(); // 精确落进背景图那块嵌墙黑屏
+    // 进入即全屏沉浸（镜头在屏幕里），往下滑才拉远成展厅墙上的屏——见 scrollMode。
     // 面板底保持白：正式视频是白底素材，转墨色会让视频铺满时跳一下、四周还露深边。
     // 墨迹本身仍是深色（白底泼黑墨，更像水墨），过渡全程无色跳。
     this.o.style.background = '#FFFFFF';
-    this.o.style.transform = 'translate(' + f.dx + 'px,' + f.dy + 'px) scale(' + f.sx.toFixed(4) + ',' + f.sy.toFixed(4) + ')';
-    this.o.style.borderRadius = '2px'; // 嵌墙屏是方角
-    // 屏幕溢光（背景图墙上本来就有紫光，这里补一层让视频亮度接上），不加深色描边
-    this.o.style.boxShadow = '0 0 90px 12px rgba(160,110,255,.30)';
+    this.o.style.transform = 'none';
+    this.o.style.borderRadius = '0';
+    this.o.style.boxShadow = 'none';
     if (this.hint) this.hint.style.opacity = '0';
     const arm = () => {
+      // 提示文案换成"下滑"（进入前是"点击进入"），拉远开始后由 scrollMode 淡掉
+      if (this.hint) {
+        this.hint.textContent = this.hint.dataset.scrollText || this.hint.textContent;
+        this.hint.style.opacity = '1';
+      }
       window.dispatchEvent(new Event('iw:loaded'));
       this.o.style.transition = 'none';
       this.smoothScroll = 0;
@@ -457,25 +466,28 @@ export class InkHero {
       this.smoothScroll += (sc - this.smoothScroll) * 0.14;
       if (Math.abs(sc - this.smoothScroll) < 0.4) this.smoothScroll = sc;
       const H = this.h || 800;
-      const grow = H;
+      const grow = H;          // 第 1 屏：镜头从全屏拉远到展厅屏框
+      const hold = H * HOLD;   // 第 2 段：展厅停住给人看清，之后才让位
       const p = Math.min(this.smoothScroll / grow, 1);
       const e = p * p * p * (p * (p * 6 - 15) + 10);
-      const f = this.panelFit(); // 起点=嵌在背景屏框里，终点=铺满视口
-      const sx = f.sx + (1 - f.sx) * e;
-      const sy = f.sy + (1 - f.sy) * e;
-      const off = Math.max(0, this.smoothScroll - grow); // 让位行程的位移
-      const x = Math.round(f.dx * (1 - e));
-      const y = Math.round(f.dy * (1 - e)) - off;
+      // 镜头拉远：起点=全屏沉浸，终点=嵌在展厅墙上的屏框里（e:0→1）
+      const f = this.panelFit();
+      const sx = 1 + (f.sx - 1) * e;
+      const sy = 1 + (f.sy - 1) * e;
+      const off = Math.max(0, this.smoothScroll - grow - hold); // 停留结束才让位
+      const x = Math.round(f.dx * e);
+      const y = Math.round(f.dy * e) - off;
       // 展厅是 fixed 的，让位阶段跟着面板一起滑走，不然会钉在原地不动
       if (this.stage) this.stage.style.transform = 'translateY(' + (-off) + 'px)';
+      // 全屏沉浸时提示可以往下滑，开始拉远就淡掉
+      if (this.hint) this.hint.style.opacity = e < 0.06 ? '1' : '0';
       // 让位行程过半才把 header 还回来（面板/长满期间 margins 里不露导航文字）
-      document.body.classList.toggle('ih-open', this.smoothScroll < grow * 1.5);
+      document.body.classList.toggle('ih-open', this.smoothScroll < grow + hold + H * 0.5);
       this.o.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')';
-      this.o.style.borderRadius = (2 * (1 - e)).toFixed(1) + 'px';
-      // 屏幕溢光随长满进度淡出（铺满视口就没有墙可照了）
-      const q = 1 - e;
-      this.o.style.boxShadow = '0 0 ' + Math.round(90 * q) + 'px ' + Math.round(12 * q)
-        + 'px rgba(160,110,255,' + (0.3 * q).toFixed(2) + ')';
+      this.o.style.borderRadius = (2 * e).toFixed(1) + 'px';
+      // 屏幕溢光随拉远渐显（全屏时没有墙可照，缩进屏框才有）
+      this.o.style.boxShadow = '0 0 ' + Math.round(90 * e) + 'px ' + Math.round(12 * e)
+        + 'px rgba(160,110,255,' + (0.3 * e).toFixed(2) + ')';
     }
     if (this.pts.length || this.dirty) this.render();
     this.raf = requestAnimationFrame(() => this.frame());
