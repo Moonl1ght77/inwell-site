@@ -36,6 +36,7 @@ export class InkHero {
     this.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.coarse = matchMedia('(pointer: coarse)').matches;
     document.documentElement.style.overflow = 'hidden'; // 进入前锁滚动
+    document.body.classList.add('ih-open'); // 面板/玩墨期间藏 header（CSS 在 InkHero.astro）
     this.ro = new ResizeObserver(() => this.resize());
     this.ro.observe(this.canvas);
     this.onMove = (e) => this.pointer(e);
@@ -65,6 +66,7 @@ export class InkHero {
     this.raf = requestAnimationFrame(() => this.frame());
   }
   destroy() {
+    document.body.classList.remove('ih-open');
     cancelAnimationFrame(this.raf);
     [this.sweepTimer, this.enterTimer, this.floodTimer, this.coverTimer, this.dwellTimer, this.videoTimer, this.cleanTimer].forEach(clearTimeout);
     clearInterval(this.loopTimer);
@@ -169,6 +171,7 @@ export class InkHero {
     if (!this.entered) return;
     this.scrollMode = false; this.smoothScroll = 0;
     document.documentElement.style.overflow = 'hidden';
+    document.body.classList.add('ih-open');
     (document.scrollingElement || document.documentElement).scrollTop = 0;
     this.o.style.transition = this.TRANS;
     [this.enterTimer, this.floodTimer, this.coverTimer, this.dwellTimer, this.videoTimer, this.cleanTimer].forEach(clearTimeout);
@@ -352,6 +355,8 @@ export class InkHero {
       const e = p * p * p * (p * (p * 6 - 15) + 10);
       const scale = k + (1 - k) * e;
       const y = Math.round(-0.05 * H * (1 - e)) - Math.max(0, this.smoothScroll - grow);
+      // 让位行程过半才把 header 还回来（面板/长满期间 margins 里不露导航文字）
+      document.body.classList.toggle('ih-open', this.smoothScroll < grow * 1.5);
       this.o.style.transform = 'translateY(' + y + 'px) scale(' + scale + ')';
       this.o.style.borderRadius = Math.round(18 * (1 - e)) + 'px';
       this.o.style.boxShadow = '0 ' + Math.round(60 * (1 - e)) + 'px ' + Math.round(140 * (1 - e)) + 'px rgba(25,16,38,' + (0.3 * (1 - e)).toFixed(2) + '), 0 0 0 1px rgba(25,16,38,' + (0.1 * (1 - e)).toFixed(2) + ')';

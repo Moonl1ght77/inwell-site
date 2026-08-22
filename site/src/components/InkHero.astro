@@ -22,6 +22,24 @@ const { lang = 'en' } = Astro.props;
   </div>
 </div>
 
+<noscript>
+  <style>
+    /* JS 挂了：整层（含 200svh 跑道）移除，页面正常裸显 */
+    .ih-root { display: none; }
+  </style>
+</noscript>
+
+<style is:global>
+  /* 跑道：占两个视口高。第 1 个视口是面板长满全屏的行程，第 2 个视口是它上移
+     让位的行程——正文从跑道之后才开始，长满时背景必然空白、滑走时正文刚好
+     顶到视口顶，一比一无缝交接（ink-hero.js 里 grow=H、超出后 1:1 上移）。 */
+  .ih-root { position: relative; height: 200svh; }
+
+  /* 面板态藏 header：margins 里露导航文字很脏。让位行程过半再还回来。 */
+  body.ih-open .iw-header { opacity: 0; pointer-events: none; }
+  .iw-header { transition: opacity .45s ease; }
+</style>
+
 <style>
   .ih-overlay {
     position: fixed; inset: 0; z-index: 90;
