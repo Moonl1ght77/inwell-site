@@ -15,6 +15,7 @@ export class InkHero {
     this.canvas = root.querySelector('[data-ih-canvas]');
     this.video = root.querySelector('[data-ih-video]');
     this.slides = root.querySelector('[data-ih-slides]');
+    this.stage = root.querySelector('.ih-stage');
     this.hint = root.querySelector('[data-ih-hint]');
     this.opts = Object.assign({ word: 'INWELL', lingerSec: 3, textureDwell: 1.6, panelScale: 0.62, autoSweep: true, imgBandRatio: 0.44 }, opts);
     this.INK = '#191026'; this.FABRIC_BASE = '#EFEAF7'; this.TAU = Math.PI * 2;
@@ -166,7 +167,8 @@ export class InkHero {
     this.o.style.background = '#FFFFFF';
     this.o.style.transform = 'translateY(' + Math.round(-0.05 * this.h) + 'px) scale(' + k + ')';
     this.o.style.borderRadius = '18px';
-    this.o.style.boxShadow = '0 60px 140px rgba(25,16,38,.3), 0 0 0 1px rgba(25,16,38,.1)';
+    // 嵌进展墙的观感：深色描边 + 外发光（屏幕溢光），不是浮在白底上的卡片
+    this.o.style.boxShadow = '0 0 0 10px #15151d, 0 0 70px 10px rgba(124,58,237,.35), 0 50px 120px rgba(0,0,0,.55)';
     if (this.hint) this.hint.style.opacity = '0';
     const arm = () => {
       window.dispatchEvent(new Event('iw:loaded'));
@@ -439,12 +441,19 @@ export class InkHero {
       const p = Math.min(this.smoothScroll / grow, 1);
       const e = p * p * p * (p * (p * 6 - 15) + 10);
       const scale = k + (1 - k) * e;
-      const y = Math.round(-0.05 * H * (1 - e)) - Math.max(0, this.smoothScroll - grow);
+      const off = Math.max(0, this.smoothScroll - grow); // 让位行程的位移
+      const y = Math.round(-0.05 * H * (1 - e)) - off;
+      // 展厅是 fixed 的，让位阶段跟着面板一起滑走，不然会钉在原地不动
+      if (this.stage) this.stage.style.transform = 'translateY(' + (-off) + 'px)';
       // 让位行程过半才把 header 还回来（面板/长满期间 margins 里不露导航文字）
       document.body.classList.toggle('ih-open', this.smoothScroll < grow * 1.5);
       this.o.style.transform = 'translateY(' + y + 'px) scale(' + scale + ')';
       this.o.style.borderRadius = Math.round(18 * (1 - e)) + 'px';
-      this.o.style.boxShadow = '0 ' + Math.round(60 * (1 - e)) + 'px ' + Math.round(140 * (1 - e)) + 'px rgba(25,16,38,' + (0.3 * (1 - e)).toFixed(2) + '), 0 0 0 1px rgba(25,16,38,' + (0.1 * (1 - e)).toFixed(2) + ')';
+      // 与 enter() 的嵌墙阴影同一套，随长满进度 e 归零（长满全屏就没有墙框了）
+      const q = 1 - e;
+      this.o.style.boxShadow = '0 0 0 ' + (10 * q).toFixed(1) + 'px rgba(21,21,29,' + q.toFixed(2)
+        + '), 0 0 ' + Math.round(70 * q) + 'px ' + Math.round(10 * q) + 'px rgba(124,58,237,' + (0.35 * q).toFixed(2)
+        + '), 0 ' + Math.round(50 * q) + 'px ' + Math.round(120 * q) + 'px rgba(0,0,0,' + (0.55 * q).toFixed(2) + ')';
     }
     if (this.pts.length || this.dirty) this.render();
     this.raf = requestAnimationFrame(() => this.frame());

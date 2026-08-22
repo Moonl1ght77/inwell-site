@@ -23,6 +23,17 @@ const { lang = 'en' } = Astro.props;
 </svg>
 
 <div class="ih-root" data-ink-hero>
+  {/* 展厅：面板收成小屏后露在背后，视频像嵌在展墙上的大屏在放。纯 CSS 透视，
+      零素材依赖。sticky 钉在跑道里，让位时随跑道滑走。 */}
+  <div class="ih-stage" aria-hidden="true">
+    <div class="ih-stage-lights"><i></i><i></i><i></i><i></i></div>
+    <div class="ih-stage-wall"></div>
+    <div class="ih-stage-side ih-stage-side--l"></div>
+    <div class="ih-stage-side ih-stage-side--r"></div>
+    <div class="ih-stage-floor"></div>
+    <div class="ih-stage-glow"></div>
+  </div>
+
   <div class="ih-overlay" data-ih-overlay>
     <div class="ih-slides" data-ih-slides aria-hidden="true">
       <img src="/hero/1.png" alt="" loading="eager" />
@@ -64,6 +75,67 @@ const { lang = 'en' } = Astro.props;
       box-shadow .95s cubic-bezier(.65,0,.15,1), background .45s ease;
   }
   .ih-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+  /* ---- 展厅场景（面板背后）----
+     fixed 而不是 sticky：InkHero 在 main 里，前面有 header 占位（约 76px），
+     sticky 会从那儿开始、顶部露白。让位时由 JS 给它同步 translateY。 */
+  .ih-stage {
+    position: fixed; inset: 0; z-index: 1;
+    overflow: hidden;
+    background: linear-gradient(#3a3a45 0%, #43434f 40%, #35353f 66%, #1a1a22 100%);
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  /* 正墙：屏幕嵌在它上面，中部略亮做出屏幕溢光。上下留空给灯管和地面。 */
+  .ih-stage-wall {
+    position: absolute; left: 50%; top: 15%;
+    width: min(1240px, 78vw); height: 60%;
+    transform: translateX(-50%);
+    background:
+      radial-gradient(62% 50% at 50% 50%, rgba(124, 58, 237, 0.22), transparent 72%),
+      linear-gradient(#4a4a57, #2f2f3a);
+    box-shadow: 0 50px 130px rgba(0, 0, 0, 0.5);
+  }
+
+  /* 两侧墙：斜切造透视纵深，越靠外越暗 */
+  .ih-stage-side {
+    position: absolute; top: 0; width: 30%; height: 76%;
+    background: linear-gradient(90deg, #22222b, #4c4c59);
+  }
+  .ih-stage-side--l { left: 0; clip-path: polygon(0 0, 100% 14%, 100% 92%, 0 100%); }
+  .ih-stage-side--r { right: 0; transform: scaleX(-1); clip-path: polygon(0 0, 100% 14%, 100% 92%, 0 100%); }
+
+  /* 地面：真 3D 透视（rotateX）+ 反光，格线自然近疏远密 */
+  .ih-stage-floor {
+    position: absolute; left: -60%; right: -60%; bottom: 0; height: 62%;
+    transform: perspective(560px) rotateX(74deg);
+    transform-origin: bottom center;
+    background:
+      linear-gradient(rgba(190, 190, 210, 0.34), rgba(120, 120, 145, 0.10) 40%, transparent 72%),
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.10) 0 2px, transparent 2px 132px),
+      repeating-linear-gradient(rgba(255, 255, 255, 0.08) 0 2px, transparent 2px 132px),
+      #2b2b35;
+  }
+
+  /* 顶部灯管：越远越短越暗，纵深全靠它。放在墙之上不被盖住。 */
+  .ih-stage-lights { position: absolute; left: 0; right: 0; top: 0; height: 22%; z-index: 2; }
+  .ih-stage-lights i {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    height: 6px; border-radius: 5px;
+    background: linear-gradient(90deg, transparent, #fff 10%, #fff 90%, transparent);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.85), 0 0 70px rgba(196, 181, 253, 0.5);
+  }
+  .ih-stage-lights i:nth-child(1) { top: 14%; width: 86%; opacity: 1; }
+  .ih-stage-lights i:nth-child(2) { top: 38%; width: 72%; opacity: 0.82; }
+  .ih-stage-lights i:nth-child(3) { top: 60%; width: 60%; opacity: 0.62; }
+  .ih-stage-lights i:nth-child(4) { top: 80%; width: 50%; opacity: 0.42; }
+
+  /* 环境紫光：把冷灰场景拉回品牌调 */
+  .ih-stage-glow {
+    position: absolute; inset: 0; z-index: 3;
+    background: radial-gradient(48% 42% at 50% 44%, rgba(124, 58, 237, 0.18), transparent 74%);
+  }
   .ih-slides, .ih-slides img, .ih-overlay canvas, .ih-overlay video { position: absolute; inset: 0; width: 100%; height: 100%; }
   .ih-slides { pointer-events: none; }
   .ih-slides img { object-fit: cover; opacity: 0; transition: opacity .6s ease; }
