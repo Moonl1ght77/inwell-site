@@ -164,8 +164,12 @@ export class InkHero {
       document.documentElement.style.overflow = '';
     };
     if (instant) { this.showVideo(); arm(); return; }
+    // 纯 crossfade 过渡（Joe 定稿：不要泼墨闪图那下"轮播感"）：
+    // 玩墨残迹立即清掉 → 收框 .95s 与 背景白→墨 .8s 同步进行 → 视频 0.7s 淡入。
+    this.sweep = null; this.wipe = null;
+    this.pts = []; this.dirty = true;
+    this.videoTimer = setTimeout(() => this.showVideo(), 550);
     this.enterTimer = setTimeout(arm, 1000);
-    this.floodTimer = setTimeout(() => { this.sweep = null; this.startWipe(0); }, 650);
   }
   replay() {
     if (!this.entered) return;
