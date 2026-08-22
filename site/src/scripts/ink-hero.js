@@ -153,7 +153,9 @@ export class InkHero {
     if (this.entered) return;
     this.entered = true;
     const k = this.opts.panelScale;
-    this.o.style.background = this.INK;
+    // 面板底保持白：正式视频是白底素材，转墨色会让视频铺满时跳一下、四周还露深边。
+    // 墨迹本身仍是深色（白底泼黑墨，更像水墨），过渡全程无色跳。
+    this.o.style.background = '#FFFFFF';
     this.o.style.transform = 'translateY(' + Math.round(-0.05 * this.h) + 'px) scale(' + k + ')';
     this.o.style.borderRadius = '18px';
     this.o.style.boxShadow = '0 60px 140px rgba(25,16,38,.3), 0 0 0 1px rgba(25,16,38,.1)';
@@ -249,7 +251,8 @@ export class InkHero {
   }
   paintTex(g, idx, x0, y0, bw, bh) {
     const img = this.texImgs[idx % this.texImgs.length];
-    g.fillStyle = this.entered ? this.INK : this.FABRIC_BASE;
+    // 进入态墨滴内的兜底色跟面板底一致（白），视频没帧时也不会闪出深色块
+    g.fillStyle = this.entered ? '#FFFFFF' : this.FABRIC_BASE;
     g.fillRect(x0, y0, bw, bh);
     if (this.entered) {
       // 进入态墨滴里露"正在播的视频帧"（与 <video> object-fit:cover 同参对齐，

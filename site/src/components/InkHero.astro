@@ -52,7 +52,8 @@ const { lang = 'en' } = Astro.props;
   .ih-slides { pointer-events: none; }
   .ih-slides img { object-fit: cover; opacity: 0; transition: opacity .6s ease; }
   .ih-overlay canvas { touch-action: none; }
-  .ih-overlay video { object-fit: cover; opacity: 0; transition: opacity .7s ease; pointer-events: none; background: #191026; }
+  /* background 跟面板底一致（白）：视频是白底素材，垫深色会在加载/letterbox 处露深边 */
+  .ih-overlay video { object-fit: cover; opacity: 0; transition: opacity .7s ease; pointer-events: none; background: #fff; }
   .ih-hint {
     position: absolute; left: 0; right: 0; bottom: 26px; margin: 0; text-align: center;
     font-size: 12px; letter-spacing: 4px; text-transform: uppercase; font-weight: 600;
