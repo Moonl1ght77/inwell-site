@@ -147,7 +147,8 @@ export class InkHero {
     this.everStroked = true;
     this.sweep = { p: 0, emitted: 0, dir, dur: 1.15 };
   }
-  startWipe(i) { this.texIdx = i; this.texPrev = null; this.texMix = 1; this.wipe = { p: 0, emitted: 0, dur: 0.55, img: i }; }
+  // dur 0.55→0.85：Joe 要泼墨铺开慢一点点（这个数就是泼满全屏的秒数）
+  startWipe(i) { this.texIdx = i; this.texPrev = null; this.texMix = 1; this.wipe = { p: 0, emitted: 0, dur: 0.85, img: i }; }
   enter(instant) {
     if (this.entered) return;
     this.entered = true;
