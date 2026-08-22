@@ -42,6 +42,9 @@ export class InkHero {
       im.onload = () => { this.dirty = true; };
       return im;
     });
+    // 视频从一开始就在后台静音跑（opacity 0 时浏览器照常解码，不会节流）：
+    // 这样点进去接的是当前进度、画面已有内容，不会每次都从开头那段空白重来。
+    this.playVideo();
     this.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.coarse = matchMedia('(pointer: coarse)').matches;
     document.documentElement.style.overflow = 'hidden'; // 进入前锁滚动
@@ -181,7 +184,7 @@ export class InkHero {
     // → 泼墨（paintTex 进入态画视频帧）→ 盖满后真 <video> 同画面淡入 → 墨散。
     this.sweep = null; this.wipe = null;
     this.pts = []; this.dirty = true;
-    if (this.video) { const pr = this.video.play && this.video.play(); if (pr && pr.catch) pr.catch(() => {}); }
+    this.playVideo(); // 自动播放被拒时，这次点击是用户手势，补一次必成
     this.floodTimer = setTimeout(() => this.startWipe(0), 450);
     this.enterTimer = setTimeout(arm, 1000);
   }
@@ -194,7 +197,8 @@ export class InkHero {
     this.o.style.transition = this.TRANS;
     [this.enterTimer, this.floodTimer, this.coverTimer, this.dwellTimer, this.videoTimer, this.cleanTimer].forEach(clearTimeout);
     this.entered = false; this.wipe = null; this.videoOn = false; this.inkOutAt = null;
-    if (this.video) { this.video.style.opacity = '0'; this.video.pause && this.video.pause(); }
+    // 只藏不停：视频继续在后台跑，下次进来接着当前进度而不是倒回开头
+    if (this.video) this.video.style.opacity = '0';
     for (const im of this.slides.children) im.style.opacity = '0';
     this.slideIdx = -1;
     this.pts = []; this.lastPtrT = -1;
@@ -214,12 +218,20 @@ export class InkHero {
   // 泼墨盖满即直接淡入视频（图 1-5 轮播已按 Joe 要求砍掉：进入后不轮播，
   // 泼墨里露的图 1 只当过渡帧；图组仍留在 DOM——玩墨阶段的画墨露图还在用）
   onCovered() { this.showVideo(); }
+  // 起播（幂等）：muted+playsinline 下浏览器允许自动播放；被拒也不报错，
+  // 点击进入时还有一次用户手势兜底
+  playVideo() {
+    const v = this.video;
+    if (!v || !v.play) return;
+    const pr = v.play();
+    if (pr && pr.catch) pr.catch(() => {});
+  }
+
   showVideo() {
     this.videoOn = true;
     if (this.video) {
       this.video.style.opacity = '1';
-      const pr = this.video.play && this.video.play();
-      if (pr && pr.catch) pr.catch(() => {});
+      this.playVideo();
     }
     // 视频淡入的同时墨层同步溶解：不这么做，视频铺满后墨块的深色边缘会一直
     // 浮在视频上（Joe 反馈的"墨又出现"其实是这层残留描边）。
