@@ -223,6 +223,7 @@ export class InkHero {
     const a = Math.min(1, age / 0.16), grow = a * (2 - a);
     const L = p.life != null ? p.life : this.linger(), hold = L * 0.3, fade = L * 0.7;
     const d = age <= hold ? 1 : Math.pow(Math.max(0, 1 - (age - hold) / fade), 1.7);
+    p._d = d; // 存衰减系数：computeCircles 拿它算整层淡出
     if (d <= 0) return 0;
     const wob = 1 + 0.15 * Math.sin(p.seed + this.t * 2.1) + 0.09 * Math.sin(p.seed * 2.7 - this.t * 3.3);
     const bl = p.bloom ? 1 + (p.bloom - 1) * Math.min(1, age / 2.6) : 1;
@@ -230,16 +231,26 @@ export class InkHero {
   }
   computeCircles() {
     const out = [];
+    // 小于 goo 模糊半径量级的圆要丢掉：滤镜的 alpha 放大会把这种小圆的模糊边
+    // 重新推成硬边细环，消散尾声就会在画面上留一层灰色轮廓网（Joe: "墨快消失
+    // 时又出现一次"）。同时记录最大衰减系数，用来给整层做淡出。
+    const minR = Math.max(7, this.baseR() * 0.11);
+    let fade = 0;
     for (const p of this.pts) {
       const r = this.ptR(p);
-      if (r < 0.6) continue;
+      if (p._d > fade) fade = p._d;
+      if (r < minR) continue;
       const x = p.x + Math.sin(p.seed * 3 + this.t * 0.7) * 3, y = p.y + Math.cos(p.seed * 2 + this.t * 0.6) * 2;
       out.push({ x, y, r });
       if (p.drop) {
         const fl = 1.35 + (this.t - p.born) * 0.25;
-        out.push({ x: x + Math.sin(p.seed) * r * fl, y: y + Math.cos(p.seed * 1.3) * r * fl, r: r * 0.18 });
+        const dr = r * 0.18;
+        if (dr >= minR) out.push({ x: x + Math.sin(p.seed) * r * fl, y: y + Math.cos(p.seed * 1.3) * r * fl, r: dr });
       }
     }
+    // 尾声整层淡出：最"新鲜"的墨滴决定整层不透明度，全部临近消散时整层归零，
+    // 不会出现"缩到很小忽然还看得见"的回光
+    this._fade = Math.min(1, fade * 1.35);
     this._circles = out;
     return out;
   }
@@ -334,6 +345,7 @@ export class InkHero {
       const mask = this.inkMask(1);
       ctx.save();
       ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.globalAlpha = this._fade; // 消散尾声整层淡出，不留回光
       ctx.drawImage(mask, 0, 0);
       ctx.restore();
     }
@@ -346,7 +358,11 @@ export class InkHero {
     }
     if (live) {
       const reg = this.drawFabric(bx0, by0, bx1, by1);
-      if (reg) ctx.drawImage(this.fab, reg[0] * k, reg[1] * k, reg[2] * k, reg[3] * k, reg[0], reg[1], reg[2], reg[3]);
+      if (reg) {
+        ctx.globalAlpha = this._fade; // 与墨身同步淡出
+        ctx.drawImage(this.fab, reg[0] * k, reg[1] * k, reg[2] * k, reg[3] * k, reg[0], reg[1], reg[2], reg[3]);
+        ctx.globalAlpha = 1;
+      }
     }
     if (!live && !this.sweep && !this.wipe) this.dirty = false;
   }
