@@ -1,0 +1,49 @@
+---
+// 首页开场带：InkHero 让位后看到的第一段。轻、干净、不与 InkHero 的巨字重复——
+// 品牌词已经在 InkHero 里砸过了，这里只做主张 + 行动入口。
+// h1 在此（InkHero 是纯视觉层没有标题语义，全页唯一 h1 归这段）。
+import { t, localePath } from '../i18n/t.js';
+
+const { lang = 'en' } = Astro.props;
+---
+
+<section class="iw-section iw-home-intro">
+  <div class="iw-container">
+    <p class="iw-kicker" data-iw-reveal>{t(lang, 'hero.kicker')}</p>
+    <h1 class="iw-h2 iw-home-intro-title" data-iw-reveal data-iw-delay="1">{t(lang, 'hero.subtitle')}</h1>
+    <div class="iw-home-intro-actions" data-iw-reveal data-iw-delay="2">
+      <a class="iw-btn" href={localePath(lang, '/contact')}>{t(lang, 'hero.quoteCta')}</a>
+      <a class="iw-btn iw-btn--ghost" href={localePath(lang, '/fabrics')}>{t(lang, 'hero.exploreCta')}</a>
+    </div>
+    <p class="iw-home-intro-tagline" data-iw-reveal data-iw-delay="3">{t(lang, 'hero.tagline')}</p>
+  </div>
+</section>
+
+<style>
+  .iw-home-intro {
+    min-height: 52svh;
+    display: flex;
+    align-items: center;
+    background: var(--iw-bg);
+  }
+
+  .iw-home-intro-title {
+    max-width: 720px;
+    margin: 18px 0 0;
+  }
+
+  .iw-home-intro-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 34px;
+  }
+
+  .iw-home-intro-tagline {
+    margin: 42px 0 0;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--iw-gray-600);
+  }
+</style>

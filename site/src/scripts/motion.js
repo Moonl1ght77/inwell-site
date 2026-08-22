@@ -14,10 +14,14 @@ export function initMotion() {
   document.querySelectorAll('[data-iw-count]').forEach((el) => {
     const target = parseFloat(el.dataset.iwCount);
     const suffix = el.dataset.iwSuffix || '';
-    gsap.fromTo(el, { val: 0 }, {
+    if (!Number.isFinite(target)) return; // 数据坏了保底：留服务端渲染的原文
+    // tween 一个普通对象，别把自定义属性 tween 到 DOM 元素上——GSAP 的 CSSPlugin
+    // 会拦截 DOM 目标的未知属性，回读是 undefined，一路算成 NaN 打到屏上。
+    const obj = { val: 0 };
+    gsap.to(obj, {
       val: target, duration: 1.8, ease: 'power1.out',
       scrollTrigger: { trigger: el, start: 'top 86%' },
-      onUpdate() { el.textContent = Math.round(this.targets()[0].val) + suffix; },
+      onUpdate() { el.textContent = Math.round(obj.val) + suffix; },
     });
   });
 }
