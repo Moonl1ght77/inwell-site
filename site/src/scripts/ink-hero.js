@@ -9,10 +9,11 @@
 const INK_OUT_DUR = 0.55;
 
 // 展厅渲染图（/hero/stage.png）里那块嵌墙黑屏的几何，比例来自实测：
-// 图 1536×1024，黑屏 x 27.9%~72.3%（宽 44.4%）、垂直中心 49.2%。
-// 背景用 cover 铺满，所以要按同样的 cover 缩放把这几个比例换算成视口像素，
-// 面板才会正好嵌进屏框里。
-const STAGE = { ratio: 1536 / 1024, sw: 0.444, cx: 0.501, cy: 0.492 };
+// 图 1536×1024，黑屏 x 27.9%~72.3%（宽 44.4%）、y 33.5%~64.8%（高 31.3%）。
+// 背景用 cover 铺满，所以要按同样的 cover 缩放把这几个比例换算成视口像素。
+// **屏框比视口扁**，所以面板必须宽高分别缩放才嵌得进去（等比缩放会上下溢出）；
+// 视频是 object-fit:cover，面板变什么比例它都填满不变形。
+const STAGE = { ratio: 1536 / 1024, sw: 0.444, sh: 0.313, cx: 0.501, cy: 0.492 };
 
 export class InkHero {
   constructor(root, opts = {}) {
@@ -171,7 +172,7 @@ export class InkHero {
     // 面板底保持白：正式视频是白底素材，转墨色会让视频铺满时跳一下、四周还露深边。
     // 墨迹本身仍是深色（白底泼黑墨，更像水墨），过渡全程无色跳。
     this.o.style.background = '#FFFFFF';
-    this.o.style.transform = 'translate(' + f.dx + 'px,' + f.dy + 'px) scale(' + f.scale.toFixed(4) + ')';
+    this.o.style.transform = 'translate(' + f.dx + 'px,' + f.dy + 'px) scale(' + f.sx.toFixed(4) + ',' + f.sy.toFixed(4) + ')';
     this.o.style.borderRadius = '2px'; // 嵌墙屏是方角
     // 屏幕溢光（背景图墙上本来就有紫光，这里补一层让视频亮度接上），不加深色描边
     this.o.style.boxShadow = '0 0 90px 12px rgba(160,110,255,.30)';
@@ -234,9 +235,10 @@ export class InkHero {
     const cover = Math.max(vw / STAGE.ratio, vh); // cover 后图的显示高
     const iw = cover * STAGE.ratio, ih = cover;
     const ox = (vw - iw) / 2, oy = (vh - ih) / 2;
-    const scale = (iw * STAGE.sw) / vw;                  // 屏宽 ÷ 视口宽
+    const sx = (iw * STAGE.sw) / vw;   // 屏框宽 ÷ 视口宽
+    const sy = (ih * STAGE.sh) / vh;   // 屏框高 ÷ 视口高（跟 sx 不同，屏框更扁）
     const cx = ox + iw * STAGE.cx, cy = oy + ih * STAGE.cy;
-    return { scale, dx: Math.round(cx - vw / 2), dy: Math.round(cy - vh / 2) };
+    return { sx, sy, dx: Math.round(cx - vw / 2), dy: Math.round(cy - vh / 2) };
   }
 
   // 起播（幂等）。fromStart=true 时先归零：**每次点进入都要从第 0 秒开始**，
@@ -459,7 +461,8 @@ export class InkHero {
       const p = Math.min(this.smoothScroll / grow, 1);
       const e = p * p * p * (p * (p * 6 - 15) + 10);
       const f = this.panelFit(); // 起点=嵌在背景屏框里，终点=铺满视口
-      const scale = f.scale + (1 - f.scale) * e;
+      const sx = f.sx + (1 - f.sx) * e;
+      const sy = f.sy + (1 - f.sy) * e;
       const off = Math.max(0, this.smoothScroll - grow); // 让位行程的位移
       const x = Math.round(f.dx * (1 - e));
       const y = Math.round(f.dy * (1 - e)) - off;
@@ -467,7 +470,7 @@ export class InkHero {
       if (this.stage) this.stage.style.transform = 'translateY(' + (-off) + 'px)';
       // 让位行程过半才把 header 还回来（面板/长满期间 margins 里不露导航文字）
       document.body.classList.toggle('ih-open', this.smoothScroll < grow * 1.5);
-      this.o.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')';
+      this.o.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')';
       this.o.style.borderRadius = (2 * (1 - e)).toFixed(1) + 'px';
       // 屏幕溢光随长满进度淡出（铺满视口就没有墙可照了）
       const q = 1 - e;
