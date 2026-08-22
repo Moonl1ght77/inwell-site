@@ -8,6 +8,12 @@
 // 墨溶在视频里，不会有残留描边挂在画面上
 const INK_OUT_DUR = 0.55;
 
+// 展厅渲染图（/hero/stage.png）里那块嵌墙黑屏的几何，比例来自实测：
+// 图 1536×1024，黑屏 x 27.9%~72.3%（宽 44.4%）、垂直中心 49.2%。
+// 背景用 cover 铺满，所以要按同样的 cover 缩放把这几个比例换算成视口像素，
+// 面板才会正好嵌进屏框里。
+const STAGE = { ratio: 1536 / 1024, sw: 0.444, cx: 0.501, cy: 0.492 };
+
 export class InkHero {
   constructor(root, opts = {}) {
     this.root = root;
@@ -161,14 +167,14 @@ export class InkHero {
   enter(instant) {
     if (this.entered) return;
     this.entered = true;
-    const k = this.opts.panelScale;
+    const f = this.panelFit(); // 精确落进背景图那块嵌墙黑屏
     // 面板底保持白：正式视频是白底素材，转墨色会让视频铺满时跳一下、四周还露深边。
     // 墨迹本身仍是深色（白底泼黑墨，更像水墨），过渡全程无色跳。
     this.o.style.background = '#FFFFFF';
-    this.o.style.transform = 'translateY(' + Math.round(-0.05 * this.h) + 'px) scale(' + k + ')';
-    this.o.style.borderRadius = '18px';
-    // 嵌进展墙的观感：深色描边 + 外发光（屏幕溢光），不是浮在白底上的卡片
-    this.o.style.boxShadow = '0 0 0 10px #15151d, 0 0 70px 10px rgba(124,58,237,.35), 0 50px 120px rgba(0,0,0,.55)';
+    this.o.style.transform = 'translate(' + f.dx + 'px,' + f.dy + 'px) scale(' + f.scale.toFixed(4) + ')';
+    this.o.style.borderRadius = '2px'; // 嵌墙屏是方角
+    // 屏幕溢光（背景图墙上本来就有紫光，这里补一层让视频亮度接上），不加深色描边
+    this.o.style.boxShadow = '0 0 90px 12px rgba(160,110,255,.30)';
     if (this.hint) this.hint.style.opacity = '0';
     const arm = () => {
       window.dispatchEvent(new Event('iw:loaded'));
@@ -221,6 +227,18 @@ export class InkHero {
   // 泼墨盖满即直接淡入视频（图 1-5 轮播已按 Joe 要求砍掉：进入后不轮播，
   // 泼墨里露的图 1 只当过渡帧；图组仍留在 DOM——玩墨阶段的画墨露图还在用）
   onCovered() { this.showVideo(); }
+  // 算面板该缩到多大、移到哪，才正好落在背景图那块黑屏上（背景是 cover 铺的，
+  // 先还原 cover 后图在视口里的实际尺寸和偏移，再把黑屏比例换算成视口像素）
+  panelFit() {
+    const vw = this.w || innerWidth, vh = this.h || innerHeight;
+    const cover = Math.max(vw / STAGE.ratio, vh); // cover 后图的显示高
+    const iw = cover * STAGE.ratio, ih = cover;
+    const ox = (vw - iw) / 2, oy = (vh - ih) / 2;
+    const scale = (iw * STAGE.sw) / vw;                  // 屏宽 ÷ 视口宽
+    const cx = ox + iw * STAGE.cx, cy = oy + ih * STAGE.cy;
+    return { scale, dx: Math.round(cx - vw / 2), dy: Math.round(cy - vh / 2) };
+  }
+
   // 起播（幂等）。fromStart=true 时先归零：**每次点进入都要从第 0 秒开始**，
   // 免得有人反复进出后看到半截宣发片（元数据没就绪时 currentTime 赋值会抛，吞掉）。
   playVideo(fromStart) {
@@ -436,24 +454,25 @@ export class InkHero {
       const sc = (document.scrollingElement || document.documentElement).scrollTop;
       this.smoothScroll += (sc - this.smoothScroll) * 0.14;
       if (Math.abs(sc - this.smoothScroll) < 0.4) this.smoothScroll = sc;
-      const k = this.opts.panelScale, H = this.h || 800;
+      const H = this.h || 800;
       const grow = H;
       const p = Math.min(this.smoothScroll / grow, 1);
       const e = p * p * p * (p * (p * 6 - 15) + 10);
-      const scale = k + (1 - k) * e;
+      const f = this.panelFit(); // 起点=嵌在背景屏框里，终点=铺满视口
+      const scale = f.scale + (1 - f.scale) * e;
       const off = Math.max(0, this.smoothScroll - grow); // 让位行程的位移
-      const y = Math.round(-0.05 * H * (1 - e)) - off;
+      const x = Math.round(f.dx * (1 - e));
+      const y = Math.round(f.dy * (1 - e)) - off;
       // 展厅是 fixed 的，让位阶段跟着面板一起滑走，不然会钉在原地不动
       if (this.stage) this.stage.style.transform = 'translateY(' + (-off) + 'px)';
       // 让位行程过半才把 header 还回来（面板/长满期间 margins 里不露导航文字）
       document.body.classList.toggle('ih-open', this.smoothScroll < grow * 1.5);
-      this.o.style.transform = 'translateY(' + y + 'px) scale(' + scale + ')';
-      this.o.style.borderRadius = Math.round(18 * (1 - e)) + 'px';
-      // 与 enter() 的嵌墙阴影同一套，随长满进度 e 归零（长满全屏就没有墙框了）
+      this.o.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')';
+      this.o.style.borderRadius = (2 * (1 - e)).toFixed(1) + 'px';
+      // 屏幕溢光随长满进度淡出（铺满视口就没有墙可照了）
       const q = 1 - e;
-      this.o.style.boxShadow = '0 0 0 ' + (10 * q).toFixed(1) + 'px rgba(21,21,29,' + q.toFixed(2)
-        + '), 0 0 ' + Math.round(70 * q) + 'px ' + Math.round(10 * q) + 'px rgba(124,58,237,' + (0.35 * q).toFixed(2)
-        + '), 0 ' + Math.round(50 * q) + 'px ' + Math.round(120 * q) + 'px rgba(0,0,0,' + (0.55 * q).toFixed(2) + ')';
+      this.o.style.boxShadow = '0 0 ' + Math.round(90 * q) + 'px ' + Math.round(12 * q)
+        + 'px rgba(160,110,255,' + (0.3 * q).toFixed(2) + ')';
     }
     if (this.pts.length || this.dirty) this.render();
     this.raf = requestAnimationFrame(() => this.frame());
