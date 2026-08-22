@@ -7,6 +7,21 @@ import { t } from '../i18n/t.js';
 const { lang = 'en' } = Astro.props;
 ---
 
+{/* metaball "goo" 滤镜：canvas 用 ctx.filter='url(#ih-goo)' 引用。
+    feGaussianBlur 让相邻墨滴的 alpha 交叠，feColorMatrix 最后一行把 alpha
+    放大 22 倍再压 -9，把中间灰阶推成硬 alpha —— 圆与圆黏成有机墨块、
+    尖角缝消失、边缘不留羽化雾。CSS filter 的 contrast 只作用 RGB 做不到这点。 */}
+<svg class="ih-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="ih-goo">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b" />
+      <feColorMatrix in="b" type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo" />
+      <feBlend in="SourceGraphic" in2="goo" />
+    </filter>
+  </defs>
+</svg>
+
 <div class="ih-root" data-ink-hero>
   <div class="ih-overlay" data-ih-overlay>
     <div class="ih-slides" data-ih-slides aria-hidden="true">
@@ -48,6 +63,7 @@ const { lang = 'en' } = Astro.props;
     transition: transform .95s cubic-bezier(.65,0,.15,1), border-radius .95s cubic-bezier(.65,0,.15,1),
       box-shadow .95s cubic-bezier(.65,0,.15,1), background .45s ease;
   }
+  .ih-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
   .ih-slides, .ih-slides img, .ih-overlay canvas, .ih-overlay video { position: absolute; inset: 0; width: 100%; height: 100%; }
   .ih-slides { pointer-events: none; }
   .ih-slides img { object-fit: cover; opacity: 0; transition: opacity .6s ease; }

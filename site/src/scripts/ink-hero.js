@@ -28,6 +28,9 @@ export class InkHero {
     this.ctx = this.canvas.getContext('2d');
     this.word = document.createElement('canvas'); this.wctx = this.word.getContext('2d');
     this.fab = document.createElement('canvas'); this.fctx = this.fab.getContext('2d');
+    // metaball 融合层：墨圆先画这儿，blur+对比阈值把一堆硬边圆融成有机墨块
+    // （不做这步，圆与圆之间会夹出星形尖角缝，边缘几何感重、不像墨）
+    this.mb = document.createElement('canvas'); this.mctx = this.mb.getContext('2d');
     this.texImgs = [...this.slides.querySelectorAll('img')].map((el) => {
       const im = new Image();
       im.src = el.currentSrc || el.src;
@@ -82,7 +85,7 @@ export class InkHero {
     // DPR 适配：backing store 按物理像素建，坐标系用 setTransform 缩回逻辑像素——
     // 不做这步，屏幕缩放/浏览器缩放下巨字整体发糊。封顶 2，高分屏别烧 4 倍以上光栅。
     this.dpr = Math.min(devicePixelRatio || 1, 2);
-    for (const k of [this.canvas, this.word, this.fab]) {
+    for (const k of [this.canvas, this.word, this.fab, this.mb]) {
       k.width = this.w * this.dpr; k.height = this.h * this.dpr;
       k.getContext('2d').setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     }
@@ -249,6 +252,23 @@ export class InkHero {
       g.arc(c.x, c.y, r, 0, this.TAU);
     }
   }
+
+  // 把墨圆融成有机墨块：相接处鼓成平滑的颈、孤立小滴收成圆头、尖角缝消失。
+  // 返回带 alpha 的 metaball 画布（品牌墨色），调用方直接贴或当遮罩都行。
+  inkMask(scale) {
+    // 走 InkHero.astro 里的 SVG goo 滤镜（feGaussianBlur + feColorMatrix 拉 alpha）。
+    // **不能用 CSS filter 的 contrast**：它只作用 RGB 不作用 alpha，结果是墨色被
+    // 冲淡、边缘留一圈灰轮廓（试过两轮，见 git 历史）。
+    const g = this.mctx;
+    g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    g.clearRect(0, 0, this.w, this.h);
+    g.filter = 'url(#ih-goo)';
+    g.fillStyle = this.INK; // 品牌墨色：主画布直接贴这张即可，遮罩用途只看 alpha
+    this.traceTrail(g, scale || 1);
+    g.fill();
+    g.filter = 'none';
+    return this.mb;
+  }
   paintTex(g, idx, x0, y0, bw, bh) {
     const img = this.texImgs[idx % this.texImgs.length];
     // 进入态墨滴内的兜底色跟面板底一致（白），视频没帧时也不会闪出深色块
@@ -287,10 +307,10 @@ export class InkHero {
       this.paintTex(g, this.texIdx, x0, y0, bw, bh);
       g.globalAlpha = 1;
     } else this.paintTex(g, this.texIdx, x0, y0, bw, bh);
+    // 用融合后的墨形当遮罩（不是一堆硬边圆），墨块边缘才有机
     g.globalCompositeOperation = 'destination-in';
-    this.traceTrail(g, 0.88);
-    g.fillStyle = '#000';
-    g.fill();
+    const k = this.dpr || 1;
+    g.drawImage(this.inkMask(0.88), x0 * k, y0 * k, bw * k, bh * k, x0, y0, bw, bh);
     g.globalCompositeOperation = 'source-over';
     return [x0, y0, bw, bh];
   }
@@ -307,7 +327,16 @@ export class InkHero {
       if (c.y - c.r < by0) by0 = c.y - c.r;
       if (c.y + c.r > by1) by1 = c.y + c.r;
     }
-    if (live) { this.traceTrail(ctx); ctx.fillStyle = this.INK; ctx.fill(); }
+    // 墨身：融合成有机墨块后整块贴上（直接 fill 一堆圆会露星形尖角缝）。
+    // inkMask 画的就是黑色墨形，主画布的墨色 INK 与它同色系，直接 drawImage
+    // 即可——不用 source-in（那会擦掉主画布上后面要画的字和图）。
+    if (live) {
+      const mask = this.inkMask(1);
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.drawImage(mask, 0, 0);
+      ctx.restore();
+    }
     // 跨 canvas 的 9 参 drawImage：源矩形按源画布的物理像素算（×dpr），
     // 目标矩形在 transform 下按逻辑像素——两边混着写就会糊或错位。
     const k = this.dpr || 1;
