@@ -3,6 +3,11 @@
 // → 点击：收框成小屏、底色渐变墨色、泼一次墨（墨滴里露图1）
 // → 图 1→5 丝滑交叉淡化 → 淡入视频 → 滚轮：原地长满全屏再上移让位。
 // 用法见 InkHero.astro；派发 window 'iw:loaded'（与原 Loader 契约一致）。
+
+// 视频起播后墨层强制溶解的时长（秒）：与 <video> 的 .7s 淡入大致同步，
+// 墨溶在视频里，不会有残留描边挂在画面上
+const INK_OUT_DUR = 0.55;
+
 export class InkHero {
   constructor(root, opts = {}) {
     this.root = root;
@@ -188,7 +193,7 @@ export class InkHero {
     (document.scrollingElement || document.documentElement).scrollTop = 0;
     this.o.style.transition = this.TRANS;
     [this.enterTimer, this.floodTimer, this.coverTimer, this.dwellTimer, this.videoTimer, this.cleanTimer].forEach(clearTimeout);
-    this.entered = false; this.wipe = null; this.videoOn = false;
+    this.entered = false; this.wipe = null; this.videoOn = false; this.inkOutAt = null;
     if (this.video) { this.video.style.opacity = '0'; this.video.pause && this.video.pause(); }
     for (const im of this.slides.children) im.style.opacity = '0';
     this.slideIdx = -1;
@@ -216,7 +221,10 @@ export class InkHero {
       const pr = this.video.play && this.video.play();
       if (pr && pr.catch) pr.catch(() => {});
     }
-    this.cleanTimer = setTimeout(() => { this.pts = []; this.dirty = true; }, 800);
+    // 视频淡入的同时墨层同步溶解：不这么做，视频铺满后墨块的深色边缘会一直
+    // 浮在视频上（Joe 反馈的"墨又出现"其实是这层残留描边）。
+    this.inkOutAt = this.t;
+    this.cleanTimer = setTimeout(() => { this.pts = []; this.dirty = true; }, INK_OUT_DUR * 1000 + 120);
   }
   ptR(p) {
     const age = this.t - p.born;
@@ -249,8 +257,13 @@ export class InkHero {
       }
     }
     // 尾声整层淡出：最"新鲜"的墨滴决定整层不透明度，全部临近消散时整层归零，
-    // 不会出现"缩到很小忽然还看得见"的回光
-    this._fade = Math.min(1, fade * 1.35);
+    // 不会出现"缩到很小忽然还看得见"的回光。
+    // 视频起播后再叠一层强制溶解，确保墨不会挂在视频上。
+    let k = Math.min(1, fade * 1.35);
+    if (this.inkOutAt != null) {
+      k *= Math.max(0, 1 - (this.t - this.inkOutAt) / INK_OUT_DUR);
+    }
+    this._fade = k;
     this._circles = out;
     return out;
   }
