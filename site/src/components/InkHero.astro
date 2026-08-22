@@ -8,10 +8,6 @@ const { lang = 'en' } = Astro.props;
 ---
 
 <div class="ih-root" data-ink-hero>
-  {/* 面板态背景：流光丝带（科技面料飘动滑过），复用全站 fabric.js 引擎。
-      sticky 钉在 200svh 跑道里——面板期铺满视口，让位行程随跑道一起滑走。
-      玩墨期被全屏白 overlay 盖住看不见，无所谓；带鼠标涟漪。 */}
-  <canvas class="ih-bg" data-iw-fabric data-iw-fabric-interactive aria-hidden="true"></canvas>
   <div class="ih-overlay" data-ih-overlay>
     <div class="ih-slides" data-ih-slides aria-hidden="true">
       <img src="/hero/1.png" alt="" loading="eager" />
@@ -45,14 +41,6 @@ const { lang = 'en' } = Astro.props;
 </style>
 
 <style>
-  .ih-bg {
-    position: sticky; top: 0;
-    display: block;
-    width: 100%; height: 100svh;
-    margin-bottom: -100svh; /* sticky 占位不挤压 overlay 的跑道计算 */
-    pointer-events: none;
-  }
-
   .ih-overlay {
     position: fixed; inset: 0; z-index: 90;
     background: #fff; cursor: pointer; overflow: hidden;
