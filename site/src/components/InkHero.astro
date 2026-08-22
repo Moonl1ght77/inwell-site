@@ -56,7 +56,8 @@ const { lang = 'en' } = Astro.props;
       root.remove();
       window.dispatchEvent(new Event('iw:loaded'));
     } else {
-      mountInkHero('[data-ink-hero]', { word: 'InWELL' });
+      // 全大写：对标设计稿，且 hero 素材图里的字就是 INWELL 大写，图字才对得上
+      mountInkHero('[data-ink-hero]', { word: 'INWELL' });
     }
   }
 </script>

@@ -45,6 +45,11 @@ export class InkHero {
     this.o.addEventListener('click', () => (this.entered ? this.replay() : this.enter()));
     const go = () => this.resize();
     if (document.fonts && document.fonts.ready) { document.fonts.ready.then(go); }
+    // Poppins 只被这块 canvas 用、DOM 里没有任何元素引用它——浏览器不会主动下载，
+    // canvas 会一直拿 Inter 兜底。fonts.load 强制触发加载，到了再重排一次巨字。
+    if (document.fonts && document.fonts.load) {
+      document.fonts.load('900 100px Poppins').then(go).catch(() => {});
+    }
     this.resize();
     this.last = performance.now();
     if (this.reduced) { this.enter(true); return; } // 减动效：直接进入内容
