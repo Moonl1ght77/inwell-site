@@ -1,7 +1,7 @@
 // InWELL Ink Hero — 独立站版（无依赖 vanilla JS，从 Design Component 原型移植）
-// 流程：全屏白底黑巨字 + 鼠标墨迹透出面料成品图（图内字母对齐巨字）
-// → 点击：收框成小屏、底色渐变墨色、泼一次墨（墨滴里露图1）
-// → 图 1→5 丝滑交叉淡化 → 淡入视频 → 滚轮：原地长满全屏再上移让位。
+// 流程：全屏白底黑巨字 + 鼠标墨迹透出字母动画视频（视频里的字对齐巨字）
+// → 点击：泼一次墨（墨里露宣发视频当前帧）→ 盖满后宣发视频淡入
+// → 滚轮：镜头拉远成展厅屏框、停留、再上移让位给正文。
 // 用法见 InkHero.astro；派发 window 'iw:loaded'（与原 Loader 契约一致）。
 
 // 视频起播后墨层强制溶解的时长（秒）：与 <video> 的 .7s 淡入大致同步，
@@ -20,20 +20,29 @@ const HOLD = 0.6;
 // 视频是 object-fit:cover，面板变什么比例它都填满不变形。
 const STAGE = { ratio: 1536 / 1024, sw: 0.444, sh: 0.313, cx: 0.501, cy: 0.492 };
 
+// 玩墨阶段墨里露的字母动画视频（/hero/hero-letters.mp4）里，字组占画面的比例，
+// 实测 17 帧（0.5s 一帧，用 PIL 扫非黑像素）。字组横向居中、竖向中心在 0.49。
+// 动画里字会 2.5 倍变大变小，这里锚定中段"成品字形"那几帧（t 4~6.5）：字组宽
+// 占 0.76、竖向中心在 0.49。视频字体跟 Poppins 900 的宽高比不一样，宽高不可能
+// 同时对齐，**按宽对齐**（三种方案都截图比过：按宽对齐时字母基本压在巨字上，
+// 按高对齐和 cover 都会缩成明显小一号的第二个词，看着像重影）。
+const TEX_LETTER_W = 0.76;
+const TEX_LETTER_CY = 0.49;
+
 export class InkHero {
   constructor(root, opts = {}) {
     this.root = root;
     this.o = root.querySelector('[data-ih-overlay]');
     this.canvas = root.querySelector('[data-ih-canvas]');
     this.video = root.querySelector('[data-ih-video]');
-    this.slides = root.querySelector('[data-ih-slides]');
+    this.tex = root.querySelector('[data-ih-tex]');
     this.stage = root.querySelector('.ih-stage');
     this.hint = root.querySelector('[data-ih-hint]');
-    this.opts = Object.assign({ word: 'INWELL', lingerSec: 3, textureDwell: 1.6, panelScale: 0.62, autoSweep: true, imgBandRatio: 0.44 }, opts);
+    this.opts = Object.assign({ word: 'INWELL', lingerSec: 3, autoSweep: true }, opts);
     this.INK = '#191026'; this.FABRIC_BASE = '#EFEAF7'; this.TAU = Math.PI * 2;
     this.pts = []; this.sweep = null; this.wipe = null;
-    this.texIdx = 0; this.everStroked = false; this.entered = false;
-    this.scrollMode = false; this.smoothScroll = 0; this.slideIdx = -1;
+    this.everStroked = false; this.entered = false;
+    this.scrollMode = false; this.smoothScroll = 0;
     this.t = 0; this.lastPtrT = -1; this.lx = 0; this.ly = 0;
     this.w = 0; this.h = 0; this.cy = 0; this.bandTop = 0; this.bandBottom = 0;
     this.dirty = true; this.wordReady = false;
@@ -49,12 +58,13 @@ export class InkHero {
     // metaball 融合层：墨圆先画这儿，blur+对比阈值把一堆硬边圆融成有机墨块
     // （不做这步，圆与圆之间会夹出星形尖角缝，边缘几何感重、不像墨）
     this.mb = document.createElement('canvas'); this.mctx = this.mb.getContext('2d');
-    this.texImgs = [...this.slides.querySelectorAll('img')].map((el) => {
-      const im = new Image();
-      im.src = el.currentSrc || el.src;
-      im.onload = () => { this.dirty = true; };
-      return im;
-    });
+    // 字母动画视频当取帧源：静音+循环，从挂载起就一直在播（autoplay 属性已给，
+    // 这里补一次 play() 兜住"属性没生效"的浏览器；被自动播放策略拦了就吞掉，
+    // 首次点击时 enter() 那次用户手势会把它带起来）
+    if (this.tex && this.tex.play) {
+      const pr = this.tex.play();
+      if (pr && pr.catch) pr.catch(() => {});
+    }
     this.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.coarse = matchMedia('(pointer: coarse)').matches;
     document.documentElement.style.overflow = 'hidden'; // 进入前锁滚动
@@ -124,6 +134,7 @@ export class InkHero {
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = this.INK;
     g.fillText(W, this.w / 2, this.cy);
     const m = g.measureText(W);
+    this.wordW = m.width || this.w * 0.94;
     const asc = m.actualBoundingBoxAscent || size * 0.72, desc = m.actualBoundingBoxDescent || size * 0.06;
     const pad = size * 0.06;
     this.bandTop = Math.max(0, Math.floor(this.cy - asc - pad));
@@ -145,7 +156,6 @@ export class InkHero {
     const now = performance.now();
     const gap = this.lastPtrT < 0 ? 1e9 : now - this.lastPtrT;
     if (gap > 600) {
-      if (this.everStroked) this.nextTex();
       this.everStroked = true;
       this.sweep = null;
       this.lx = x; this.ly = y;
@@ -160,16 +170,13 @@ export class InkHero {
     }
     this.lastPtrT = now;
   }
-  nextTex() { this.texPrev = this.texIdx; this.texIdx = (this.texIdx + 1) % this.texImgs.length; this.texMix = 0; this.dirty = true; }
-  texMix = 1; texPrev = null;
   startSweep(dir) {
     if (this.reduced || !this.wordReady || !this.opts.autoSweep) return;
-    if (this.everStroked) this.nextTex();
     this.everStroked = true;
     this.sweep = { p: 0, emitted: 0, dir, dur: 1.15 };
   }
   // dur 0.55→0.85：Joe 要泼墨铺开慢一点点（这个数就是泼满全屏的秒数）
-  startWipe(i) { this.texIdx = i; this.texPrev = null; this.texMix = 1; this.wipe = { p: 0, emitted: 0, dur: 0.85, img: i }; }
+  startWipe() { this.wipe = { p: 0, emitted: 0, dur: 0.85 }; }
   enter(instant) {
     if (this.entered) return;
     this.entered = true;
@@ -200,7 +207,7 @@ export class InkHero {
     this.sweep = null; this.wipe = null;
     this.pts = []; this.dirty = true;
     this.playVideo(true); // 从第 0 秒起播（这次点击是用户手势，自动播放策略也拦不住）
-    this.floodTimer = setTimeout(() => this.startWipe(0), 450);
+    this.floodTimer = setTimeout(() => this.startWipe(), 450);
     this.enterTimer = setTimeout(arm, 1000);
   }
   replay() {
@@ -218,8 +225,6 @@ export class InkHero {
       if (this.video.pause) this.video.pause();
       try { this.video.currentTime = 0; } catch (e) {}
     }
-    for (const im of this.slides.children) im.style.opacity = '0';
-    this.slideIdx = -1;
     this.pts = []; this.lastPtrT = -1;
     this.o.style.transform = 'none';
     this.o.style.background = '#FFFFFF';
@@ -229,13 +234,7 @@ export class InkHero {
     this.dirty = true;
     this.sweepTimer = setTimeout(() => this.startSweep(1), 1000);
   }
-  showSlide(i) {
-    let k = 0;
-    for (const im of this.slides.children) { im.style.opacity = (k === i) ? '1' : '0'; k++; }
-    this.slideIdx = i; this.dirty = true;
-  }
-  // 泼墨盖满即直接淡入视频（图 1-5 轮播已按 Joe 要求砍掉：进入后不轮播，
-  // 泼墨里露的图 1 只当过渡帧；图组仍留在 DOM——玩墨阶段的画墨露图还在用）
+  // 泼墨盖满即直接淡入宣发视频（泼墨过程中墨里露的就是宣发视频当前帧，见 paintTex）
   onCovered() { this.showVideo(); }
   // 算面板该缩到多大、移到哪，才正好落在背景图那块黑屏上（背景是 cover 铺的，
   // 先还原 cover 后图在视口里的实际尺寸和偏移，再把黑屏比例换算成视口像素）
@@ -338,8 +337,7 @@ export class InkHero {
     g.filter = 'none';
     return this.mb;
   }
-  paintTex(g, idx, x0, y0, bw, bh) {
-    const img = this.texImgs[idx % this.texImgs.length];
+  paintTex(g, x0, y0, bw, bh) {
     // 进入态墨滴内的兜底色跟面板底一致（白），视频没帧时也不会闪出深色块
     g.fillStyle = this.entered ? '#FFFFFF' : this.FABRIC_BASE;
     g.fillRect(x0, y0, bw, bh);
@@ -354,13 +352,18 @@ export class InkHero {
       }
       return;
     }
-    if (!(img && img.complete && img.naturalWidth)) return;
-    { // 图内字母对齐画布巨字
-      const bandH = Math.max(1, this.bandBottom - this.bandTop);
-      const dh = bandH / this.opts.imgBandRatio, dw = this.w * 1.045;
-      g.fillStyle = this.INK; g.fillRect(x0, y0, bw, bh);
-      g.drawImage(img, this.w / 2 - dw / 2, this.cy - dh / 2, dw, dh);
-    }
+    // 玩墨态：墨里露字母动画视频。视频里的字宽按 TEX_LETTER_W 换算成"整段视频
+    // 要画多宽"，让它和 canvas 巨字同宽 —— 等比放大（不拉伸，3D 字变形很明显），
+    // 横竖都以巨字中心对齐。视频是黑底，兜底也铺黑，没帧时不闪。
+    const v = this.tex;
+    if (!(v && v.readyState >= 2 && v.videoWidth)) return;
+    g.fillStyle = '#000'; g.fillRect(x0, y0, bw, bh);
+    const ar = v.videoWidth / v.videoHeight;
+    const dw = (this.wordW || this.w * 0.94) / TEX_LETTER_W;
+    const dh = dw / ar;
+    // 视频字组竖向中心（0.49dh）对准巨字字带中心
+    const cy = (this.bandTop + this.bandBottom) / 2;
+    g.drawImage(v, this.w / 2 - dw / 2, cy - dh * TEX_LETTER_CY, dw, dh);
   }
   drawFabric(x0, y0, x1, y1) {
     if (!this.wordReady) return null;
@@ -369,13 +372,7 @@ export class InkHero {
     if (x1 - x0 < 1 || y1 - y0 < 1) return null;
     const g = this.fctx, bw = x1 - x0, bh = y1 - y0;
     g.clearRect(x0, y0, bw, bh);
-    const mix = this.texMix;
-    if (mix < 1 && this.texPrev != null) {
-      this.paintTex(g, this.texPrev, x0, y0, bw, bh);
-      g.globalAlpha = mix < 0.5 ? 2 * mix * mix : 1 - Math.pow(-2 * mix + 2, 2) / 2;
-      this.paintTex(g, this.texIdx, x0, y0, bw, bh);
-      g.globalAlpha = 1;
-    } else this.paintTex(g, this.texIdx, x0, y0, bw, bh);
+    this.paintTex(g, x0, y0, bw, bh);
     // 用融合后的墨形当遮罩（不是一堆硬边圆），墨块边缘才有机
     g.globalCompositeOperation = 'destination-in';
     const k = this.dpr || 1;
@@ -430,7 +427,8 @@ export class InkHero {
     this.last = now;
     const L = this.linger();
     while (this.pts.length && this.t - this.pts[0].born > 0.16 + Math.max(L, this.pts[0].life || 0) * 1.01 + 1.6) this.pts.shift();
-    if (this.texMix < 1) { this.texMix = Math.min(1, this.texMix + Math.min((now - this.last) / 1000 + 0.016, 0.05) / 0.45); this.dirty = true; }
+    // 取帧源在动：只要还有墨在，每帧都要重画，不然墨里露的是上一帧的定格
+    if (this.pts.length) this.dirty = true;
     if (this.wipe) {
       const f = this.wipe;
       f.p = Math.min(1, f.p + Math.min((now - (f.lastT || now)) / 1000, 0.05) / f.dur);
@@ -440,9 +438,8 @@ export class InkHero {
         f.emitted += 0.0038;
       }
       if (f.p >= 1) {
-        const img = f.img;
         this.wipe = null;
-        this.coverTimer = setTimeout(() => this.onCovered(img), 300);
+        this.coverTimer = setTimeout(() => this.onCovered(), 300);
       }
       this.dirty = true;
     }
