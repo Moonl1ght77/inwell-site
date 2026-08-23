@@ -34,7 +34,7 @@ const { lang = 'en' } = Astro.props;
         否则浏览器会停止解码、canvas 取不到帧）。 */}
     <video class="ih-tex" data-ih-tex src="/hero/hero-letters.mp4" muted loop autoplay playsinline preload="auto" aria-hidden="true"></video>
     <canvas data-ih-canvas></canvas>
-    <video data-ih-video src="/hero/hero-video.mp4" muted loop playsinline preload="auto"></video>
+    <video data-ih-video src="/hero/hero-video.mp4" muted loop playsinline preload="none"></video>
     <p class="ih-hint" data-ih-hint data-scroll-text={t(lang, 'inkhero.scroll')}>{t(lang, 'inkhero.hint')}</p>
   </div>
 </div>

@@ -65,6 +65,19 @@ export class InkHero {
       const pr = this.tex.play();
       if (pr && pr.catch) pr.catch(() => {});
     }
+    // 两段视频串行下载，不抢首屏带宽：面板里那段宣发片（preload="none"）等字母
+    // 视频缓冲够了再开始拉。两个一起拉的话，玩墨阶段要用的字母视频迟迟没帧，
+    // 首次进站看着就是"卡住不动"。2s 兜底，免得字母视频一直不 canplay 就永远不拉。
+    if (this.video) {
+      const kick = () => {
+        clearTimeout(this.preloadTimer);
+        if (this.video.preload === 'auto') return;
+        this.video.preload = 'auto';
+        if (this.video.load) this.video.load();
+      };
+      if (this.tex) this.tex.addEventListener('canplaythrough', kick, { once: true });
+      this.preloadTimer = setTimeout(kick, 2000);
+    }
     this.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.coarse = matchMedia('(pointer: coarse)').matches;
     document.documentElement.style.overflow = 'hidden'; // 进入前锁滚动
@@ -100,7 +113,7 @@ export class InkHero {
   destroy() {
     document.body.classList.remove('ih-open');
     cancelAnimationFrame(this.raf);
-    [this.sweepTimer, this.enterTimer, this.floodTimer, this.coverTimer, this.dwellTimer, this.videoTimer, this.cleanTimer].forEach(clearTimeout);
+    [this.sweepTimer, this.enterTimer, this.floodTimer, this.coverTimer, this.dwellTimer, this.videoTimer, this.cleanTimer, this.preloadTimer].forEach(clearTimeout);
     clearInterval(this.loopTimer);
     removeEventListener('pointermove', this.onMove);
     removeEventListener('keydown', this.onKey);
@@ -363,7 +376,34 @@ export class InkHero {
     const dh = dw / ar;
     // 视频字组竖向中心（0.49dh）对准巨字字带中心
     const cy = (this.bandTop + this.bandBottom) / 2;
-    g.drawImage(v, this.w / 2 - dw / 2, cy - dh * TEX_LETTER_CY, dw, dh);
+    const dx = this.w / 2 - dw / 2, dy = cy - dh * TEX_LETTER_CY;
+    // 只画墨盖住的那一小块：把目标矩形反算回源视频像素，用 9 参 drawImage。
+    // 原来每帧都把整张 4K 帧画成 1780×1000 再靠遮罩裁掉，白烧一整屏光栅。
+    const k = dw / v.videoWidth; // 每个源像素画成多少个 CSS 像素
+    let sx = (x0 - dx) / k, sy = (y0 - dy) / k, sw = bw / k, sh = bh / k;
+    // 目标矩形可能超出视频画面（视频比字带高，两侧也可能露出去）：裁进源范围，
+    // 目标矩形同步按裁掉的比例缩，露在外面的部分留黑底
+    let tx = x0, ty = y0, tw = bw, th = bh;
+    if (sx < 0) { tx += -sx * k; tw -= -sx * k; sw += sx; sx = 0; }
+    if (sy < 0) { ty += -sy * k; th -= -sy * k; sh += sy; sy = 0; }
+    if (sx + sw > v.videoWidth) { const cut = sx + sw - v.videoWidth; sw -= cut; tw -= cut * k; }
+    if (sy + sh > v.videoHeight) { const cut = sy + sh - v.videoHeight; sh -= cut; th -= cut * k; }
+    if (sw <= 0 || sh <= 0 || tw <= 0 || th <= 0) return;
+    this.drawDownscaled(g, v, sx, sy, sw, sh, tx, ty, tw, th);
+  }
+
+  // 缩小倍数超过 2 倍时分两步画：一步 bilinear 缩 4K 会把针织纹这种高频细节
+  // 混叠成网点（Joe 反馈的"糊"就是这个摩尔纹，DPR1 屏必现、DPR2 因为接近
+  // 1:1 采样反而干净）。先缩到目标的 2 倍存进 scratch，再缩到目标 = 逐级降采样。
+  drawDownscaled(g, src, sx, sy, sw, sh, dx, dy, dw, dh) {
+    const eff = (dw * (this.dpr || 1)) / sw; // 目标设备像素 ÷ 源像素
+    if (eff >= 0.5) { g.drawImage(src, sx, sy, sw, sh, dx, dy, dw, dh); return; }
+    if (!this.tmp) { this.tmp = document.createElement('canvas'); this.tctx = this.tmp.getContext('2d'); }
+    const hw = Math.max(1, Math.ceil(dw * (this.dpr || 1) * 2));
+    const hh = Math.max(1, Math.ceil(dh * (this.dpr || 1) * 2));
+    if (this.tmp.width !== hw || this.tmp.height !== hh) { this.tmp.width = hw; this.tmp.height = hh; }
+    this.tctx.drawImage(src, sx, sy, sw, sh, 0, 0, hw, hh);
+    g.drawImage(this.tmp, 0, 0, hw, hh, dx, dy, dw, dh);
   }
   drawFabric(x0, y0, x1, y1) {
     if (!this.wordReady) return null;

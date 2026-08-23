@@ -6,6 +6,11 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "site", "run", "dev"],
       "port": 4321
+    },
+    {
+      "name": "site-attach",
+      "port": 4321,
+      "url": "http://localhost:4321"
     }
   ]
 }
