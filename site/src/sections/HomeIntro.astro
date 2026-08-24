@@ -10,7 +10,7 @@ const { lang = 'en' } = Astro.props;
 <section class="iw-section iw-home-intro">
   <div class="iw-container">
     <p class="iw-kicker" data-iw-reveal>{t(lang, 'hero.kicker')}</p>
-    <h1 class="iw-h2 iw-home-intro-title" data-iw-reveal data-iw-delay="1">{t(lang, 'hero.subtitle')}</h1>
+    <h1 class="iw-h2 iw-home-intro-title" data-iw-splitreveal="lines">{t(lang, 'hero.subtitle')}</h1>
     <div class="iw-home-intro-actions" data-iw-reveal data-iw-delay="2">
       <a class="iw-btn" href={localePath(lang, '/contact')}>{t(lang, 'hero.quoteCta')}</a>
       <a class="iw-btn iw-btn--ghost" href={localePath(lang, '/fabrics')}>{t(lang, 'hero.exploreCta')}</a>

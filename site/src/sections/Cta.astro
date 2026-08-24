@@ -11,7 +11,7 @@ const number = (site.whatsapp || '').replace(/[+\s]/g, '');
   <canvas class="iw-cta-canvas" data-iw-fabric data-iw-fabric-dim aria-hidden="true"></canvas>
 
   <div class="iw-container iw-cta-inner" data-iw-reveal>
-    <h2 class="iw-h2">{t(lang, 'cta.title')}</h2>
+    <h2 class="iw-h2" data-iw-splitreveal="lines">{t(lang, 'cta.title')}</h2>
     <p class="iw-cta-subtitle">{t(lang, 'cta.subtitle')}</p>
     <div class="iw-cta-actions">
       <a class="iw-btn" href={localePath(lang, '/contact')}>{t(lang, 'cta.primary')}</a>
