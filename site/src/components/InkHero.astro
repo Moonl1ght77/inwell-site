@@ -1,55 +1,34 @@
 ---
-// Ink Hero：全屏玩墨（墨里露字母动画视频）→ 点击泼墨 → 宣发视频 → 滚轮拉远成展厅
-// 放在首页最顶（fixed 覆盖层）。派发 iw:loaded，兼容 Hero 的进场契约。
-// 来源：设计 handoff（Loading Animation.dc.html 原型移植），2026-08-22 接入。
+// InWELL Hero（虚化过渡版）：全屏宣发视频先虚化播放 → 点击：虚化→清晰
+// → 滚轮拉远成展厅。放首页最顶（fixed 覆盖层）。派发 iw:loaded，兼容 Hero 进场契约。
+// 2026-08-24 Joe 定：去掉原玩墨/泼墨效果，改视频虚化过渡；拉远成展厅那段保留。
 import { t } from '../i18n/t.js';
 
 const { lang = 'en' } = Astro.props;
 ---
 
-{/* metaball "goo" 滤镜：canvas 用 ctx.filter='url(#ih-goo)' 引用。
-    feGaussianBlur 让相邻墨滴的 alpha 交叠，feColorMatrix 最后一行把 alpha
-    放大 22 倍再压 -9，把中间灰阶推成硬 alpha —— 圆与圆黏成有机墨块、
-    尖角缝消失、边缘不留羽化雾。CSS filter 的 contrast 只作用 RGB 做不到这点。 */}
-<svg class="ih-defs" aria-hidden="true" focusable="false">
-  <defs>
-    <filter id="ih-goo">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b" />
-      <feColorMatrix in="b" type="matrix"
-        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo" />
-      <feBlend in="SourceGraphic" in2="goo" />
-    </filter>
-  </defs>
-</svg>
-
 <div class="ih-root" data-ink-hero>
-  {/* 展厅：面板收成小屏后露在背后，视频像嵌在展墙上的大屏在放。纯 CSS 透视，
-      零素材依赖。sticky 钉在跑道里，让位时随跑道滑走。 */}
+  {/* 展厅：面板收成小屏后露在背后，视频像嵌在展墙上的大屏在放。纯 CSS 透视，零素材依赖。 */}
   <div class="ih-stage" aria-hidden="true"></div>
 
   <div class="ih-overlay" data-ih-overlay>
-    {/* 玩墨阶段墨迹里露的东西：INWELL 字母动画（麻绳缠字→3D 充气字，黑底）。
-        原来是 1.png~5.png 五张静态图轮播，2026-08-23 换成这一整段视频。
-        它只当 canvas 的取帧源，自己不显示（opacity 0，但不能 display:none，
-        否则浏览器会停止解码、canvas 取不到帧）。 */}
-    <video class="ih-tex" data-ih-tex src="/hero/hero-letters.mp4" muted loop autoplay playsinline preload="auto" aria-hidden="true"></video>
-    <canvas data-ih-canvas></canvas>
-    <video data-ih-video src="/hero/hero-video.mp4" muted loop playsinline preload="none"></video>
-    <p class="ih-hint" data-ih-hint data-scroll-text={t(lang, 'inkhero.scroll')}>{t(lang, 'inkhero.hint')}</p>
+    {/* 宣发视频：进入前 CSS 基础虚化（JS 没起也是虚的，不闪清晰），点击后 JS 去虚化。
+        muted+autoplay+playsinline：静音自动播放策略允许。preload=auto，这是唯一的首屏视频。 */}
+    <video data-ih-video src="/hero/hero-video.mp4" muted loop autoplay playsinline preload="auto" aria-hidden="true"></video>
+    <p class="ih-hint" data-ih-hint data-scroll-text={t(lang, 'inkhero.scroll')} data-enter-text={t(lang, 'inkhero.hint')}>{t(lang, 'inkhero.hint')}</p>
   </div>
 </div>
 
 <noscript>
   <style>
-    /* JS 挂了：整层（含 200svh 跑道）移除，页面正常裸显 */
+    /* JS 挂了：整层（含 260svh 跑道）移除，页面正常裸显 */
     .ih-root { display: none; }
   </style>
 </noscript>
 
 <style is:global>
   /* 跑道 = 1 屏拉远（全屏→展厅屏框）+ 0.6 屏展厅停留 + 1 屏让位上移。
-     正文从跑道之后才开始，交接时正文刚好顶到视口顶（1:1 上移）。
-     0.6 这个数与 ink-hero.js 的 HOLD 常量对应，改一个要同步改另一个。 */
+     0.6 与 ink-hero.js 的 HOLD 常量对应，改一个要同步改另一个。 */
   .ih-root { position: relative; height: 260svh; }
 
   /* 面板态藏 header：margins 里露导航文字很脏。让位行程过半再还回来。 */
@@ -63,41 +42,41 @@ const { lang = 'en' } = Astro.props;
     background: #fff; cursor: pointer; overflow: hidden;
     will-change: transform;
     transition: transform .95s cubic-bezier(.65,0,.15,1), border-radius .95s cubic-bezier(.65,0,.15,1),
-      box-shadow .95s cubic-bezier(.65,0,.15,1), background .45s ease;
+      box-shadow .95s cubic-bezier(.65,0,.15,1);
   }
-  .ih-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 
   /* ---- 展厅场景（面板背后）----
-     渲染图：混凝土展厅 + 正中嵌墙黑屏 + 紫色溢光 + 反光地面。
-     fixed 而不是 sticky：InkHero 在 main 里、前面有 header 占位（约 76px），
-     sticky 会从那儿开始、顶部露白。让位时由 JS 给它同步 translateY。
-     cover 铺满：图内黑屏在水平正中、垂直 49.2%，面板按同一比例对齐（见 JS
-     PANEL_* 常量），视频看着就是真的在那块屏上放。 */
+     混凝土展厅 + 正中嵌墙黑屏 + 紫色溢光。fixed（不是 sticky）：让位时由 JS 给它同步 translateY。
+     cover 铺满，图内黑屏在水平正中、垂直 49.2%，面板按同一比例对齐（见 JS PANEL 常量）。 */
   .ih-stage {
     position: fixed; inset: 0; z-index: 1;
     background: #141018 url('/hero/stage.png') center / cover no-repeat;
     pointer-events: none;
     will-change: transform;
   }
-  .ih-overlay canvas, .ih-overlay video { position: absolute; inset: 0; width: 100%; height: 100%; }
-  /* 取帧源：始终在渲染树里（不能 display:none）但看不见，画面全靠 canvas 画 */
-  .ih-tex { opacity: 0 !important; pointer-events: none; }
-  .ih-overlay canvas { touch-action: none; }
-  /* background 跟面板底一致（白）：视频是白底素材，垫深色会在加载/letterbox 处露深边 */
-  .ih-overlay video { object-fit: cover; opacity: 0; transition: opacity .7s ease; pointer-events: none; background: #fff; }
+
+  /* 宣发视频铺满面板。基础态先虚化（JS 未起时也是虚的）；scale 1.06 盖住 blur 的边缘羽化，
+     四周不露白。JS enter() 把 filter/transform 动画到清晰。 */
+  .ih-overlay video {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; background: #fff;
+    filter: blur(26px); transform: scale(1.06);
+    will-change: filter, transform; pointer-events: none;
+  }
+
   .ih-hint {
     position: absolute; left: 0; right: 0; bottom: 26px; margin: 0; text-align: center;
     font-size: 12px; letter-spacing: 4px; text-transform: uppercase; font-weight: 600;
     color: #9ca3af; pointer-events: none; transition: opacity .4s ease;
+    /* 虚化视频上文字要看得清：加一点投影 */
+    text-shadow: 0 1px 12px rgba(255,255,255,.9);
   }
 </style>
 
 <script>
   import { mountInkHero } from '../scripts/ink-hero.js';
 
-  // 参展自动演示（?demo=1）不能被"点击进入"卡住：demo 会话整层移除、直接放行
-  // Hero 进场（iw:loaded）。查 URL 参数而不只查 sessionStorage——组件脚本与
-  // demo.js 的执行顺序没有保证，首次带参进入时 sessionStorage 可能还没写。
+  // 参展自动演示（?demo=1）不能被"点击进入"卡住：demo 会话整层移除、直接放行 iw:loaded。
   const root = document.querySelector('[data-ink-hero]');
   if (root) {
     const q = new URLSearchParams(location.search).get('demo');
@@ -106,7 +85,6 @@ const { lang = 'en' } = Astro.props;
       root.remove();
       window.dispatchEvent(new Event('iw:loaded'));
     } else {
-      // 全大写：对标设计稿，且 hero 素材图里的字就是 INWELL 大写，图字才对得上
       mountInkHero('[data-ink-hero]', { word: 'INWELL' });
     }
   }
