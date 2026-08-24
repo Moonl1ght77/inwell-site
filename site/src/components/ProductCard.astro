@@ -33,7 +33,7 @@ const lines = Array.from({ length: 3 }, (_, li) => ({
 ---
 
 <a class="iw-card iw-product-card" href={localePath(lang, `/fabrics/${product.handle}`)}>
-  <span class="iw-product-art">
+  <span class="iw-product-art" data-iw-clip>
     {product.images.length > 0 ? (
       <img src={product.images[0]} alt={name} loading="lazy" />
     ) : (
