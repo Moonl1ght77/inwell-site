@@ -14,17 +14,24 @@ const fmtDate = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'num
 <section class="iw-section iw-blog">
   <div class="iw-container">
     <div class="iw-blog-head" data-iw-reveal>
-      <h1 class="iw-h2">{t(lang, 'blog.title')}</h1>
+      <h1 class="iw-h2" data-iw-splitreveal="lines">{t(lang, 'blog.title')}</h1>
       <p class="iw-blog-sub">{t(lang, 'blog.subtitle')}</p>
     </div>
 
-    <div class="iw-blog-grid">
+    <div class="iw-blog-index">
       {posts.map((post, i) => (
-        <a class="iw-card iw-blog-card" href={localePath(lang, `/blog/${post.id}`)} data-iw-reveal data-iw-delay={i}>
-          <span class="iw-blog-date">{fmtDate(post.data.date)}</span>
-          <h2 class="iw-blog-card-title">{post.data.title}</h2>
-          <p class="iw-blog-card-excerpt">{post.data.excerpt}</p>
-          <span class="iw-blog-card-more">{t(lang, 'blog.readMore')}</span>
+        <a class="iw-blog-row" href={localePath(lang, `/blog/${post.id}`)} data-iw-reveal data-iw-delay={i}>
+          <span class="iw-blog-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <span class="iw-blog-body">
+            <span class="iw-blog-date">{fmtDate(post.data.date)}</span>
+            <h2 class="iw-blog-row-title">{post.data.title}</h2>
+            <p class="iw-blog-row-excerpt">{post.data.excerpt}</p>
+          </span>
+          <span class="iw-blog-go" aria-hidden="true">
+            <svg width="22" height="18" viewBox="0 0 22 18" fill="none">
+              <path d="M1 9h19M13 1l8 8-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
         </a>
       ))}
     </div>
@@ -33,7 +40,7 @@ const fmtDate = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'num
 
 <style>
   .iw-blog-head {
-    margin-bottom: clamp(28px, 4vw, 40px);
+    margin-bottom: clamp(36px, 5vw, 64px);
   }
 
   .iw-blog-head .iw-h2 {
@@ -48,53 +55,134 @@ const fmtDate = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'num
     line-height: 1.7;
   }
 
-  .iw-blog-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+  .iw-blog-index {
+    border-top: 1px solid var(--iw-gray-200);
   }
 
-  .iw-blog-card {
-    display: flex;
-    flex-direction: column;
-    padding: 28px;
+  .iw-blog-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: clamp(72px, 9vw, 130px) 1fr auto;
+    align-items: center;
+    gap: clamp(16px, 3vw, 48px);
+    padding: clamp(28px, 4vw, 48px) clamp(8px, 1.5vw, 24px);
+    border-bottom: 1px solid var(--iw-gray-200);
     text-decoration: none;
     color: var(--iw-ink);
+    overflow: hidden;
+  }
+
+  /* hover 紫雾从左侧扫入，transform-only */
+  .iw-blog-row::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(124, 58, 237, 0.07), rgba(124, 58, 237, 0.02) 60%, transparent);
+    transform: translateX(-101%);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .iw-blog-row:hover::before,
+  .iw-blog-row:focus-visible::before {
+    transform: translateX(0);
+  }
+
+  .iw-blog-num {
+    font-family: var(--iw-font-display);
+    font-size: clamp(40px, 6vw, 84px);
+    font-weight: 700;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--iw-purple-300);
+    transition: color 0.4s ease, -webkit-text-stroke-color 0.4s ease;
+  }
+
+  .iw-blog-row:hover .iw-blog-num,
+  .iw-blog-row:focus-visible .iw-blog-num {
+    color: var(--iw-purple);
+    -webkit-text-stroke-color: var(--iw-purple);
+  }
+
+  .iw-blog-body {
+    display: block;
+    min-width: 0;
   }
 
   .iw-blog-date {
+    display: block;
     color: var(--iw-gray-600);
     font-size: 12.5px;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
     text-transform: uppercase;
     font-weight: 600;
   }
 
-  .iw-blog-card-title {
-    margin: 12px 0 0;
-    font-size: 19px;
+  .iw-blog-row-title {
+    margin: 10px 0 0;
+    font-family: var(--iw-font-display);
+    font-size: clamp(21px, 2.6vw, 34px);
     font-weight: 700;
-    line-height: 1.35;
+    line-height: 1.2;
+    letter-spacing: -0.3px;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
   }
 
-  .iw-blog-card-excerpt {
-    margin: 12px 0 0;
-    color: var(--iw-gray-600);
-    font-size: 14.5px;
-    line-height: 1.6;
-    flex: 1;
-  }
-
-  .iw-blog-card-more {
-    margin-top: 20px;
+  .iw-blog-row:hover .iw-blog-row-title,
+  .iw-blog-row:focus-visible .iw-blog-row-title {
+    transform: translateX(10px);
     color: var(--iw-purple);
-    font-size: 14px;
-    font-weight: 600;
   }
 
-  @media (max-width: 900px) {
-    .iw-blog-grid {
-      grid-template-columns: 1fr;
+  .iw-blog-row-excerpt {
+    margin: 12px 0 0;
+    max-width: 62ch;
+    color: var(--iw-gray-600);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .iw-blog-go {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border: 1.5px solid var(--iw-gray-200);
+    border-radius: 999px;
+    color: var(--iw-purple);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease,
+      border-color 0.3s ease, color 0.3s ease;
+  }
+
+  .iw-blog-row:hover .iw-blog-go,
+  .iw-blog-row:focus-visible .iw-blog-go {
+    transform: translateX(6px);
+    background: var(--iw-purple);
+    border-color: var(--iw-purple);
+    color: #fff;
+  }
+
+  .iw-blog-row:focus-visible {
+    outline: 2px solid var(--iw-purple);
+    outline-offset: -2px;
+  }
+
+  @media (max-width: 768px) {
+    .iw-blog-row {
+      grid-template-columns: 56px 1fr;
+    }
+
+    .iw-blog-go {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .iw-blog-row::before,
+    .iw-blog-row-title,
+    .iw-blog-num,
+    .iw-blog-go {
+      transition: none;
     }
   }
 </style>
