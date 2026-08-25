@@ -1,36 +1,25 @@
 ---
 import { t, localePath } from '../i18n/t.js';
+import products from '../data/products.json';
 
 const { lang = 'en' } = Astro.props;
 
 // key = 中文类名，与 Excel 建品模板 15 分类下拉一致，供 /fabrics?cat= 直接对接 products.json
-const categories = [
-  { key: '瑜伽面料', labelKey: 'categories.yoga', count: 11 },
-  { key: '泳装面料', labelKey: 'categories.swimwear', count: 22 },
-  { key: '防晒面料', labelKey: 'categories.sunProtection', count: 19 },
-  { key: 'T恤面料', labelKey: 'categories.tshirt', count: 43 },
-  { key: '运动休闲套装面料', labelKey: 'categories.activeSets', count: 41 },
-  { key: '商务休闲polo系列', labelKey: 'categories.polo', count: 7 },
-  { key: '保暖套装面料', labelKey: 'categories.thermal', count: 2 },
-  { key: '印花系列', labelKey: 'categories.prints', count: 18 },
-];
+// count 构建时从 products.json 实拍统计，加减产品自动同步（Joe 2026-08-25 定，弃手写数）
+const countByCat = {};
+for (const p of products) countByCat[p.category] = (countByCat[p.category] || 0) + 1;
 
-// Woven-texture placeholder: a gently wavy line sampled from a phase-shifted
-// sine, joined as quadratic segments. Each card gets its own phase/amplitude
-// so the 8 placeholders don't look identical.
-function wavePath(width, y, amp, phase) {
-  const steps = 4;
-  const segW = width / steps;
-  let d = `M0,${(y + Math.sin(phase) * amp).toFixed(1)}`;
-  for (let i = 0; i < steps; i++) {
-    const cx = segW * i + segW / 2;
-    const ex = segW * (i + 1);
-    const cy = y + Math.sin(phase + i * 1.3) * amp;
-    const ey = y + Math.sin(phase + (i + 1) * 1.3) * amp;
-    d += ` Q${cx.toFixed(1)},${cy.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}`;
-  }
-  return d;
-}
+// img：Unsplash 免费商用授权实拍（2026-08-25 Joe 定），640×800 已裁 4:5，卡上再压品牌紫 multiply 层统一调性
+const categories = [
+  { key: '瑜伽面料', labelKey: 'categories.yoga', img: '/img/categories/yoga.jpg' },
+  { key: '泳装面料', labelKey: 'categories.swimwear', img: '/img/categories/swimwear.jpg' },
+  { key: '防晒面料', labelKey: 'categories.sunProtection', img: '/img/categories/sun.jpg' },
+  { key: 'T恤面料', labelKey: 'categories.tshirt', img: '/img/categories/tshirt.jpg' },
+  { key: '运动休闲套装面料', labelKey: 'categories.activeSets', img: '/img/categories/sets.jpg' },
+  { key: '商务休闲polo系列', labelKey: 'categories.polo', img: '/img/categories/polo.jpg' },
+  { key: '保暖套装面料', labelKey: 'categories.thermal', img: '/img/categories/thermal.jpg' },
+  { key: '印花系列', labelKey: 'categories.prints', img: '/img/categories/prints.jpg' },
+].map((c) => ({ ...c, count: countByCat[c.key] || 0 }));
 ---
 
 <section class="iw-section iw-categories">
@@ -43,14 +32,7 @@ function wavePath(width, y, amp, phase) {
 
   <div class="iw-ring-scene" data-iw-reveal>
     <div class="iw-ring-stage" data-iw-ring>
-      {categories.map((cat, i) => {
-        const hue = 262 + i * 6;
-        const gradId = `iw-cat-grad-${i}`;
-        const lines = Array.from({ length: 5 }, (_, li) => ({
-          y: 30 + li * 68,
-          amp: 10 + ((i + li) % 3) * 6,
-          phase: i * 0.8 + li * 0.6,
-        }));
+      {categories.map((cat) => {
         return (
           <a
             class="iw-ring-card"
@@ -58,24 +40,9 @@ function wavePath(width, y, amp, phase) {
             draggable="false"
           >
             <span class="iw-category-art">
-              <svg viewBox="0 0 300 375" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color={`hsl(${hue}, 78%, 58%)`} />
-                    <stop offset="100%" stop-color={`hsl(${hue + 18}, 72%, 30%)`} />
-                  </linearGradient>
-                </defs>
-                <rect width="300" height="375" fill={`url(#${gradId})`} />
-                {lines.map((line) => (
-                  <path
-                    d={wavePath(300, line.y, line.amp, line.phase)}
-                    fill="none"
-                    stroke="rgba(255,255,255,0.18)"
-                    stroke-width="1.5"
-                  />
-                ))}
-              </svg>
+              <img src={cat.img} alt="" width="640" height="800" loading="lazy" decoding="async" draggable="false" />
             </span>
+            <span class="iw-category-tint"></span>
             <span class="iw-category-overlay"></span>
             <span class="iw-category-info">
               <span class="iw-category-text">
@@ -179,10 +146,22 @@ function wavePath(width, y, amp, phase) {
     inset: 0;
   }
 
-  .iw-category-art svg {
+  .iw-category-art img {
     display: block;
     width: 100%;
     height: 100%;
+    object-fit: cover;
+    filter: saturate(0.82);
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  /* 品牌紫 multiply 压色：8 张不同来源实拍统一进紫调，防风格跳（Joe 2026-08-25） */
+  .iw-category-tint {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, rgba(124, 58, 237, 0.42), rgba(49, 17, 110, 0.6));
+    mix-blend-mode: multiply;
   }
 
   .iw-category-overlay {
