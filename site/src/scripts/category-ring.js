@@ -52,16 +52,23 @@ export function initCategoryRing() {
     const r = ringRadius();
     for (let i = 0; i < n; i++) {
       const a = angle + i * step;
-      const depth = Math.cos((a * Math.PI) / 180); // 1 = 正面，-1 = 背面
+      const rad = (a * Math.PI) / 180;
+      const depth = Math.cos(rad); // 1 = 正面，-1 = 背面
       const t = (depth + 1) / 2;
       const blur = Math.round((1 - t) * 7) / 2; // 0–3.5px，量化半像素防反复光栅化
       const el = cards[i];
-      el.style.transform = `rotateY(${a}deg) translateZ(${r}px)`;
+      // 正面卡 scale 突出（0.92→1.08），近大远小强化环的进深
+      const scale = (0.92 + t * 0.16).toFixed(3);
+      el.style.transform = `rotateY(${a}deg) translateZ(${r}px) scale(${scale})`;
       // 白底景深：远卡靠透明度淡进白底 + 虚化，不压暗（压暗在白底上发脏）
       el.style.opacity = (0.38 + t * 0.62).toFixed(3);
       el.style.filter = `blur(${blur}px)`;
       el.style.zIndex = String(100 + Math.round(depth * 100));
       el.style.pointerEvents = depth > 0.05 ? 'auto' : 'none';
+      // 世界坐标固定光源：卡转到右前方（a≈45°）闪一道斜向高光扫面，正面/背面归零
+      const sheen = depth > 0 ? Math.max(0, Math.sin(rad * 2)) : 0;
+      el.style.setProperty('--iw-so', (sheen * 0.45).toFixed(3));
+      el.style.setProperty('--iw-sx', `${(-Math.sin(rad) * 70).toFixed(1)}%`);
     }
     requestAnimationFrame(frame);
   }

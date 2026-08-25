@@ -43,6 +43,7 @@ const categories = [
               <img src={cat.img} alt="" width="640" height="800" loading="lazy" decoding="async" draggable="false" />
             </span>
             <span class="iw-category-tint"></span>
+            <span class="iw-category-sheen" aria-hidden="true"></span>
             <span class="iw-category-overlay"></span>
             <span class="iw-category-info">
               <span class="iw-category-text">
@@ -106,7 +107,12 @@ const categories = [
     text-decoration: none;
     color: #fff;
     border: 1px solid rgba(17, 24, 39, 0.06);
-    box-shadow: 0 24px 60px rgba(124, 58, 237, 0.14);
+    /* 顶部 1px 白边缘光 + 底部深色收边 = 卡纸厚度错觉；外层紫投影分近远两层拉开悬浮感 */
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      inset 0 -1px 0 rgba(30, 14, 58, 0.22),
+      0 10px 22px rgba(76, 29, 149, 0.16),
+      0 32px 72px rgba(124, 58, 237, 0.18);
     scroll-snap-align: start;
     user-select: none;
     -webkit-user-drag: none;
@@ -127,6 +133,19 @@ const categories = [
 
   .iw-ring-scene.is-3d .iw-ring-stage:active {
     cursor: grabbing;
+  }
+
+  /* 环下地影：把悬浮的卡"放到地上"，立体感的地基 */
+  .iw-ring-scene.is-3d .iw-ring-stage::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -6%;
+    width: min(72%, 900px);
+    height: 90px;
+    transform: translateX(-50%);
+    background: radial-gradient(50% 50% at 50% 50%, rgba(76, 29, 149, 0.16), transparent 70%);
+    pointer-events: none;
   }
 
   .iw-ring-scene.is-3d .iw-ring-card {
@@ -151,23 +170,36 @@ const categories = [
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: saturate(0.82);
+    filter: saturate(0.92) contrast(1.03);
     user-select: none;
     -webkit-user-drag: none;
   }
 
-  /* 品牌紫 multiply 压色：8 张不同来源实拍统一进紫调，防风格跳（Joe 2026-08-25） */
+  /* 轻压紫调统一（Joe 反馈重 multiply 罩发灰，2026-08-25 改 soft-light 轻纱）：
+     照片露本色，soft-light 只把中间调往紫偏一点，白仍是白 */
   .iw-category-tint {
     position: absolute;
     inset: 0;
-    background: linear-gradient(160deg, rgba(124, 58, 237, 0.42), rgba(49, 17, 110, 0.6));
-    mix-blend-mode: multiply;
+    background: rgba(124, 58, 237, 0.3);
+    mix-blend-mode: soft-light;
   }
 
+  /* 世界坐标光源的高光扫面：--iw-sx/--iw-so 由 category-ring.js 每帧写，transform+opacity 零重排 */
+  .iw-category-sheen {
+    position: absolute;
+    inset: -20% -45%;
+    background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.85) 50%, transparent 60%);
+    mix-blend-mode: screen;
+    transform: translateX(var(--iw-sx, 0%));
+    opacity: var(--iw-so, 0);
+    pointer-events: none;
+  }
+
+  /* 文字保底渐变从纯黑改深紫黑，跟品牌色接得上 */
   .iw-category-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(15, 15, 20, 0.55), transparent 55%);
+    background: linear-gradient(to top, rgba(30, 14, 58, 0.66), transparent 55%);
   }
 
   .iw-category-info {
