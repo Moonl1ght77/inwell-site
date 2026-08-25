@@ -1,6 +1,7 @@
 ---
 title: "Nylon vs Polyester for Activewear: What Buyers Should Know"
 date: 2026-08-12
+spine: "Nylon vs Polyester"
 excerpt: "Both fibers show up on activewear spec sheets constantly, but they aren't interchangeable. Here's how nylon and polyester actually differ on the things a sourcing team cares about."
 ---
 

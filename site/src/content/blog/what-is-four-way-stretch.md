@@ -1,6 +1,7 @@
 ---
 title: "What Is 4-Way Stretch? Inside Spandex Blends"
 date: 2026-08-19
+spine: "4-Way Stretch"
 excerpt: "4-way stretch shows up on almost every activewear spec sheet, but few buyers know exactly how it's built into the fabric — or how to verify a supplier's claim before production."
 ---
 
