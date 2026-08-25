@@ -57,8 +57,9 @@ export function initCategoryRing() {
       const blur = Math.round((1 - t) * 7) / 2; // 0–3.5px，量化半像素防反复光栅化
       const el = cards[i];
       el.style.transform = `rotateY(${a}deg) translateZ(${r}px)`;
-      el.style.opacity = (0.5 + t * 0.5).toFixed(3);
-      el.style.filter = `blur(${blur}px) brightness(${(0.68 + t * 0.32).toFixed(3)})`;
+      // 白底景深：远卡靠透明度淡进白底 + 虚化，不压暗（压暗在白底上发脏）
+      el.style.opacity = (0.38 + t * 0.62).toFixed(3);
+      el.style.filter = `blur(${blur}px)`;
       el.style.zIndex = String(100 + Math.round(depth * 100));
       el.style.pointerEvents = depth > 0.05 ? 'auto' : 'none';
     }

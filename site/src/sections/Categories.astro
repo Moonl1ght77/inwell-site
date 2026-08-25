@@ -99,11 +99,11 @@ function wavePath(width, y, amp, phase) {
 </script>
 
 <style>
-  /* 全幅深墨紫展区 —— 站内唯一的 dark inversion，结构性设备不是漂移 */
+  /* 白底展区（Joe 2026-08-25 定），淡紫光晕给环一点空间感 */
   .iw-categories {
     background:
-      radial-gradient(120% 90% at 50% 30%, rgba(124, 58, 237, 0.16), transparent 60%),
-      var(--iw-dark);
+      radial-gradient(120% 90% at 50% 30%, rgba(124, 58, 237, 0.07), transparent 60%),
+      #fff;
     overflow: hidden;
   }
 
@@ -111,13 +111,8 @@ function wavePath(width, y, amp, phase) {
     margin-bottom: clamp(24px, 4vw, 40px);
   }
 
-  .iw-categories-head .iw-kicker {
-    color: var(--iw-purple-300);
-  }
-
   .iw-categories-head .iw-h2 {
     margin-top: 12px;
-    color: #f5f3fa;
   }
 
   /* ── SSR / no-JS / reduced-motion 基态：静态横排卡，排版完整 ── */
@@ -143,7 +138,8 @@ function wavePath(width, y, amp, phase) {
     overflow: hidden;
     text-decoration: none;
     color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(17, 24, 39, 0.06);
+    box-shadow: 0 24px 60px rgba(124, 58, 237, 0.14);
     scroll-snap-align: start;
     user-select: none;
     -webkit-user-drag: none;
@@ -235,7 +231,7 @@ function wavePath(width, y, amp, phase) {
   }
 
   .iw-ring-card:focus-visible {
-    outline: 2px solid var(--iw-purple-300);
+    outline: 2px solid var(--iw-purple);
     outline-offset: 3px;
   }
 
