@@ -196,12 +196,23 @@ const snow = [
     const q = (panel, sel) => Array.from(panel.querySelectorAll(sel));
 
     document.querySelectorAll('[data-tech-panel]').forEach((panel) => {
-      const trig = () => ({ trigger: panel, start: 'top 70%', end: 'bottom 60%', scrub: 0.5 });
+      // 钉屏叙事：每个 panel 钉住一屏，用 120% 视口的滚动距离把图示逐步搭出来，
+      // 完成后停一拍再放行下一个 panel（Joe 2026-08-25 定的"往下滑慢慢呈现"）。
+      const trig = () => ({
+        trigger: panel, start: 'top top', end: '+=120%',
+        scrub: 0.5, pin: true, anticipatePin: 1,
+      });
       const tl = gsap.timeline({ scrollTrigger: trig() });
 
       q(panel, '[data-tech-label]').forEach((el, i) => {
         tl.from(el, { opacity: 0, y: 10, duration: 0.5, ease: 'none' }, i * 0.15);
       });
+
+      // 文案跟着滚动分段长出来：标题留给 motion.js 的 splitreveal，这里只管正文和链接
+      const desc = panel.querySelector('.iw-techpanel-desc');
+      const link = panel.querySelector('.iw-techpanel-link');
+      if (desc) tl.from(desc, { opacity: 0, y: 24, duration: 0.45, ease: 'none' }, 0.35);
+      if (link) tl.from(link, { opacity: 0, y: 18, duration: 0.4, ease: 'none' }, 0.6);
 
       switch (panel.dataset.techPanel) {
         case 'dry':
@@ -271,6 +282,9 @@ const snow = [
           });
           break;
       }
+
+      // 终态停一拍：图示搭完后按住约 20% 的滚动距离再放行，不让完成帧一闪而过
+      tl.to({}, { duration: 0.35 });
     });
   }
 </script>
