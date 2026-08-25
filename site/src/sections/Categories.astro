@@ -39,8 +39,10 @@ function wavePath(width, y, amp, phase) {
       <p class="iw-kicker">{t(lang, 'categories.kicker')}</p>
       <h2 class="iw-h2" data-iw-splitreveal="lines">{t(lang, 'categories.title')}</h2>
     </div>
+  </div>
 
-    <div class="iw-categories-grid">
+  <div class="iw-ring-scene" data-iw-reveal>
+    <div class="iw-ring-stage" data-iw-ring>
       {categories.map((cat, i) => {
         const hue = 262 + i * 6;
         const gradId = `iw-cat-grad-${i}`;
@@ -51,10 +53,9 @@ function wavePath(width, y, amp, phase) {
         }));
         return (
           <a
-            class="iw-category-card"
+            class="iw-ring-card"
             href={localePath(lang, `/fabrics?cat=${encodeURIComponent(cat.key)}`)}
-            data-iw-reveal
-            data-iw-delay={i}
+            draggable="false"
           >
             <span class="iw-category-art">
               <svg viewBox="0 0 300 375" preserveAspectRatio="none" aria-hidden="true">
@@ -92,35 +93,94 @@ function wavePath(width, y, amp, phase) {
   </div>
 </section>
 
+<script>
+  import { initCategoryRing } from '../scripts/category-ring.js';
+  initCategoryRing();
+</script>
+
 <style>
+  /* 全幅深墨紫展区 —— 站内唯一的 dark inversion，结构性设备不是漂移 */
+  .iw-categories {
+    background:
+      radial-gradient(120% 90% at 50% 30%, rgba(124, 58, 237, 0.16), transparent 60%),
+      var(--iw-dark);
+    overflow: hidden;
+  }
+
   .iw-categories-head {
-    margin-bottom: clamp(32px, 5vw, 56px);
+    margin-bottom: clamp(24px, 4vw, 40px);
+  }
+
+  .iw-categories-head .iw-kicker {
+    color: var(--iw-purple-300);
   }
 
   .iw-categories-head .iw-h2 {
     margin-top: 12px;
+    color: #f5f3fa;
   }
 
-  .iw-categories-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--iw-gutter);
+  /* ── SSR / no-JS / reduced-motion 基态：静态横排卡，排版完整 ── */
+  .iw-ring-scene {
+    --iw-ring-r: 640;
+    --iw-card-w: clamp(190px, 18vw, 250px);
   }
 
-  .iw-category-card {
+  .iw-ring-stage {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 8px var(--iw-gutter) 24px;
+    scroll-snap-type: x mandatory;
+  }
+
+  .iw-ring-card {
     position: relative;
     display: block;
+    flex: 0 0 var(--iw-card-w);
     aspect-ratio: 4 / 5;
     border-radius: var(--iw-radius);
     overflow: hidden;
     text-decoration: none;
     color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    scroll-snap-align: start;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  /* ── JS 升级态：CSS 3D 环 ── */
+  .iw-ring-scene.is-3d .iw-ring-stage {
+    display: block;
+    position: relative;
+    height: clamp(380px, 40vw, 500px);
+    overflow: visible;
+    padding: 0;
+    perspective: 2100px;
+    perspective-origin: 50% 34%;
+    touch-action: pan-y;
+    cursor: grab;
+  }
+
+  .iw-ring-scene.is-3d .iw-ring-stage:active {
+    cursor: grabbing;
+  }
+
+  .iw-ring-scene.is-3d .iw-ring-card {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--iw-card-w);
+    aspect-ratio: 4 / 5;
+    /* JS 每帧写 rotateY+translateZ；margin 居中让 transform 只管环几何 */
+    margin: calc(var(--iw-card-w) * -0.625) 0 0 calc(var(--iw-card-w) * -0.5);
+    will-change: transform, opacity, filter;
+    /* 不剔背面：环后半的卡以镜像示人（虚化压暗后读作背景层），跟参考片一致 */
   }
 
   .iw-category-art {
     position: absolute;
     inset: 0;
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .iw-category-art svg {
@@ -133,7 +193,6 @@ function wavePath(width, y, amp, phase) {
     position: absolute;
     inset: 0;
     background: linear-gradient(to top, rgba(15, 15, 20, 0.55), transparent 55%);
-    transition: background 0.5s ease;
   }
 
   .iw-category-info {
@@ -169,35 +228,26 @@ function wavePath(width, y, amp, phase) {
     transition: opacity 0.35s ease, transform 0.35s ease;
   }
 
-  .iw-category-card:hover .iw-category-art,
-  .iw-category-card:focus-visible .iw-category-art {
-    transform: scale(1.08);
-  }
-
-  .iw-category-card:hover .iw-category-overlay,
-  .iw-category-card:focus-visible .iw-category-overlay {
-    background: linear-gradient(to top, rgba(15, 15, 20, 0.75), transparent 60%);
-  }
-
-  .iw-category-card:hover .iw-category-arrow,
-  .iw-category-card:focus-visible .iw-category-arrow {
+  .iw-ring-card:hover .iw-category-arrow,
+  .iw-ring-card:focus-visible .iw-category-arrow {
     opacity: 1;
     transform: translateX(0);
   }
 
+  .iw-ring-card:focus-visible {
+    outline: 2px solid var(--iw-purple-300);
+    outline-offset: 3px;
+  }
+
   @media (max-width: 768px) {
-    .iw-categories-grid {
-      display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      gap: 16px;
-      margin: 0 calc(var(--iw-gutter) * -1);
-      padding: 0 var(--iw-gutter) 8px;
+    .iw-ring-scene {
+      --iw-ring-r: 360;
+      --iw-card-w: clamp(150px, 42vw, 180px);
     }
 
-    .iw-category-card {
-      flex: 0 0 72%;
-      scroll-snap-align: start;
+    .iw-ring-scene.is-3d .iw-ring-stage {
+      height: clamp(320px, 88vw, 400px);
+      perspective: 1100px;
     }
   }
 </style>

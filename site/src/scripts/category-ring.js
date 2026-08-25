@@ -1,0 +1,116 @@
+// 分类 3D 环形轮播（首页 Explore by Category）。
+// SSR 基态是静态横排卡；本模块仅在非 reduced-motion 时把它升级成 CSS 3D 环：
+// 缓慢自转 + 前清后虚的景深 + 拖动甩转惯性。卡片始终是真 <a>，
+// 拖动距离超过阈值时抑制 click，防止甩环误触发跳转。
+const AUTO_DEG_S = 6; // 自转速度：60s 一圈
+const MAX_VEL = 260; // 甩出去的角速度上限（deg/s）
+
+export function initCategoryRing() {
+  const stage = document.querySelector('[data-iw-ring]');
+  if (!stage) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const cards = Array.from(stage.querySelectorAll('.iw-ring-card'));
+  const n = cards.length;
+  if (n < 3) return;
+
+  const scene = stage.closest('.iw-ring-scene');
+  scene.classList.add('is-3d');
+
+  const step = 360 / n;
+  let angle = 0;
+  let vel = AUTO_DEG_S;
+  let dragging = false;
+  let lastX = 0;
+  let movedTotal = 0;
+  let focusIndex = null;
+  let last = performance.now();
+
+  const norm = (a) => ((a % 360) + 360) % 360;
+
+  const ringRadius = () => {
+    const v = parseFloat(getComputedStyle(stage).getPropertyValue('--iw-ring-r'));
+    return Number.isFinite(v) ? v : 460;
+  };
+
+  function frame(now) {
+    const dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+
+    if (focusIndex !== null) {
+      // 键盘聚焦某张卡：把它转到正面，暂停自转
+      const target = -focusIndex * step;
+      let diff = norm(target - angle);
+      if (diff > 180) diff -= 360;
+      angle += diff * Math.min(1, dt * 6);
+      vel = 0;
+    } else if (!dragging) {
+      vel += (AUTO_DEG_S - vel) * Math.min(1, dt * 1.6); // 惯性衰减回自转速度
+      angle += vel * dt;
+    }
+
+    const r = ringRadius();
+    for (let i = 0; i < n; i++) {
+      const a = angle + i * step;
+      const depth = Math.cos((a * Math.PI) / 180); // 1 = 正面，-1 = 背面
+      const t = (depth + 1) / 2;
+      const blur = Math.round((1 - t) * 7) / 2; // 0–3.5px，量化半像素防反复光栅化
+      const el = cards[i];
+      el.style.transform = `rotateY(${a}deg) translateZ(${r}px)`;
+      el.style.opacity = (0.5 + t * 0.5).toFixed(3);
+      el.style.filter = `blur(${blur}px) brightness(${(0.68 + t * 0.32).toFixed(3)})`;
+      el.style.zIndex = String(100 + Math.round(depth * 100));
+      el.style.pointerEvents = depth > 0.05 ? 'auto' : 'none';
+    }
+    requestAnimationFrame(frame);
+  }
+
+  stage.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    focusIndex = null;
+    lastX = e.clientX;
+    movedTotal = 0;
+    vel = 0;
+    stage.setPointerCapture(e.pointerId);
+  });
+
+  stage.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX;
+    lastX = e.clientX;
+    movedTotal += Math.abs(dx);
+    angle += dx * 0.28;
+    const instVel = (dx * 0.28) / (1 / 60);
+    vel = Math.max(-MAX_VEL, Math.min(MAX_VEL, vel * 0.7 + instVel * 0.3));
+  });
+
+  const endDrag = () => {
+    dragging = false;
+  };
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+
+  // 拖过就不算点击——捕获阶段拦掉 <a> 的跳转
+  stage.addEventListener(
+    'click',
+    (e) => {
+      if (movedTotal > 8) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    },
+    true,
+  );
+
+  // 键盘可达：Tab 到哪张卡，环转到哪张
+  cards.forEach((el, i) => {
+    el.addEventListener('focus', () => {
+      focusIndex = i;
+    });
+    el.addEventListener('blur', () => {
+      if (focusIndex === i) focusIndex = null;
+    });
+  });
+
+  requestAnimationFrame(frame);
+}
