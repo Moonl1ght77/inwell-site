@@ -133,5 +133,8 @@
   "contact.f.phone": "Phone (WhatsApp)",
   "contact.f.message": "Message",
   "inkhero.hint": "Click anywhere to enter",
-  "inkhero.scroll": "Scroll to explore"
+  "inkhero.scroll": "Scroll to explore",
+  "contact.sec.details": "Contact Details",
+  "contact.sec.message": "Your Request",
+  "contact.check": "Before you send"
 }

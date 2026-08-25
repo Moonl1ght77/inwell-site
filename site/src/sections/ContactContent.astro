@@ -24,7 +24,7 @@ const countries = ['Bangladesh', 'India', 'Pakistan', 'Sri Lanka', 'Vietnam', 'C
 <section class="iw-section iw-contact-head">
   <div class="iw-container" data-iw-reveal>
     <p class="iw-kicker">{t(lang, 'contact.kicker')}</p>
-    <h1 class="iw-h2">{t(lang, 'contact.title')}</h1>
+    <h1 class="iw-h2" data-iw-splitreveal="lines">{t(lang, 'contact.title')}</h1>
     <p class="iw-contact-subtitle">{t(lang, 'contact.subtitle')}</p>
   </div>
 </section>
@@ -58,34 +58,53 @@ const countries = ['Bangladesh', 'India', 'Pakistan', 'Sri Lanka', 'Vietnam', 'C
     </div>
 
     <div class="iw-card iw-contact-card" data-iw-reveal data-iw-delay="1">
-      <div class="iw-contact-selected">
-        <p class="iw-contact-selected-title">{t(lang, 'contact.selected')}</p>
+      <!-- ① 已选面料 -->
+      <div class="iw-contact-sec iw-contact-selected" id="cf-sec-fabrics">
+        <div class="iw-contact-sec-head">
+          <span class="iw-contact-sec-num" aria-hidden="true">1</span>
+          <p class="iw-contact-sec-title">{t(lang, 'contact.selected')}</p>
+        </div>
         <div data-iw-inquiry-render data-empty-text={t(lang, 'contact.emptyList')} data-remove-label={t(lang, 'contact.remove')}></div>
       </div>
 
       <form class="iw-contact-form" data-iw-inquiry-form method="post" action="/api/inquiry">
-        <div class="iw-form-grid">
-          <div class="iw-form-field">
-            <label for="cf-name">{t(lang, 'contact.f.name')} *</label>
-            <input id="cf-name" type="text" name="name" required />
+        <!-- ② 联系信息 -->
+        <div class="iw-contact-sec">
+          <div class="iw-contact-sec-head">
+            <span class="iw-contact-sec-num" aria-hidden="true">2</span>
+            <p class="iw-contact-sec-title">{t(lang, 'contact.sec.details')}</p>
           </div>
-          <div class="iw-form-field">
-            <label for="cf-company">{t(lang, 'contact.f.company')}</label>
-            <input id="cf-company" type="text" name="company" />
+          <div class="iw-form-grid">
+            <div class="iw-form-field">
+              <label for="cf-name">{t(lang, 'contact.f.name')} *</label>
+              <input id="cf-name" type="text" name="name" required />
+            </div>
+            <div class="iw-form-field">
+              <label for="cf-company">{t(lang, 'contact.f.company')}</label>
+              <input id="cf-company" type="text" name="company" />
+            </div>
+            <div class="iw-form-field">
+              <label for="cf-country">{t(lang, 'contact.f.country')}</label>
+              <select id="cf-country" name="country">
+                {countries.map((c) => <option value={c}>{c}</option>)}
+              </select>
+            </div>
+            <div class="iw-form-field">
+              <label for="cf-email">{t(lang, 'contact.f.email')} *</label>
+              <input id="cf-email" type="email" name="email" required />
+            </div>
+            <div class="iw-form-field">
+              <label for="cf-phone">{t(lang, 'contact.f.phone')}</label>
+              <input id="cf-phone" type="tel" name="phone" />
+            </div>
           </div>
-          <div class="iw-form-field">
-            <label for="cf-country">{t(lang, 'contact.f.country')}</label>
-            <select id="cf-country" name="country">
-              {countries.map((c) => <option value={c}>{c}</option>)}
-            </select>
-          </div>
-          <div class="iw-form-field">
-            <label for="cf-email">{t(lang, 'contact.f.email')} *</label>
-            <input id="cf-email" type="email" name="email" required />
-          </div>
-          <div class="iw-form-field">
-            <label for="cf-phone">{t(lang, 'contact.f.phone')}</label>
-            <input id="cf-phone" type="tel" name="phone" />
+        </div>
+
+        <!-- ③ 需求留言 -->
+        <div class="iw-contact-sec">
+          <div class="iw-contact-sec-head">
+            <span class="iw-contact-sec-num" aria-hidden="true">3</span>
+            <p class="iw-contact-sec-title">{t(lang, 'contact.sec.message')}</p>
           </div>
           <div class="iw-form-field iw-form-field--full">
             <label for="cf-message">{t(lang, 'contact.f.message')}</label>
@@ -95,6 +114,27 @@ const countries = ['Bangladesh', 'India', 'Pakistan', 'Sri Lanka', 'Vietnam', 'C
 
         <textarea name="products" data-iw-products-field hidden></textarea>
         <input type="text" name="website" class="iw-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <!-- 提交前活体检查：显示当前值，缺项可点击跳到对应字段。仅提示不拦截，
+             真校验仍走浏览器 required + 服务端。 -->
+        <div class="iw-contact-check" data-iw-check>
+          <p class="iw-contact-check-title">{t(lang, 'contact.check')}</p>
+          <button type="button" class="iw-check-row" data-check="name" data-target="cf-name">
+            <span class="iw-check-glyph" aria-hidden="true"></span>
+            <span class="iw-check-label">{t(lang, 'contact.f.name')}</span>
+            <span class="iw-check-value"></span>
+          </button>
+          <button type="button" class="iw-check-row" data-check="email" data-target="cf-email">
+            <span class="iw-check-glyph" aria-hidden="true"></span>
+            <span class="iw-check-label">{t(lang, 'contact.f.email')}</span>
+            <span class="iw-check-value"></span>
+          </button>
+          <button type="button" class="iw-check-row" data-check="fabrics" data-target="cf-sec-fabrics">
+            <span class="iw-check-glyph" aria-hidden="true"></span>
+            <span class="iw-check-label">{t(lang, 'contact.selected')}</span>
+            <span class="iw-check-value"></span>
+          </button>
+        </div>
 
         <button type="submit" class="iw-btn iw-contact-submit">{t(lang, 'contact.submit')}</button>
       </form>
@@ -112,6 +152,52 @@ const countries = ['Bangladesh', 'India', 'Pakistan', 'Sri Lanka', 'Vietnam', 'C
     </div>
   </div>
 </section>
+
+<script>
+  // 提交前检查卡：纯展示层，不改 inquiry.js 的任何逻辑。
+  // name/email 是拦截项（浏览器 required 也会拦），面料是建议项（可空提交）。
+  const card = document.querySelector('[data-iw-check]');
+  const form = document.querySelector('[data-iw-inquiry-form]');
+  if (card && form) {
+    const rows = Array.from(card.querySelectorAll('[data-check]'));
+    const renderBox = document.querySelector('[data-iw-inquiry-render]');
+
+    const setRow = (row, state, value) => {
+      // state: ok | miss | hint
+      row.dataset.state = state;
+      row.querySelector('.iw-check-glyph').textContent = state === 'ok' ? '✓' : state === 'miss' ? '!' : '·';
+      row.querySelector('.iw-check-value').textContent = value;
+    };
+
+    const update = () => {
+      rows.forEach((row) => {
+        const kind = row.dataset.check;
+        if (kind === 'fabrics') {
+          const n = renderBox ? renderBox.querySelectorAll('.iw-inquiry-row').length : 0;
+          setRow(row, n > 0 ? 'ok' : 'hint', n > 0 ? `× ${n}` : '—');
+          return;
+        }
+        const input = form.elements.namedItem(kind);
+        if (!input) return;
+        const filled = input.value.trim() !== '' && input.checkValidity();
+        setRow(row, filled ? 'ok' : 'miss', filled ? input.value.trim() : '—');
+      });
+    };
+
+    rows.forEach((row) => {
+      row.addEventListener('click', () => {
+        const target = document.getElementById(row.dataset.target);
+        if (!target) return;
+        target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        if (target.focus && target.tagName !== 'DIV') target.focus({ preventScroll: true });
+      });
+    });
+
+    form.addEventListener('input', update);
+    if (renderBox) new MutationObserver(update).observe(renderBox, { childList: true, subtree: true });
+    update();
+  }
+</script>
 
 <style is:global>
   .iw-contact-head {
@@ -141,9 +227,18 @@ const countries = ['Bangladesh', 'India', 'Pakistan', 'Sri Lanka', 'Vietnam', 'C
     align-items: start;
   }
 
+  .iw-contact-info {
+    position: sticky;
+    top: 96px;
+  }
+
   @media (max-width: 900px) {
     .iw-contact-layout {
       grid-template-columns: 1fr;
+    }
+
+    .iw-contact-info {
+      position: static;
     }
   }
 
@@ -217,17 +312,36 @@ const countries = ['Bangladesh', 'India', 'Pakistan', 'Sri Lanka', 'Vietnam', 'C
     box-shadow: none;
   }
 
-  .iw-contact-selected {
-    margin-bottom: 24px;
+  /* ── 编号分区 ── */
+  .iw-contact-sec {
+    margin-bottom: 28px;
   }
 
-  .iw-contact-selected-title {
-    margin: 0 0 10px;
-    font-size: 12px;
+  .iw-contact-sec-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .iw-contact-sec-num {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: var(--iw-radius-sm);
+    background: var(--iw-purple-100);
+    color: var(--iw-purple);
+    font-family: var(--iw-font-display);
+    font-size: 14px;
     font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--iw-gray-600);
+  }
+
+  .iw-contact-sec-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--iw-ink);
   }
 
   .iw-inquiry-empty {
@@ -304,7 +418,6 @@ const countries = ['Bangladesh', 'India', 'Pakistan', 'Sri Lanka', 'Vietnam', 'C
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 18px 16px;
-    margin-bottom: 24px;
   }
 
   @media (max-width: 480px) {
@@ -336,7 +449,7 @@ const countries = ['Bangladesh', 'India', 'Pakistan', 'Sri Lanka', 'Vietnam', 'C
     color: var(--iw-ink);
     font-family: inherit;
     font-size: 14.5px;
-    transition: border-color 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
   .iw-form-field textarea {
@@ -348,11 +461,88 @@ const countries = ['Bangladesh', 'India', 'Pakistan', 'Sri Lanka', 'Vietnam', 'C
   .iw-form-field textarea:focus {
     outline: none;
     border-color: var(--iw-purple);
+    box-shadow: 0 0 0 3px var(--iw-purple-100);
   }
 
   .iw-hp {
     position: absolute;
     left: -9999px;
+  }
+
+  /* ── 提交前检查卡 ── */
+  .iw-contact-check {
+    margin: 4px 0 20px;
+    padding: 14px 16px;
+    border-radius: var(--iw-radius-sm);
+    background: var(--iw-bg);
+    border: 1px solid var(--iw-gray-200);
+  }
+
+  .iw-contact-check-title {
+    margin: 0 0 10px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--iw-gray-600);
+  }
+
+  .iw-check-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 6px 4px;
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: 13.5px;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 6px;
+  }
+
+  .iw-check-row:hover {
+    background: var(--iw-purple-100);
+  }
+
+  .iw-check-glyph {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .iw-check-row[data-state='ok'] .iw-check-glyph {
+    background: #16a34a;
+  }
+
+  .iw-check-row[data-state='miss'] .iw-check-glyph {
+    background: #dc2626;
+  }
+
+  .iw-check-row[data-state='hint'] .iw-check-glyph {
+    background: var(--iw-gray-200);
+    color: var(--iw-gray-600);
+  }
+
+  .iw-check-label {
+    color: var(--iw-ink);
+    font-weight: 600;
+  }
+
+  .iw-check-value {
+    margin-left: auto;
+    max-width: 50%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--iw-gray-600);
   }
 
   .iw-contact-submit {
