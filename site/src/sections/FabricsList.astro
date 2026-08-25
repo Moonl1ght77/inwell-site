@@ -30,6 +30,14 @@ const categories = [
 // 8 个功能标签，与 products.json 里 functions 字段的白名单、fn.* 词条一致。
 const functionTags = ['速干', '四面弹', '防晒', '透气', '保暖', '吸湿排汗', '抗菌', '凉感'];
 
+// SSR 基线款数（无 JS 也能看到每个 chip 有几款）；JS 起来后 filter.js 按当前组合实时覆盖
+const catCount = {};
+const fnCount = {};
+for (const p of allProducts) {
+  catCount[p.category] = (catCount[p.category] || 0) + 1;
+  for (const fn of p.functions) fnCount[fn] = (fnCount[fn] || 0) + 1;
+}
+
 const countSuffix = t(lang, 'fabrics.countSuffix');
 ---
 
@@ -43,21 +51,38 @@ const countSuffix = t(lang, 'fabrics.countSuffix');
       </p>
     </div>
 
+    <p class="iw-fabrics-rowlabel">{t(lang, 'fabrics.catLabel')}</p>
     <div class="iw-fabrics-chiprow" data-fabric-cat-row>
       <button type="button" class="iw-fabrics-chip is-active" data-fabric-cat-chip data-cat="all">
         {t(lang, 'categories.all')}
+        <span class="iw-chip-num" data-chip-num>{allProducts.length}</span>
       </button>
       {categories.map((cat) => (
-        <button type="button" class="iw-fabrics-chip" data-fabric-cat-chip data-cat={cat.key}>
+        <button
+          type="button"
+          class="iw-fabrics-chip"
+          data-fabric-cat-chip
+          data-cat={cat.key}
+          disabled={!catCount[cat.key]}
+        >
           {t(lang, cat.labelKey)}
+          <span class="iw-chip-num" data-chip-num>{catCount[cat.key] || 0}</span>
         </button>
       ))}
     </div>
 
+    <p class="iw-fabrics-rowlabel">{t(lang, 'fabrics.fnLabel')}</p>
     <div class="iw-fabrics-chiprow iw-fabrics-chiprow--fn" data-fabric-fn-row>
       {functionTags.map((fn) => (
-        <button type="button" class="iw-fabrics-chip iw-fabrics-chip--sm" data-fabric-fn-chip data-fn={fn}>
+        <button
+          type="button"
+          class="iw-fabrics-chip iw-fabrics-chip--sm"
+          data-fabric-fn-chip
+          data-fn={fn}
+          disabled={!fnCount[fn]}
+        >
           {t(lang, 'fn.' + fn)}
+          <span class="iw-chip-num" data-chip-num>{fnCount[fn] || 0}</span>
         </button>
       ))}
     </div>
@@ -97,21 +122,25 @@ const countSuffix = t(lang, 'fabrics.countSuffix');
     font-size: 14px;
   }
 
+  /* 换行铺开（Joe 反馈横滚藏条+右缘截断毫无提示，2026-08-25 改），所有 chip 全程可见 */
   .iw-fabrics-chiprow {
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
     padding-bottom: 4px;
   }
 
-  .iw-fabrics-chiprow::-webkit-scrollbar {
-    display: none;
+  .iw-fabrics-rowlabel {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--iw-gray-600);
+    text-transform: uppercase;
   }
 
   [data-fabric-cat-row] {
-    margin-bottom: 14px;
+    margin-bottom: 18px;
   }
 
   [data-fabric-fn-row] {
@@ -146,6 +175,36 @@ const countSuffix = t(lang, 'fabrics.countSuffix');
   .iw-fabrics-chip--sm {
     padding: 7px 16px;
     font-size: 12.5px;
+  }
+
+  /* 实时款数徽标：选中态反白 */
+  .iw-chip-num {
+    display: inline-block;
+    margin-left: 6px;
+    min-width: 18px;
+    padding: 1px 5px;
+    border-radius: 999px;
+    background: var(--iw-gray-100, #f3f4f6);
+    color: var(--iw-gray-600);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .iw-fabrics-chip.is-active .iw-chip-num {
+    background: rgba(255, 255, 255, 0.22);
+    color: #fff;
+  }
+
+  /* 0 款选项禁用：点了必空的死胡同直接不给点 */
+  .iw-fabrics-chip:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .iw-fabrics-chip:disabled:hover {
+    border-color: var(--iw-gray-200);
   }
 
   .iw-fabrics-grid {

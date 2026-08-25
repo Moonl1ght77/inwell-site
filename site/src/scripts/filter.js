@@ -8,6 +8,13 @@ export function matches(item, cat, fns) {
   return selected.every((fn) => item.functions.includes(fn));
 }
 
+// 某组筛选条件下能命中几款。chip 引导用：显示实时款数 + 会得到 0 结果的选项直接禁用
+export function countMatches(items, cat, fns) {
+  let n = 0;
+  for (const item of items) if (matches(item, cat, fns)) n++;
+  return n;
+}
+
 export function initFilter() {
   const items = document.querySelectorAll('[data-fabric-item]');
   if (items.length === 0) return; // 只有列表页有这些节点，其它页直接跳过
@@ -26,12 +33,33 @@ export function initFilter() {
   let currentCat = params.get('cat') || 'all';
   let currentFns = new Set((params.get('fn') || '').split(',').map((s) => s.trim()).filter(Boolean));
 
+  // 全量 item 数据读一次，chip 实时款数/禁用判断都在内存里算，不反复扫 DOM
+  const itemsData = [...items].map((el) => ({
+    category: el.dataset.category,
+    functions: (el.dataset.functions || '').split(',').filter(Boolean),
+  }));
+
   function updateChipUI() {
     catChips.forEach((chip) => {
-      chip.classList.toggle('is-active', chip.dataset.cat === currentCat);
+      const cat = chip.dataset.cat;
+      const active = cat === currentCat;
+      chip.classList.toggle('is-active', active);
+      // 该分类在当前功能筛选下的实时款数；0 = 点了必空，禁用（已选中的除外，留退路）
+      const n = countMatches(itemsData, cat, currentFns);
+      const numEl = chip.querySelector('[data-chip-num]');
+      if (numEl) numEl.textContent = n;
+      chip.disabled = n === 0 && !active;
     });
     fnChips.forEach((chip) => {
-      chip.classList.toggle('is-active', currentFns.has(chip.dataset.fn));
+      const fn = chip.dataset.fn;
+      const active = currentFns.has(fn);
+      chip.classList.toggle('is-active', active);
+      // 该标签加进当前组合后的款数（已选的就是当前组合本身）
+      const candidate = active ? currentFns : new Set([...currentFns, fn]);
+      const n = countMatches(itemsData, currentCat, candidate);
+      const numEl = chip.querySelector('[data-chip-num]');
+      if (numEl) numEl.textContent = n;
+      chip.disabled = n === 0 && !active;
     });
   }
 

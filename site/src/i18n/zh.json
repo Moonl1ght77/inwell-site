@@ -41,6 +41,8 @@
   "categories.商务防晒系列": "商务防晒系列",
   "categories.商务系列": "商务系列",
   "fabrics.title": "全部面料",
+  "fabrics.catLabel": "分类",
+  "fabrics.fnLabel": "功能筛选 · 可多选",
   "fabrics.countSuffix": " 款面料",
   "fabrics.empty": "没有匹配的面料",
   "fabrics.clear": "清除筛选",

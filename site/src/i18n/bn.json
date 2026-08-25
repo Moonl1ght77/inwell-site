@@ -41,6 +41,8 @@
   "categories.商务防晒系列": "বিজনেস সান-প্রোটেক্ট",
   "categories.商务系列": "বিজনেস",
   "fabrics.title": "সব ফ্যাব্রিক্স",
+  "fabrics.catLabel": "ক্যাটাগরি",
+  "fabrics.fnLabel": "ফাংশন · একাধিক নির্বাচন",
   "fabrics.countSuffix": "টি ফ্যাব্রিক্স",
   "fabrics.empty": "আপনার ফিল্টারের সাথে মেলে এমন কোনো ফ্যাব্রিক নেই।",
   "fabrics.clear": "ফিল্টার মুছুন",

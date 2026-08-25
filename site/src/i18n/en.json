@@ -41,6 +41,8 @@
   "categories.商务防晒系列": "Business Sun-Protect",
   "categories.商务系列": "Business",
   "fabrics.title": "All Fabrics",
+  "fabrics.catLabel": "Category",
+  "fabrics.fnLabel": "Functions · multi-select",
   "fabrics.countSuffix": " fabrics",
   "fabrics.empty": "No fabrics match your filters.",
   "fabrics.clear": "Clear Filters",
