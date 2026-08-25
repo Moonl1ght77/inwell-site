@@ -65,16 +65,17 @@ export function initCategoryRing() {
     requestAnimationFrame(frame);
   }
 
+  // 不用 setPointerCapture：捕获会把 click 重定向到舞台层，<a> 永远收不到点击。
+  // move/up 挂 window，纯点击（位移 ≤8px）原样穿透给卡片链接。
   stage.addEventListener('pointerdown', (e) => {
     dragging = true;
     focusIndex = null;
     lastX = e.clientX;
     movedTotal = 0;
     vel = 0;
-    stage.setPointerCapture(e.pointerId);
   });
 
-  stage.addEventListener('pointermove', (e) => {
+  window.addEventListener('pointermove', (e) => {
     if (!dragging) return;
     const dx = e.clientX - lastX;
     lastX = e.clientX;
@@ -87,8 +88,8 @@ export function initCategoryRing() {
   const endDrag = () => {
     dragging = false;
   };
-  stage.addEventListener('pointerup', endDrag);
-  stage.addEventListener('pointercancel', endDrag);
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
 
   // 拖过就不算点击——捕获阶段拦掉 <a> 的跳转
   stage.addEventListener(
