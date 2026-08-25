@@ -20,12 +20,13 @@ const { lang = 'en' } = Astro.props;
       <p class="iw-factory-p">{t(lang, 'factory.p2')}</p>
 
       <div class="iw-factory-stats">
+        {/* 2023 建厂 / 20 亩≈13000㎡（商家 2026-08-25 提供）；原 15+年/200+品牌为占位已撤 */}
         <div class="iw-factory-stat">
-          <span class="iw-factory-stat-num" data-iw-count="15" data-iw-suffix="+">15+</span>
+          <span class="iw-factory-stat-num" data-iw-count="2023" data-iw-suffix="">2023</span>
           <span class="iw-factory-stat-label">{t(lang, 'factory.years')}</span>
         </div>
         <div class="iw-factory-stat">
-          <span class="iw-factory-stat-num" data-iw-count="200" data-iw-suffix="+">200+</span>
+          <span class="iw-factory-stat-num" data-iw-count="13000" data-iw-suffix="">13000</span>
           <span class="iw-factory-stat-label">{t(lang, 'factory.partners')}</span>
         </div>
       </div>

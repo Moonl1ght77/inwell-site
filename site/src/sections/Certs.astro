@@ -3,11 +3,13 @@ import { t } from '../i18n/t.js';
 
 const { lang = 'en' } = Astro.props;
 
-// Text-only for now; swap `name` for a `logo` field once real cert artwork
-// arrives — the block structure below stays the same.
+// 真实认证（商家证书 2026-08-25 核实）：OEKO-TEX 2607232（Class I，至 2027-07）、
+// GRS 4.0 SGC-GRC07006（SGS，至 2026-07-15）、Higg FEM 2025（Cascale）。
+// Text-only for now; swap `name` for a `logo` field once real cert artwork arrives.
 const badges = [
-  { name: 'OEKO-TEX® STANDARD 100' },
-  { name: 'GRS (Global Recycled Standard)' },
+  { name: 'OEKO-TEX® STANDARD 100 · Class I' },
+  { name: 'GRS 4.0 (Global Recycled Standard)' },
+  { name: 'Higg FEM Verified' },
 ];
 ---
 
