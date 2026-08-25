@@ -7,11 +7,22 @@
     "composition": "80% Nylon 20% Spandex",
     "gsm": 220,
     "widthCm": 150,
-    "functions": ["速干", "四面弹"],
-    "applications": ["Yoga", "Leggings"],
+    "functions": [
+      "速干",
+      "四面弹"
+    ],
+    "applications": [
+      "Yoga",
+      "Leggings"
+    ],
     "moq": "500m",
-    "images": [],
-    "descriptionEn": "A buttery-soft warp knit engineered for studio-to-street versatility."
+    "images": [
+      "/img/products/iw-8021-1-640.webp"
+    ],
+    "descriptionEn": "A buttery-soft warp knit engineered for studio-to-street versatility.",
+    "imagesLarge": [
+      "/img/products/iw-8021-1-1600.webp"
+    ]
   },
   {
     "handle": "iw-8022",
@@ -21,11 +32,22 @@
     "composition": "82% Nylon 18% Spandex",
     "gsm": 200,
     "widthCm": 150,
-    "functions": ["四面弹", "抗菌"],
-    "applications": ["Swimwear", "Competitive Swim"],
+    "functions": [
+      "四面弹",
+      "抗菌"
+    ],
+    "applications": [
+      "Swimwear",
+      "Competitive Swim"
+    ],
     "moq": "300m",
-    "images": [],
-    "descriptionEn": "High-spandex circular knit built for chlorine-heavy pools and a second-skin fit."
+    "images": [
+      "/img/products/iw-8022-1-640.webp"
+    ],
+    "descriptionEn": "High-spandex circular knit built for chlorine-heavy pools and a second-skin fit.",
+    "imagesLarge": [
+      "/img/products/iw-8022-1-1600.webp"
+    ]
   },
   {
     "handle": "iw-8023",
@@ -35,11 +57,22 @@
     "composition": "90% Nylon 10% Spandex",
     "gsm": 140,
     "widthCm": 160,
-    "functions": ["防晒", "透气"],
-    "applications": ["Sun Shirts", "Outdoor"],
+    "functions": [
+      "防晒",
+      "透气"
+    ],
+    "applications": [
+      "Sun Shirts",
+      "Outdoor"
+    ],
     "moq": "800m",
-    "images": [],
-    "descriptionEn": "Lightweight UPF50+ weave that blocks harsh UV without trapping heat."
+    "images": [
+      "/img/products/iw-8023-1-640.webp"
+    ],
+    "descriptionEn": "Lightweight UPF50+ weave that blocks harsh UV without trapping heat.",
+    "imagesLarge": [
+      "/img/products/iw-8023-1-1600.webp"
+    ]
   },
   {
     "handle": "iw-8024",
@@ -49,11 +82,22 @@
     "composition": "95% Polyester 5% Spandex",
     "gsm": 180,
     "widthCm": 160,
-    "functions": ["吸湿排汗", "透气"],
-    "applications": ["T-Shirts", "Casual Wear"],
+    "functions": [
+      "吸湿排汗",
+      "透气"
+    ],
+    "applications": [
+      "T-Shirts",
+      "Casual Wear"
+    ],
     "moq": "1000m",
-    "images": [],
-    "descriptionEn": "Cotton-feel single jersey with a moisture-wicking finish for everyday tees."
+    "images": [
+      "/img/products/iw-8024-1-640.webp"
+    ],
+    "descriptionEn": "Cotton-feel single jersey with a moisture-wicking finish for everyday tees.",
+    "imagesLarge": [
+      "/img/products/iw-8024-1-1600.webp"
+    ]
   },
   {
     "handle": "iw-8025",
@@ -63,11 +107,22 @@
     "composition": "87% Polyester 13% Spandex",
     "gsm": 240,
     "widthCm": 150,
-    "functions": ["四面弹", "吸湿排汗"],
-    "applications": ["Tracksuits", "Joggers"],
+    "functions": [
+      "四面弹",
+      "吸湿排汗"
+    ],
+    "applications": [
+      "Tracksuits",
+      "Joggers"
+    ],
     "moq": "600m",
-    "images": [],
-    "descriptionEn": "Brushed-back interlock that holds shape through squats and sprints alike."
+    "images": [
+      "/img/products/iw-8025-1-640.webp"
+    ],
+    "descriptionEn": "Brushed-back interlock that holds shape through squats and sprints alike.",
+    "imagesLarge": [
+      "/img/products/iw-8025-1-1600.webp"
+    ]
   },
   {
     "handle": "iw-8026",
@@ -77,11 +132,22 @@
     "composition": "96% Cotton 4% Spandex",
     "gsm": 200,
     "widthCm": 150,
-    "functions": ["吸湿排汗", "抗菌"],
-    "applications": ["Polo Shirts", "Business Casual"],
+    "functions": [
+      "吸湿排汗",
+      "抗菌"
+    ],
+    "applications": [
+      "Polo Shirts",
+      "Business Casual"
+    ],
     "moq": "400m",
-    "images": [],
-    "descriptionEn": "Pique-textured stretch cotton that keeps a crisp collar through a full workday."
+    "images": [
+      "/img/products/iw-8026-1-640.webp"
+    ],
+    "descriptionEn": "Pique-textured stretch cotton that keeps a crisp collar through a full workday.",
+    "imagesLarge": [
+      "/img/products/iw-8026-1-1600.webp"
+    ]
   },
   {
     "handle": "iw-8027",
@@ -91,11 +157,22 @@
     "composition": "82% Polyester 18% Spandex",
     "gsm": 280,
     "widthCm": 155,
-    "functions": ["保暖", "透气"],
-    "applications": ["Thermal Wear", "Winter Sports"],
+    "functions": [
+      "保暖",
+      "透气"
+    ],
+    "applications": [
+      "Thermal Wear",
+      "Winter Sports"
+    ],
     "moq": "500m",
-    "images": [],
-    "descriptionEn": "Brushed double-face fleece that traps warmth without adding bulk."
+    "images": [
+      "/img/products/iw-8027-1-640.webp"
+    ],
+    "descriptionEn": "Brushed double-face fleece that traps warmth without adding bulk.",
+    "imagesLarge": [
+      "/img/products/iw-8027-1-1600.webp"
+    ]
   },
   {
     "handle": "iw-8028",
@@ -105,10 +182,21 @@
     "composition": "92% Polyester 8% Spandex",
     "gsm": 160,
     "widthCm": 150,
-    "functions": ["凉感", "速干"],
-    "applications": ["Printed Activewear", "Custom Prints"],
+    "functions": [
+      "凉感",
+      "速干"
+    ],
+    "applications": [
+      "Printed Activewear",
+      "Custom Prints"
+    ],
     "moq": "300m",
-    "images": [],
-    "descriptionEn": "A cooling, ink-ready jersey base built to keep sublimation prints vivid."
+    "images": [
+      "/img/products/iw-8028-1-640.webp"
+    ],
+    "descriptionEn": "A cooling, ink-ready jersey base built to keep sublimation prints vivid.",
+    "imagesLarge": [
+      "/img/products/iw-8028-1-1600.webp"
+    ]
   }
 ]
