@@ -2,6 +2,7 @@
 title: "How to Read GSM: A Buyer's Guide to Fabric Weight"
 date: 2026-08-05
 spine: "GSM Guide"
+cover: "/img/blog/gsm.webp"
 excerpt: "GSM tells you how heavy a fabric is per square meter, but on its own it can't tell you how a fabric drapes, breathes, or holds up on the line. Here's what to check before you sign off on a spec."
 ---
 

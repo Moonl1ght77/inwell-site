@@ -9,11 +9,14 @@ const posts = (await getCollection('blog')).sort(
 );
 
 const fmtDate = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+// 阅读时长：正文词数 / 200wpm，向上取整保底 1 分钟
+const readMins = (body) => Math.max(1, Math.ceil((body || '').split(/\s+/).length / 200));
 ---
 
 <section class="iw-section iw-blog">
   <div class="iw-container">
     <div class="iw-blog-head" data-iw-reveal>
+      <p class="iw-kicker">{t(lang, 'blog.kicker')} · {String(posts.length).padStart(2, '0')}</p>
       <h1 class="iw-h2" data-iw-splitreveal="lines">{t(lang, 'blog.title')}</h1>
       <p class="iw-blog-sub">{t(lang, 'blog.subtitle')}</p>
     </div>
@@ -26,11 +29,19 @@ const fmtDate = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'num
           <span class="iw-bp-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
 
           <span class="iw-bp-body">
-            <span class="iw-blog-date">{fmtDate(post.data.date)}</span>
+            <span class="iw-blog-date">
+              {fmtDate(post.data.date)} · {readMins(post.body)} {t(lang, 'blog.minRead')}
+            </span>
             <h2 class="iw-bp-title">{post.data.title}</h2>
             <p class="iw-bp-excerpt">{post.data.excerpt}</p>
             <span class="iw-bp-more">{t(lang, 'blog.readMore')}</span>
           </span>
+
+          {post.data.cover && (
+            <span class="iw-bp-cover" aria-hidden="true">
+              <img src={post.data.cover} alt="" width="1100" height="620" loading="lazy" decoding="async" />
+            </span>
+          )}
 
           <span class="iw-bp-spine" aria-hidden="true">
             <span class="iw-bp-spine-label">{post.data.spine ?? post.data.title}</span>
@@ -179,8 +190,39 @@ const fmtDate = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'num
     white-space: nowrap;
   }
 
+  /* 展开态封面图：绝对定位吃掉板子下半的空白（Joe 反馈整体太素，2026-08-25 加） */
+  .iw-bp-cover {
+    position: absolute;
+    left: clamp(24px, 3vw, 44px);
+    right: clamp(24px, 3vw, 44px);
+    bottom: clamp(24px, 3vw, 44px);
+    height: 36%;
+    border-radius: calc(var(--iw-radius) * 0.6);
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.35s ease 0.2s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+  }
+
+  .iw-bp-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .iw-blog-panel:hover .iw-bp-cover img {
+    transform: scale(1.04);
+  }
+
   @container (min-width: 380px) {
     .iw-bp-body {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .iw-bp-cover {
       opacity: 1;
       transform: translateY(0);
     }
@@ -256,6 +298,11 @@ const fmtDate = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'num
     }
 
     .iw-bp-spine {
+      display: none;
+    }
+
+    /* 移动端纵向堆叠里绝对定位的封面会压住文字，藏掉保排版 */
+    .iw-bp-cover {
       display: none;
     }
   }
