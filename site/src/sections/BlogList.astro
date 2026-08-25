@@ -142,6 +142,7 @@ const fmtDate = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'num
     bottom: clamp(20px, 3vh, 32px);
     left: 50%;
     transform: translateX(-50%);
+    width: calc(100% - 28px);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -151,29 +152,31 @@ const fmtDate = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'num
     transition: opacity 0.25s ease;
   }
 
-  .iw-bp-spine-label,
-  .iw-bp-spine-date {
-    writing-mode: vertical-rl;
-    white-space: nowrap;
-    overflow: hidden;
-  }
-
+  /* 字全部正立水平（Joe：竖排要歪头看，2026-08-25 定）——窄条里短标签自动换行 */
   .iw-bp-spine-label {
     font-family: var(--iw-font-display);
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 700;
-    letter-spacing: 0.02em;
+    line-height: 1.35;
+    letter-spacing: 0.01em;
     color: var(--iw-ink);
-    max-height: 100%;
+    text-align: center;
+    max-width: 100%;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 6;
   }
 
   .iw-bp-spine-date {
     flex-shrink: 0;
     font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--iw-gray-600);
+    text-align: center;
+    white-space: nowrap;
   }
 
   @container (min-width: 380px) {
