@@ -14,12 +14,12 @@ const timeline = [
   { year: '2024', key: 'about.t4' },
 ];
 
-// Workshop triptych — same dark-purple gradient system as the photo band,
-// slight hue drift per stop so the three panels read as distinct photos.
+// Workshop triptych — Unsplash 免费商用实拍撑演示（2026-08-25 Joe 定）。
+// 商家真工厂照到货后同名替换 /img/factory/*.webp 即可，别拿别人厂当自家厂长期上线。
 const shops = [
-  { altKey: 'about.shop1', from: '#4C2A8C', to: '#150B29' },
-  { altKey: 'about.shop2', from: '#3B1F78', to: '#17102E' },
-  { altKey: 'about.shop3', from: '#2E1760', to: '#120A22' },
+  { altKey: 'about.shop1', img: '/img/factory/shop1.webp' },
+  { altKey: 'about.shop2', img: '/img/factory/shop2.webp' },
+  { altKey: 'about.shop3', img: '/img/factory/shop3.webp' },
 ];
 ---
 
@@ -34,21 +34,7 @@ const shops = [
 <section class="iw-section iw-about-photo-section">
   <div class="iw-container">
     <div class="iw-about-photo" data-photo-slot="factory-hero" data-iw-reveal>
-      <svg viewBox="0 0 800 350" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="iw-about-photo-grad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#3B1F78" />
-            <stop offset="100%" stop-color="#120A22" />
-          </linearGradient>
-        </defs>
-        <rect width="800" height="350" fill="url(#iw-about-photo-grad)" />
-        {Array.from({ length: 16 }, (_, i) => (
-          <line x1={i * 50} y1="0" x2={i * 50} y2="350" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-        ))}
-        {Array.from({ length: 7 }, (_, i) => (
-          <line x1="0" y1={i * 50} x2="800" y2={i * 50} stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-        ))}
-      </svg>
+      <img src="/img/factory/hero.webp" alt={t(lang, 'about.tagline')} width="1600" height="700" decoding="async" />
     </div>
     <p class="iw-about-caption">{t(lang, 'about.tagline')}</p>
   </div>
@@ -79,21 +65,7 @@ const shops = [
   <div class="iw-container iw-about-shops-grid">
     {shops.map((shop, i) => (
       <div class="iw-about-shop" data-iw-reveal data-iw-delay={i}>
-        <svg viewBox="0 0 400 300" preserveAspectRatio="none" role="img" aria-label={t(lang, shop.altKey)}>
-          <defs>
-            <linearGradient id={`iw-about-shop-grad-${i}`} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color={shop.from} />
-              <stop offset="100%" stop-color={shop.to} />
-            </linearGradient>
-          </defs>
-          <rect width="400" height="300" fill={`url(#iw-about-shop-grad-${i})`} />
-          {Array.from({ length: 8 }, (_, j) => (
-            <line x1={j * 50} y1="0" x2={j * 50} y2="300" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-          ))}
-          {Array.from({ length: 6 }, (_, j) => (
-            <line x1="0" y1={j * 50} x2="400" y2={j * 50} stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-          ))}
-        </svg>
+        <img src={shop.img} alt={t(lang, shop.altKey)} width="800" height="600" loading="lazy" decoding="async" />
       </div>
     ))}
   </div>
@@ -128,10 +100,11 @@ const shops = [
     overflow: hidden;
   }
 
-  .iw-about-photo svg {
+  .iw-about-photo img {
     display: block;
     width: 100%;
     height: 100%;
+    object-fit: cover;
   }
 
   .iw-about-caption {
@@ -204,10 +177,11 @@ const shops = [
     overflow: hidden;
   }
 
-  .iw-about-shop svg {
+  .iw-about-shop img {
     display: block;
     width: 100%;
     height: 100%;
+    object-fit: cover;
   }
 
   @media (max-width: 768px) {
