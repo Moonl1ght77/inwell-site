@@ -18,20 +18,21 @@ const fmtDate = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'num
       <p class="iw-blog-sub">{t(lang, 'blog.subtitle')}</p>
     </div>
 
-    <div class="iw-blog-index">
+    <!-- hover-expand 手风琴：纯 CSS（flex-grow + container query），无 JS。
+         最新一篇默认展开；收窄的板降级成竖排书脊。≤768px 退化为纵向堆叠。 -->
+    <div class="iw-blog-strip" data-iw-reveal>
       {posts.map((post, i) => (
-        <a class="iw-blog-row" href={localePath(lang, `/blog/${post.id}`)} data-iw-reveal data-iw-delay={i}>
-          <span class="iw-blog-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-          <span class="iw-blog-body">
+        <a class="iw-blog-panel" href={localePath(lang, `/blog/${post.id}`)}>
+          <span class="iw-bp-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+
+          <span class="iw-bp-body">
             <span class="iw-blog-date">{fmtDate(post.data.date)}</span>
-            <h2 class="iw-blog-row-title">{post.data.title}</h2>
-            <p class="iw-blog-row-excerpt">{post.data.excerpt}</p>
+            <h2 class="iw-bp-title">{post.data.title}</h2>
+            <p class="iw-bp-excerpt">{post.data.excerpt}</p>
+            <span class="iw-bp-more">{t(lang, 'blog.readMore')}</span>
           </span>
-          <span class="iw-blog-go" aria-hidden="true">
-            <svg width="22" height="18" viewBox="0 0 22 18" fill="none">
-              <path d="M1 9h19M13 1l8 8-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </span>
+
+          <span class="iw-bp-spine" aria-hidden="true">{post.data.title}</span>
         </a>
       ))}
     </div>
@@ -55,58 +56,107 @@ const fmtDate = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'num
     line-height: 1.7;
   }
 
-  .iw-blog-index {
-    border-top: 1px solid var(--iw-gray-200);
-  }
-
-  .iw-blog-row {
-    position: relative;
-    display: grid;
-    grid-template-columns: clamp(72px, 9vw, 130px) 1fr auto;
-    align-items: center;
-    gap: clamp(16px, 3vw, 48px);
-    padding: clamp(28px, 4vw, 48px) clamp(8px, 1.5vw, 24px);
-    border-bottom: 1px solid var(--iw-gray-200);
-    text-decoration: none;
-    color: var(--iw-ink);
+  .iw-blog-strip {
+    display: flex;
+    min-height: clamp(460px, 58vh, 620px);
+    border: 1px solid var(--iw-gray-200);
+    border-radius: var(--iw-radius);
     overflow: hidden;
   }
 
-  /* hover 紫雾从左侧扫入，transform-only */
-  .iw-blog-row::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgba(124, 58, 237, 0.07), rgba(124, 58, 237, 0.02) 60%, transparent);
-    transform: translateX(-101%);
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    pointer-events: none;
+  .iw-blog-panel {
+    position: relative;
+    flex: 1 1 0;
+    container-type: inline-size;
+    display: block;
+    padding: clamp(24px, 3vw, 44px);
+    text-decoration: none;
+    color: var(--iw-ink);
+    background: #fff;
+    overflow: hidden;
+    transition: flex-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.4s ease;
   }
 
-  .iw-blog-row:hover::before,
-  .iw-blog-row:focus-visible::before {
-    transform: translateX(0);
+  .iw-blog-panel + .iw-blog-panel {
+    border-left: 1px solid var(--iw-gray-200);
   }
 
-  .iw-blog-num {
+  /* 默认：最新一篇（首块）展开 */
+  .iw-blog-panel:first-child {
+    flex-grow: 6;
+  }
+
+  /* 光标进入条带：全体回收，指到谁谁撑开；键盘 focus 同理 */
+  .iw-blog-strip:hover .iw-blog-panel,
+  .iw-blog-strip:focus-within .iw-blog-panel {
+    flex-grow: 1;
+  }
+
+  .iw-blog-strip .iw-blog-panel:hover,
+  .iw-blog-strip .iw-blog-panel:focus-visible {
+    flex-grow: 6;
+    background: #faf8ff;
+  }
+
+  .iw-blog-panel:focus-visible {
+    outline: 2px solid var(--iw-purple);
+    outline-offset: -2px;
+  }
+
+  .iw-bp-num {
+    display: block;
     font-family: var(--iw-font-display);
-    font-size: clamp(40px, 6vw, 84px);
+    font-size: clamp(44px, 5vw, 72px);
     font-weight: 700;
     line-height: 1;
     color: transparent;
     -webkit-text-stroke: 1.5px var(--iw-purple-300);
-    transition: color 0.4s ease, -webkit-text-stroke-color 0.4s ease;
+    transition: color 0.4s ease;
   }
 
-  .iw-blog-row:hover .iw-blog-num,
-  .iw-blog-row:focus-visible .iw-blog-num {
+  .iw-blog-panel:hover .iw-bp-num,
+  .iw-blog-panel:focus-visible .iw-bp-num {
     color: var(--iw-purple);
     -webkit-text-stroke-color: var(--iw-purple);
   }
 
-  .iw-blog-body {
+  /* 展开态内容：收窄时整块淡出（container query 决定，不看视口） */
+  .iw-bp-body {
     display: block;
-    min-width: 0;
+    margin-top: clamp(20px, 3vh, 40px);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.35s ease 0.15s, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+  }
+
+  /* 书脊态：竖排标题，贴着编号往下走 */
+  .iw-bp-spine {
+    position: absolute;
+    top: clamp(96px, 14vh, 140px);
+    left: 50%;
+    transform: translateX(-50%);
+    writing-mode: vertical-rl;
+    font-family: var(--iw-font-display);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--iw-gray-600);
+    max-height: 55%;
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: 1;
+    transition: opacity 0.25s ease;
+  }
+
+  @container (min-width: 380px) {
+    .iw-bp-body {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .iw-bp-spine {
+      opacity: 0;
+    }
   }
 
   .iw-blog-date {
@@ -118,70 +168,73 @@ const fmtDate = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'num
     font-weight: 600;
   }
 
-  .iw-blog-row-title {
-    margin: 10px 0 0;
+  .iw-bp-title {
+    margin: 14px 0 0;
     font-family: var(--iw-font-display);
-    font-size: clamp(21px, 2.6vw, 34px);
+    font-size: clamp(22px, 2.4vw, 34px);
     font-weight: 700;
-    line-height: 1.2;
+    line-height: 1.18;
     letter-spacing: -0.3px;
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+    max-width: 22ch;
   }
 
-  .iw-blog-row:hover .iw-blog-row-title,
-  .iw-blog-row:focus-visible .iw-blog-row-title {
-    transform: translateX(10px);
-    color: var(--iw-purple);
-  }
-
-  .iw-blog-row-excerpt {
-    margin: 12px 0 0;
-    max-width: 62ch;
+  .iw-bp-excerpt {
+    margin: 18px 0 0;
+    max-width: 52ch;
     color: var(--iw-gray-600);
     font-size: 15px;
-    line-height: 1.65;
+    line-height: 1.7;
   }
 
-  .iw-blog-go {
-    display: grid;
-    place-items: center;
-    width: 52px;
-    height: 52px;
-    border: 1.5px solid var(--iw-gray-200);
-    border-radius: 999px;
+  .iw-bp-more {
+    display: inline-block;
+    margin-top: 26px;
     color: var(--iw-purple);
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease,
-      border-color 0.3s ease, color 0.3s ease;
+    font-size: 14.5px;
+    font-weight: 600;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .iw-blog-row:hover .iw-blog-go,
-  .iw-blog-row:focus-visible .iw-blog-go {
-    transform: translateX(6px);
-    background: var(--iw-purple);
-    border-color: var(--iw-purple);
-    color: #fff;
+  .iw-blog-panel:hover .iw-bp-more,
+  .iw-blog-panel:focus-visible .iw-bp-more {
+    transform: translateX(5px);
   }
 
-  .iw-blog-row:focus-visible {
-    outline: 2px solid var(--iw-purple);
-    outline-offset: -2px;
-  }
-
+  /* 触屏/窄屏：换布局家族——纵向堆叠，全部内容常显，不挤压条带 */
   @media (max-width: 768px) {
-    .iw-blog-row {
-      grid-template-columns: 56px 1fr;
+    .iw-blog-strip {
+      flex-direction: column;
+      min-height: 0;
     }
 
-    .iw-blog-go {
+    .iw-blog-panel,
+    .iw-blog-panel:first-child,
+    .iw-blog-strip:hover .iw-blog-panel,
+    .iw-blog-strip .iw-blog-panel:hover {
+      flex: 1 1 auto;
+    }
+
+    .iw-blog-panel + .iw-blog-panel {
+      border-left: 0;
+      border-top: 1px solid var(--iw-gray-200);
+    }
+
+    .iw-bp-body {
+      opacity: 1;
+      transform: none;
+    }
+
+    .iw-bp-spine {
       display: none;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .iw-blog-row::before,
-    .iw-blog-row-title,
-    .iw-blog-num,
-    .iw-blog-go {
+    .iw-blog-panel,
+    .iw-bp-body,
+    .iw-bp-spine,
+    .iw-bp-num,
+    .iw-bp-more svg {
       transition: none;
     }
   }
