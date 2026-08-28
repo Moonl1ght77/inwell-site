@@ -63,9 +63,14 @@ const langs = [
   </div>
 
   <div class="iw-header-drawer" data-iw-drawer id="iw-header-drawer">
+    <button class="iw-drawer-close" data-iw-drawer-close aria-label={t(lang, 'nav.menu')}>
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M5 5l14 14M19 5L5 19" stroke-linecap="round" />
+      </svg>
+    </button>
     <nav aria-label="Mobile primary">
       {navItems.map((item) => (
-        <a href={localePath(lang, item.href)}>{t(lang, item.key)}</a>
+        <a href={localePath(lang, item.href)} aria-current={path.startsWith(item.href) ? 'true' : undefined}>{t(lang, item.key)}</a>
       ))}
     </nav>
     <div class="iw-header-langs iw-header-langs--drawer" aria-label="Language">
@@ -90,11 +95,13 @@ const langs = [
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  burger?.addEventListener('click', () => {
-    const open = drawer?.classList.toggle('is-open');
-    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    document.body.classList.toggle('iw-no-scroll', !!open);
-  });
+  const setOpen = (open) => {
+    drawer?.classList.toggle('is-open', open);
+    burger?.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.classList.toggle('iw-no-scroll', open);
+  };
+  burger?.addEventListener('click', () => setOpen(!drawer?.classList.contains('is-open')));
+  document.querySelector('[data-iw-drawer-close]')?.addEventListener('click', () => setOpen(false));
 
   drawer?.querySelectorAll('a').forEach((a) => {
     a.addEventListener('click', () => {
@@ -110,17 +117,27 @@ const langs = [
     position: sticky;
     top: 0;
     z-index: 50;
-    background: transparent;
     border-bottom: 1px solid transparent;
-    transition: background 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease;
+    transition: border-color 0.35s ease;
   }
 
-  .iw-header.is-scrolled {
+  /* 磨砂底放伪元素：backdrop-filter 挂在 .iw-header 本体上会让它变成 fixed
+     后代的 containing block，全屏抽屉的 inset:0 塌成 header 那 70px 高的盒子
+     （Joe 手机实测菜单散架就是这个）。伪元素只当背景，header 不再是参照系。 */
+  .iw-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     background: rgba(255, 255, 255, 0.82);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border-bottom-color: var(--iw-gray-200);
+    opacity: 0;
+    transition: opacity 0.35s ease;
   }
+
+  .iw-header.is-scrolled { border-bottom-color: var(--iw-gray-200); }
+  .iw-header.is-scrolled::before { opacity: 1; }
 
   .iw-header-inner {
     max-width: 1280px;
@@ -295,6 +312,27 @@ const langs = [
       text-decoration: none;
       font-size: 24px;
       font-weight: 600;
+    }
+
+    /* 当前页高亮：抽屉里给个"你在这"的锚点 */
+    .iw-header-drawer nav a[aria-current='true'] {
+      color: var(--iw-purple);
+    }
+
+    .iw-drawer-close {
+      position: absolute;
+      top: 18px;
+      right: var(--iw-gutter);
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--iw-ink);
+      padding: 0;
     }
 
     .iw-header-langs--drawer {
