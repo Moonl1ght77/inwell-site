@@ -1,12 +1,34 @@
 // InWELL Ink Hero — 独立站版（无依赖 vanilla JS，从 Design Component 原型移植）
 // 流程：全屏白底黑巨字 + 鼠标墨迹透出字母动画视频（视频里的字对齐巨字）
-// → 点击：泼一次墨（墨里露宣发视频当前帧）→ 盖满后宣发视频淡入
+// → 点击：泼一次墨（墨里露四联视频墙当前画面）→ 盖满后视频墙淡入
 // → 滚轮：面板随滚动 1:1 上移让位给正文（展厅拉远已撤，2026-08-29）。
 // 用法见 InkHero.astro；派发 window 'iw:loaded'（与原 Loader 契约一致）。
 
-// 视频起播后墨层强制溶解的时长（秒）：与 <video> 的 .7s 淡入大致同步，
+// 视频起播后墨层强制溶解的时长（秒）：与视频墙的 .7s 淡入大致同步，
 // 墨溶在视频里，不会有残留描边挂在画面上
 const INK_OUT_DUR = 0.55;
+
+// ---- 四联斜切视频墙（跑步/网球/瑜伽/高尔夫）----
+// 三条平行斜线把画面切成四个等份斜条（Joe 手绘定的版式）。几何只此一份：
+// InkHero.astro 构建时 import 它生成 clip-path/定位，泼墨阶段 canvas 也用它画
+// ——两边不严丝合缝，视频墙淡入那一下就会跳位。0~1 归一坐标。
+// desktop=竖条横排（斜线上端偏右），mobile（≤768px）=横带竖排（右端翘起）。
+export const WALL_BREAKPOINT = '(max-width: 768px)';
+export function wallLayout(vertical) {
+  const S = vertical ? 0.05 : 0.14; // 斜线沿切分轴的总偏移（斜多少）
+  const G = 0.0022;                 // 接缝半宽：相邻面板各让出这么多，露白底成缝
+  const hi = (j) => (j === 0 ? 0 : j === 4 ? 1 : j * 0.25 + S / 2);
+  const lo = (j) => (j === 0 ? 0 : j === 4 ? 1 : j * 0.25 - S / 2);
+  const g = (j) => (j === 0 || j === 4 ? 0 : G); // 画框外缘不留缝
+  return [0, 1, 2, 3].map((i) => {
+    const pts = vertical
+      ? [[0, hi(i) + g(i)], [1, lo(i) + g(i)], [1, lo(i + 1) - g(i + 1)], [0, hi(i + 1) - g(i + 1)]]
+      : [[hi(i) + g(i), 0], [hi(i + 1) - g(i + 1), 0], [lo(i + 1) - g(i + 1), 1], [lo(i) + g(i), 1]];
+    // 沿切分轴的外接范围：视频按 cover 铺进这个框（DOM 和 canvas 同一套框）
+    const axis = pts.map((p) => (vertical ? p[1] : p[0]));
+    return { pts, b0: Math.min(...axis), b1: Math.max(...axis) };
+  });
+}
 
 // 玩墨阶段墨里露的字母动画视频（/hero/hero-letters.mp4）里，字组占画面的比例，
 // 实测 17 帧（0.5s 一帧，用 PIL 扫非黑像素）。字组横向居中、竖向中心在 0.49。
@@ -22,7 +44,9 @@ export class InkHero {
     this.root = root;
     this.o = root.querySelector('[data-ih-overlay]');
     this.canvas = root.querySelector('[data-ih-canvas]');
-    this.video = root.querySelector('[data-ih-video]');
+    this.wall = root.querySelector('[data-ih-wall]');
+    this.videos = Array.from(root.querySelectorAll('[data-ih-wall-video]'));
+    this.wallMq = matchMedia(WALL_BREAKPOINT);
     this.tex = root.querySelector('[data-ih-tex]');
     this.hint = root.querySelector('[data-ih-hint]');
     this.opts = Object.assign({ word: 'INWELL', lingerSec: 3, autoSweep: true }, opts);
@@ -52,15 +76,17 @@ export class InkHero {
       const pr = this.tex.play();
       if (pr && pr.catch) pr.catch(() => {});
     }
-    // 两段视频串行下载，不抢首屏带宽：面板里那段宣发片（preload="none"）等字母
-    // 视频缓冲够了再开始拉。两个一起拉的话，玩墨阶段要用的字母视频迟迟没帧，
+    // 视频墙串行下载，不抢首屏带宽：四段墙视频（preload="none"）等字母视频
+    // 缓冲够了再开始拉。一起拉的话，玩墨阶段要用的字母视频迟迟没帧，
     // 首次进站看着就是"卡住不动"。2s 兜底，免得字母视频一直不 canplay 就永远不拉。
-    if (this.video) {
+    if (this.videos.length) {
       const kick = () => {
         clearTimeout(this.preloadTimer);
-        if (this.video.preload === 'auto') return;
-        this.video.preload = 'auto';
-        if (this.video.load) this.video.load();
+        for (const v of this.videos) {
+          if (v.preload === 'auto') continue;
+          v.preload = 'auto';
+          if (v.load) v.load();
+        }
       };
       if (this.tex) this.tex.addEventListener('canplaythrough', kick, { once: true });
       this.preloadTimer = setTimeout(kick, 2000);
@@ -189,10 +215,13 @@ export class InkHero {
     this.o.style.boxShadow = 'none';
     if (this.hint) this.hint.style.opacity = '0';
     const arm = () => {
-      // 提示文案换成"下滑"（进入前是"点击进入"），拉远开始后由 scrollMode 淡掉
+      // 提示文案换成"下滑"（进入前是"点击进入"），让位开始后由 scrollMode 淡掉。
+      // 进入态压在视频墙上，灰字看不清——转白+投影，replay 时还原回灰
       if (this.hint) {
         this.hint.textContent = this.hint.dataset.scrollText || this.hint.textContent;
         this.hint.style.opacity = '1';
+        this.hint.style.color = '#fff';
+        this.hint.style.textShadow = '0 1px 14px rgba(8,4,18,.55)';
       }
       window.dispatchEvent(new Event('iw:loaded'));
       this.o.style.transition = 'none';
@@ -219,37 +248,42 @@ export class InkHero {
     [this.enterTimer, this.floodTimer, this.coverTimer, this.dwellTimer, this.videoTimer, this.cleanTimer].forEach(clearTimeout);
     this.entered = false; this.wipe = null; this.videoOn = false; this.inkOutAt = null;
     // 退回玩墨态：停播并归零，下次点进去必定又是完整的一遍
-    if (this.video) {
-      this.video.style.opacity = '0';
-      if (this.video.pause) this.video.pause();
-      try { this.video.currentTime = 0; } catch (e) {}
+    if (this.wall) this.wall.style.opacity = '0';
+    for (const v of this.videos) {
+      if (v.pause) v.pause();
+      try { v.currentTime = 0; } catch (e) {}
     }
     this.pts = []; this.lastPtrT = -1;
     this.o.style.transform = 'none';
     this.o.style.background = '#FFFFFF';
     this.o.style.borderRadius = '0';
     this.o.style.boxShadow = 'none';
-    if (this.hint) this.hint.style.opacity = '1';
+    if (this.hint) {
+      this.hint.style.opacity = '1';
+      this.hint.style.color = '';
+      this.hint.style.textShadow = '';
+    }
     this.dirty = true;
     this.sweepTimer = setTimeout(() => this.startSweep(1), 1000);
   }
   // 泼墨盖满即直接淡入宣发视频（泼墨过程中墨里露的就是宣发视频当前帧，见 paintTex）
   onCovered() { this.showVideo(); }
 
-  // 起播（幂等）。fromStart=true 时先归零：**每次点进入都要从第 0 秒开始**，
-  // 免得有人反复进出后看到半截宣发片（元数据没就绪时 currentTime 赋值会抛，吞掉）。
+  // 起播（幂等）。fromStart=true 时先归零：**每次点进入四段都从第 0 秒开始**，
+  // 四段同长（5.06s），同起点循环才整齐（元数据没就绪时 currentTime 赋值会抛，吞掉）。
   playVideo(fromStart) {
-    const v = this.video;
-    if (!v || !v.play) return;
-    if (fromStart) { try { v.currentTime = 0; } catch (e) {} }
-    const pr = v.play();
-    if (pr && pr.catch) pr.catch(() => {});
+    for (const v of this.videos) {
+      if (!v.play) continue;
+      if (fromStart) { try { v.currentTime = 0; } catch (e) {} }
+      const pr = v.play();
+      if (pr && pr.catch) pr.catch(() => {});
+    }
   }
 
   showVideo() {
     this.videoOn = true;
-    if (this.video) {
-      this.video.style.opacity = '1';
+    if (this.wall) {
+      this.wall.style.opacity = '1';
       this.playVideo();
     }
     // 视频淡入的同时墨层同步溶解：不这么做，视频铺满后墨块的深色边缘会一直
@@ -329,13 +363,28 @@ export class InkHero {
     g.fillStyle = this.entered ? '#FFFFFF' : this.FABRIC_BASE;
     g.fillRect(x0, y0, bw, bh);
     if (this.entered) {
-      // 进入态墨滴里露"正在播的视频帧"（与 <video> object-fit:cover 同参对齐，
-      // 真视频元素淡入时画面完全重合 = 无缝）；视频没帧就先纯墨色，不闪图不闪白
-      const v = this.video;
-      if (v && v.readyState >= 2 && v.videoWidth) {
-        const s = Math.max(this.w / v.videoWidth, this.h / v.videoHeight);
-        const dw = v.videoWidth * s, dh = v.videoHeight * s;
-        g.drawImage(v, (this.w - dw) / 2, (this.h - dh) / 2, dw, dh);
+      // 进入态墨滴里露"正在播的四联斜切画面"：每个面板按 wallLayout 的多边形
+      // clip 后把对应视频 cover 进外接框——与 DOM 里的 clip-path/定位同一套几何，
+      // 真视频墙淡入时画面完全重合 = 无缝；没帧的面板留白底（接缝本来就是白）。
+      const vert = this.wallMq.matches;
+      const panels = wallLayout(vert);
+      for (let i = 0; i < panels.length; i++) {
+        const v = this.videos[i];
+        if (!(v && v.readyState >= 2 && v.videoWidth)) continue;
+        const { pts, b0, b1 } = panels[i];
+        g.save();
+        g.beginPath();
+        for (let j = 0; j < pts.length; j++) {
+          const px = pts[j][0] * this.w, py = pts[j][1] * this.h;
+          j ? g.lineTo(px, py) : g.moveTo(px, py);
+        }
+        g.closePath();
+        g.clip();
+        const bx = vert ? 0 : b0 * this.w, by = vert ? b0 * this.h : 0;
+        const bw = vert ? this.w : (b1 - b0) * this.w, bh = vert ? (b1 - b0) * this.h : this.h;
+        const s = Math.max(bw / v.videoWidth, bh / v.videoHeight);
+        g.drawImage(v, bx + (bw - v.videoWidth * s) / 2, by + (bh - v.videoHeight * s) / 2, v.videoWidth * s, v.videoHeight * s);
+        g.restore();
       }
       return;
     }

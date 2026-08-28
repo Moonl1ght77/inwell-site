@@ -1,10 +1,36 @@
 ---
-// Ink Hero：全屏玩墨（墨里露字母动画视频）→ 点击泼墨 → 宣发视频 → 滚动上移让位
+// Ink Hero：全屏玩墨（墨里露字母动画视频）→ 点击泼墨 → 四联斜切视频墙 → 滚动上移让位
 // 放在首页最顶（fixed 覆盖层）。派发 iw:loaded，兼容 Hero 的进场契约。
 // 来源：设计 handoff（Loading Animation.dc.html 原型移植），2026-08-22 接入。
+// 视频墙：2026-08-29 Joe 手绘版式——三条平行斜线切四等份，四段运动视频同屏齐播。
 import { t } from '../i18n/t.js';
+import { wallLayout } from '../scripts/ink-hero.js';
 
 const { lang = 'en' } = Astro.props;
+
+// 几何与 ink-hero.js 共用一份（泼墨阶段 canvas 画的四联必须和 DOM 严丝合缝）
+const P = (n) => +(n * 100).toFixed(2) + '%';
+const poly = (pts) => `polygon(${pts.map(([x, y]) => `${P(x)} ${P(y)}`).join(', ')})`;
+const desk = wallLayout(false);
+const mob = wallLayout(true);
+const wall = [
+  { file: 'sport-run.mp4', key: 'inkhero.wall.run' },
+  { file: 'sport-tennis.mp4', key: 'inkhero.wall.tennis' },
+  { file: 'sport-yoga.mp4', key: 'inkhero.wall.yoga' },
+  { file: 'sport-golf.mp4', key: 'inkhero.wall.golf' },
+].map((p, i) => ({
+  ...p,
+  n: String(i + 1).padStart(2, '0'),
+  label: t(lang, p.key),
+  clipD: poly(desk[i].pts),
+  clipM: poly(mob[i].pts),
+  // 视频外接框：desktop 沿 x（left/width），mobile 沿 y（top/height），cover 铺满
+  dx: P(desk[i].b0), dw: P(desk[i].b1 - desk[i].b0),
+  my: P(mob[i].b0), mh: P(mob[i].b1 - mob[i].b0),
+  // 标签锚点：desktop=条底边中点，mobile=带左缘竖直中点
+  lx: P((desk[i].pts[2][0] + desk[i].pts[3][0]) / 2),
+  ly: P((mob[i].pts[0][1] + mob[i].pts[3][1]) / 2),
+}));
 ---
 
 {/* metaball "goo" 滤镜：canvas 用 ctx.filter='url(#ih-goo)' 引用。
@@ -30,7 +56,18 @@ const { lang = 'en' } = Astro.props;
         否则浏览器会停止解码、canvas 取不到帧）。 */}
     <video class="ih-tex" data-ih-tex src="/hero/hero-letters.mp4" muted loop autoplay playsinline preload="auto" aria-hidden="true"></video>
     <canvas data-ih-canvas></canvas>
-    <video data-ih-video src="/hero/hero-video.mp4" muted loop playsinline preload="none"></video>
+    {/* 四联斜切视频墙：泼墨盖满后整面淡入（原单段宣发片 hero-video.mp4 已弃用，
+        文件留在 public/hero/ 未删）。几何全走 frontmatter 里 wallLayout 生成的
+        CSS 变量，桌面/移动两套 clip 由媒体查询切换。 */}
+    <div class="ih-wall" data-ih-wall aria-hidden="true">
+      {wall.map((p) => (
+        <figure class="ih-panel" style={`--clip-d:${p.clipD}; --clip-m:${p.clipM}; --dx:${p.dx}; --dw:${p.dw}; --my:${p.my}; --mh:${p.mh}; --lx:${p.lx}; --ly:${p.ly};`}>
+          <video data-ih-wall-video src={`/hero/${p.file}`} muted loop playsinline preload="none"></video>
+          <span class="ih-panel-shade"></span>
+          <figcaption class="ih-panel-tag"><i>{p.n}</i><b>{p.label}</b></figcaption>
+        </figure>
+      ))}
+    </div>
     <p class="ih-hint" data-ih-hint data-scroll-text={t(lang, 'inkhero.scroll')}>{t(lang, 'inkhero.hint')}</p>
   </div>
 </div>
@@ -61,12 +98,79 @@ const { lang = 'en' } = Astro.props;
       box-shadow .95s cubic-bezier(.65,0,.15,1), background .45s ease;
   }
   .ih-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-  .ih-overlay canvas, .ih-overlay video { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ih-overlay canvas, .ih-tex { position: absolute; inset: 0; width: 100%; height: 100%; }
   /* 取帧源：始终在渲染树里（不能 display:none）但看不见，画面全靠 canvas 画 */
   .ih-tex { opacity: 0 !important; pointer-events: none; }
   .ih-overlay canvas { touch-action: none; }
-  /* background 跟面板底一致（白）：视频是白底素材，垫深色会在加载/letterbox 处露深边 */
-  .ih-overlay video { object-fit: cover; opacity: 0; transition: opacity .7s ease; pointer-events: none; background: #fff; }
+
+  /* ---- 四联斜切视频墙 ----
+     白底：接缝就是让出来的白（几何里的 gap），跟泼墨阶段 canvas 的白底一致。
+     pointer-events 继承 none，点击穿透到 overlay（replay 手势不受影响）。 */
+  .ih-wall {
+    position: absolute; inset: 0;
+    background: #fff;
+    opacity: 0; transition: opacity .7s ease;
+    pointer-events: none;
+  }
+  /* 每个面板都满铺再用 clip-path 裁成斜条：四条共用一套坐标系，斜线绝对平行 */
+  .ih-panel {
+    position: absolute; inset: 0; margin: 0;
+    clip-path: var(--clip-d);
+  }
+  /* 视频只铺自己条的外接框（不是整屏）：cover 以条为构图中心，主体不会被裁没 */
+  .ih-panel video {
+    position: absolute; top: 0; left: var(--dx);
+    width: var(--dw); height: 100%;
+    object-fit: cover; background: #fff;
+  }
+  /* 标签可读性压暗层：跟着父级 clip-path 走，只暗自己条的下段 */
+  .ih-panel-shade {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 40%;
+    background: linear-gradient(180deg, rgba(16,10,28,0) 0%, rgba(16,10,28,.38) 62%, rgba(16,10,28,.56) 100%);
+  }
+  .ih-panel-tag {
+    position: absolute; left: var(--lx); bottom: 44px;
+    transform: translateX(-50%);
+    margin: 0; text-align: center; color: #fff;
+    font-family: var(--iw-font-display, 'Space Grotesk', Inter, sans-serif);
+  }
+  .ih-panel-tag i {
+    display: block; font-style: normal; font-weight: 500;
+    font-size: 11px; letter-spacing: .34em; padding-left: .34em;
+    opacity: .66; margin-bottom: 10px;
+  }
+  /* 编号和词之间一道 22px 细金线感的白 hairline，撑住"目录条"的仪式感 */
+  .ih-panel-tag i::after {
+    content: ''; display: block; width: 22px; height: 1px;
+    margin: 10px auto 0; background: rgba(255,255,255,.55);
+  }
+  .ih-panel-tag b {
+    display: block; font-weight: 700; text-transform: uppercase;
+    font-size: 15px; letter-spacing: .3em; padding-left: .3em;
+    text-shadow: 0 1px 22px rgba(8,4,18,.4);
+  }
+
+  /* 移动端：四条改横向斜切带竖排堆叠（真机四段同播卡的话降级单段另议） */
+  @media (max-width: 768px) {
+    .ih-panel { clip-path: var(--clip-m); }
+    .ih-panel video {
+      top: var(--my); left: 0;
+      width: 100%; height: var(--mh);
+    }
+    .ih-panel-shade {
+      height: auto; top: 0;
+      background: linear-gradient(90deg, rgba(16,10,28,.5) 0%, rgba(16,10,28,.18) 42%, rgba(16,10,28,0) 62%);
+    }
+    .ih-panel-tag {
+      left: 22px; bottom: auto; top: var(--ly);
+      transform: translateY(-50%); text-align: left;
+    }
+    .ih-panel-tag i { margin-bottom: 6px; }
+    .ih-panel-tag i::after { margin: 6px 0 0; }
+    .ih-panel-tag b { font-size: 13px; }
+    /* 高尔夫是竖版素材（1080×1450），横带 cover 默认取正中只剩衣角——取景偏上露挥杆 */
+    .ih-panel:nth-child(4) video { object-position: 50% 22%; }
+  }
   .ih-hint {
     position: absolute; left: 0; right: 0; bottom: 26px; margin: 0; text-align: center;
     font-size: 12px; letter-spacing: 4px; text-transform: uppercase; font-weight: 600;

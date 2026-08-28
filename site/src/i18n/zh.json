@@ -138,6 +138,10 @@
   "contact.f.message": "留言",
   "inkhero.hint": "点击任意位置进入",
   "inkhero.scroll": "向下滚动继续",
+  "inkhero.wall.run": "跑步",
+  "inkhero.wall.tennis": "网球",
+  "inkhero.wall.yoga": "瑜伽",
+  "inkhero.wall.golf": "高尔夫",
   "contact.sec.details": "联系信息",
   "contact.sec.message": "需求留言",
   "contact.check": "提交前检查"

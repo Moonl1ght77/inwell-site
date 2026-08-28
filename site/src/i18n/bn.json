@@ -138,6 +138,10 @@
   "contact.f.message": "মেসেজ",
   "inkhero.hint": "প্রবেশ করতে যেকোনো জায়গায় ক্লিক করুন",
   "inkhero.scroll": "অন্বেষণ করতে স্ক্রোল করুন",
+  "inkhero.wall.run": "রানিং",
+  "inkhero.wall.tennis": "টেনিস",
+  "inkhero.wall.yoga": "যোগা",
+  "inkhero.wall.golf": "গল্ফ",
   "contact.sec.details": "যোগাযোগের তথ্য",
   "contact.sec.message": "আপনার চাহিদা",
   "contact.check": "পাঠানোর আগে দেখে নিন"
