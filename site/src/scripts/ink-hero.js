@@ -94,6 +94,10 @@ export class InkHero {
     this.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.coarse = matchMedia('(pointer: coarse)').matches;
     document.documentElement.style.overflow = 'hidden'; // 进入前锁滚动
+    // 归零滚动：iOS 刷新会恢复上次滚动位置（overlay fixed 盖满看不出页面其实
+    // 停在中部），带着残留 scrollTop 进 arm 会把面板钉错文档位置——Joe iPhone
+    // 实测顶部凭空多出一屏空白就是这么来的。
+    (document.scrollingElement || document.documentElement).scrollTop = 0;
     document.body.classList.add('ih-open'); // 面板/玩墨期间藏 header（CSS 在 InkHero.astro）
     this.ro = new ResizeObserver(() => this.resize());
     this.ro.observe(this.canvas);
@@ -235,8 +239,10 @@ export class InkHero {
       // 交给合成器线程——JS 每帧读 scrollTop 写 transform 在 iOS 上跟不上滚动
       // 线程，Joe iPhone 实测掉帧。root 顶距文档顶有 header 占位（sticky 占流），
       // top 负补偿对齐视口顶；跑道高度同步扣掉占位，正文顶恰好接住 overlay 底。
-      // 此刻 scrollTop=0（滚动还锁着），rect.top 就是占位高。replay 全部还原。
-      const off = Math.round(this.root.getBoundingClientRect().top);
+      // off 用文档坐标（rect.top + scrollTop），任何残留滚动都污染不了测量；
+      // replay 全部还原。
+      const sc0 = (document.scrollingElement || document.documentElement).scrollTop;
+      const off = Math.round(this.root.getBoundingClientRect().top + sc0);
       this.o.style.position = 'absolute';
       this.o.style.top = -off + 'px';
       this.o.style.height = '100svh';
