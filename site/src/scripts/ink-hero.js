@@ -231,6 +231,16 @@ export class InkHero {
       // 不放开的话 iOS 触屏手势全被吃掉、页面滑不动（桌面滚轮不走 touch-action，
       // 只有真机触屏踩得到）。replay 会还原。
       this.canvas.style.touchAction = 'pan-y';
+      // 让位改走文档流：overlay 从 fixed 切 absolute 钉进跑道，随滚动滑走的事
+      // 交给合成器线程——JS 每帧读 scrollTop 写 transform 在 iOS 上跟不上滚动
+      // 线程，Joe iPhone 实测掉帧。root 顶距文档顶有 header 占位（sticky 占流），
+      // top 负补偿对齐视口顶；跑道高度同步扣掉占位，正文顶恰好接住 overlay 底。
+      // 此刻 scrollTop=0（滚动还锁着），rect.top 就是占位高。replay 全部还原。
+      const off = Math.round(this.root.getBoundingClientRect().top);
+      this.o.style.position = 'absolute';
+      this.o.style.top = -off + 'px';
+      this.o.style.height = '100svh';
+      this.root.style.height = 'calc(100svh - ' + off + 'px)';
     };
     if (instant) { this.showVideo(); arm(); return; }
     // Joe 定稿的过渡：不闪白、保留泼墨、墨滴里露的是视频（不是图 1）。
@@ -259,6 +269,10 @@ export class InkHero {
     }
     this.pts = []; this.lastPtrT = -1;
     this.canvas.style.touchAction = '';
+    this.o.style.position = '';
+    this.o.style.top = '';
+    this.o.style.height = '';
+    this.root.style.height = '';
     this.o.style.transform = 'none';
     this.o.style.background = '#FFFFFF';
     this.o.style.borderRadius = '0';
@@ -527,15 +541,13 @@ export class InkHero {
       this.dirty = true;
     }
     if (this.scrollMode && this.entered) {
-      // 用原生 scrollTop 直写（不做平滑）：面板要跟正文 1:1 对齐滑走，
-      // 平滑滞后会在面板底和正文顶之间夹出缝；页面级平滑已由 Lenis 管。
+      // 让位本体已交给文档流（见 arm 里的 absolute 切换），这里只剩低频状态：
+      // 提示淡出 + header 还回时机。同值写入无样式失效，rAF 里跑没有开销。
       const sc = (document.scrollingElement || document.documentElement).scrollTop;
       const H = this.h || 800;
-      // 全屏沉浸时提示可以往下滑，开始让位就淡掉
       if (this.hint) this.hint.style.opacity = sc < H * 0.06 ? '1' : '0';
       // 让位行程过半才把 header 还回来（面板期间 margins 里不露导航文字）
       document.body.classList.toggle('ih-open', sc < H * 0.5);
-      this.o.style.transform = 'translateY(' + (-sc) + 'px)';
     }
     if (this.pts.length || this.dirty) this.render();
     this.raf = requestAnimationFrame(() => this.frame());
