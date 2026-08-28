@@ -67,6 +67,11 @@ const wall = [
           <figcaption class="ih-panel-tag"><i>{p.n}</i><b>{p.label}</b></figcaption>
         </figure>
       ))}
+      {/* 品牌章：骑中缝正中压屏。logo-mark.png = logo.png 裁白边+抠掉白底的透明版
+          （Joe 定抠图直压，不要底板；header 用的原图别动），白光晕托住黑字可读性。 */}
+      <div class="ih-wall-logo">
+        <img src="/img/logo-mark.png" alt="" width="428" height="216" loading="lazy" decoding="async" />
+      </div>
     </div>
     <p class="ih-hint" data-ih-hint data-scroll-text={t(lang, 'inkhero.scroll')}>{t(lang, 'inkhero.hint')}</p>
   </div>
@@ -150,6 +155,18 @@ const wall = [
     text-shadow: 0 1px 22px rgba(8,4,18,.4);
   }
 
+  /* 品牌章：随 .ih-wall 一起淡入。白光晕双层 drop-shadow——黑色 WELL 压深色
+     视频段（网球深绿墙）没它就沉底 */
+  .ih-wall-logo {
+    position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .ih-wall-logo img {
+    display: block; width: 290px; height: auto;
+    filter: drop-shadow(0 0 10px rgba(255,255,255,.95)) drop-shadow(0 0 34px rgba(255,255,255,.6));
+  }
+
   /* 移动端：四条改横向斜切带竖排堆叠（真机四段同播卡的话降级单段另议） */
   @media (max-width: 768px) {
     .ih-panel { clip-path: var(--clip-m); }
@@ -170,6 +187,7 @@ const wall = [
     .ih-panel-tag b { font-size: 13px; }
     /* 高尔夫是竖版素材（1080×1450），横带 cover 默认取正中只剩衣角——取景偏上露挥杆 */
     .ih-panel:nth-child(4) video { object-position: 50% 22%; }
+    .ih-wall-logo img { width: 156px; }
   }
   .ih-hint {
     position: absolute; left: 0; right: 0; bottom: 26px; margin: 0; text-align: center;
