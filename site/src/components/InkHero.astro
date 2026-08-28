@@ -163,7 +163,7 @@ const wall = [
     pointer-events: none;
   }
   .ih-wall-logo img {
-    display: block; width: 290px; height: auto;
+    display: block; width: clamp(300px, 23vw, 480px); height: auto;
     filter: drop-shadow(0 0 10px rgba(255,255,255,.95)) drop-shadow(0 0 34px rgba(255,255,255,.6));
   }
 
@@ -187,7 +187,7 @@ const wall = [
     .ih-panel-tag b { font-size: 13px; }
     /* 高尔夫是竖版素材（1080×1450），横带 cover 默认取正中只剩衣角——取景偏上露挥杆 */
     .ih-panel:nth-child(4) video { object-position: 50% 22%; }
-    .ih-wall-logo img { width: 156px; }
+    .ih-wall-logo img { width: 190px; }
   }
   .ih-hint {
     position: absolute; left: 0; right: 0; bottom: 26px; margin: 0; text-align: center;
