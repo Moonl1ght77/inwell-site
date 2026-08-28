@@ -14,6 +14,11 @@ export function initCategoryRing() {
   const n = cards.length;
   if (n < 3) return;
 
+  // 触屏降档：变化的 blur 每帧都逼浏览器重栅格化整张照片卡，高光扫面每帧改
+  // 渐变变量同理——8 卡×60fps 手机 GPU 扛不住（Joe iPhone 实测掉帧）。降档后
+  // 只留 transform/opacity/zIndex（合成器友好），景深靠透明度+近大远小撑。
+  const lite = window.matchMedia('(pointer: coarse)').matches;
+
   const scene = stage.closest('.iw-ring-scene');
   scene.classList.add('is-3d');
 
@@ -62,9 +67,10 @@ export function initCategoryRing() {
       el.style.transform = `rotateY(${a}deg) translateZ(${r}px) scale(${scale})`;
       // 白底景深：远卡靠透明度淡进白底 + 虚化，不压暗（压暗在白底上发脏）
       el.style.opacity = (0.38 + t * 0.62).toFixed(3);
-      el.style.filter = `blur(${blur}px)`;
       el.style.zIndex = String(100 + Math.round(depth * 100));
       el.style.pointerEvents = depth > 0.05 ? 'auto' : 'none';
+      if (lite) continue; // 触屏：blur/扫光不上，见顶部降档注释
+      el.style.filter = `blur(${blur}px)`;
       // 世界坐标固定光源：卡转到右前方（a≈45°）闪一道斜向高光扫面，正面/背面归零
       const sheen = depth > 0 ? Math.max(0, Math.sin(rad * 2)) : 0;
       el.style.setProperty('--iw-so', (sheen * 0.45).toFixed(3));
