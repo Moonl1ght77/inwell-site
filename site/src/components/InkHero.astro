@@ -1,5 +1,5 @@
 ---
-// Ink Hero：全屏玩墨（墨里露字母动画视频）→ 点击泼墨 → 宣发视频 → 滚轮拉远成展厅
+// Ink Hero：全屏玩墨（墨里露字母动画视频）→ 点击泼墨 → 宣发视频 → 滚动上移让位
 // 放在首页最顶（fixed 覆盖层）。派发 iw:loaded，兼容 Hero 的进场契约。
 // 来源：设计 handoff（Loading Animation.dc.html 原型移植），2026-08-22 接入。
 import { t } from '../i18n/t.js';
@@ -23,10 +23,6 @@ const { lang = 'en' } = Astro.props;
 </svg>
 
 <div class="ih-root" data-ink-hero>
-  {/* 展厅：面板收成小屏后露在背后，视频像嵌在展墙上的大屏在放。纯 CSS 透视，
-      零素材依赖。sticky 钉在跑道里，让位时随跑道滑走。 */}
-  <div class="ih-stage" aria-hidden="true"></div>
-
   <div class="ih-overlay" data-ih-overlay>
     {/* 玩墨阶段墨迹里露的东西：INWELL 字母动画（麻绳缠字→3D 充气字，黑底）。
         原来是 1.png~5.png 五张静态图轮播，2026-08-23 换成这一整段视频。
@@ -47,10 +43,9 @@ const { lang = 'en' } = Astro.props;
 </noscript>
 
 <style is:global>
-  /* 跑道 = 1 屏拉远（全屏→展厅屏框）+ 0.6 屏展厅停留 + 1 屏让位上移。
-     正文从跑道之后才开始，交接时正文刚好顶到视口顶（1:1 上移）。
-     0.6 这个数与 ink-hero.js 的 HOLD 常量对应，改一个要同步改另一个。 */
-  .ih-root { position: relative; height: 260svh; }
+  /* 跑道 = 1 屏让位上移（展厅拉远已撤）。面板 fixed、随滚动 translateY(-scrollTop)，
+     正文从跑道之后开始，交接时正文刚好顶到视口顶（1:1 上移）。 */
+  .ih-root { position: relative; height: 100svh; }
 
   /* 面板态藏 header：margins 里露导航文字很脏。让位行程过半再还回来。 */
   body.ih-open .iw-header { opacity: 0; pointer-events: none; }
@@ -66,19 +61,6 @@ const { lang = 'en' } = Astro.props;
       box-shadow .95s cubic-bezier(.65,0,.15,1), background .45s ease;
   }
   .ih-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-
-  /* ---- 展厅场景（面板背后）----
-     渲染图：混凝土展厅 + 正中嵌墙黑屏 + 紫色溢光 + 反光地面。
-     fixed 而不是 sticky：InkHero 在 main 里、前面有 header 占位（约 76px），
-     sticky 会从那儿开始、顶部露白。让位时由 JS 给它同步 translateY。
-     cover 铺满：图内黑屏在水平正中、垂直 49.2%，面板按同一比例对齐（见 JS
-     PANEL_* 常量），视频看着就是真的在那块屏上放。 */
-  .ih-stage {
-    position: fixed; inset: 0; z-index: 1;
-    background: #141018 url('/hero/stage.png') center / cover no-repeat;
-    pointer-events: none;
-    will-change: transform;
-  }
   .ih-overlay canvas, .ih-overlay video { position: absolute; inset: 0; width: 100%; height: 100%; }
   /* 取帧源：始终在渲染树里（不能 display:none）但看不见，画面全靠 canvas 画 */
   .ih-tex { opacity: 0 !important; pointer-events: none; }

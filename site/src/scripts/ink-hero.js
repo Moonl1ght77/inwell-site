@@ -1,24 +1,12 @@
 // InWELL Ink Hero — 独立站版（无依赖 vanilla JS，从 Design Component 原型移植）
 // 流程：全屏白底黑巨字 + 鼠标墨迹透出字母动画视频（视频里的字对齐巨字）
 // → 点击：泼一次墨（墨里露宣发视频当前帧）→ 盖满后宣发视频淡入
-// → 滚轮：镜头拉远成展厅屏框、停留、再上移让位给正文。
+// → 滚轮：面板随滚动 1:1 上移让位给正文（展厅拉远已撤，2026-08-29）。
 // 用法见 InkHero.astro；派发 window 'iw:loaded'（与原 Loader 契约一致）。
 
 // 视频起播后墨层强制溶解的时长（秒）：与 <video> 的 .7s 淡入大致同步，
 // 墨溶在视频里，不会有残留描边挂在画面上
 const INK_OUT_DUR = 0.55;
-
-// 展厅停留行程（单位：视口高）。镜头拉远到位后停这么久再让位给正文，
-// 不然刚看清展厅就滑走了。跑道总高 = 1(拉远) + HOLD(停留) + 1(让位)，
-// 改这个数要同步改 InkHero.astro 里 .ih-root 的 height。
-const HOLD = 0.6;
-
-// 展厅渲染图（/hero/stage.png）里那块嵌墙黑屏的几何，比例来自实测：
-// 图 1536×1024，黑屏 x 27.9%~72.3%（宽 44.4%）、y 33.5%~64.8%（高 31.3%）。
-// 背景用 cover 铺满，所以要按同样的 cover 缩放把这几个比例换算成视口像素。
-// **屏框比视口扁**，所以面板必须宽高分别缩放才嵌得进去（等比缩放会上下溢出）；
-// 视频是 object-fit:cover，面板变什么比例它都填满不变形。
-const STAGE = { ratio: 1536 / 1024, sw: 0.444, sh: 0.313, cx: 0.501, cy: 0.492 };
 
 // 玩墨阶段墨里露的字母动画视频（/hero/hero-letters.mp4）里，字组占画面的比例，
 // 实测 17 帧（0.5s 一帧，用 PIL 扫非黑像素）。字组横向居中、竖向中心在 0.49。
@@ -36,13 +24,12 @@ export class InkHero {
     this.canvas = root.querySelector('[data-ih-canvas]');
     this.video = root.querySelector('[data-ih-video]');
     this.tex = root.querySelector('[data-ih-tex]');
-    this.stage = root.querySelector('.ih-stage');
     this.hint = root.querySelector('[data-ih-hint]');
     this.opts = Object.assign({ word: 'INWELL', lingerSec: 3, autoSweep: true }, opts);
     this.INK = '#191026'; this.FABRIC_BASE = '#EFEAF7'; this.TAU = Math.PI * 2;
     this.pts = []; this.sweep = null; this.wipe = null;
     this.everStroked = false; this.entered = false;
-    this.scrollMode = false; this.smoothScroll = 0;
+    this.scrollMode = false;
     this.t = 0; this.lastPtrT = -1; this.lx = 0; this.ly = 0;
     this.w = 0; this.h = 0; this.cy = 0; this.bandTop = 0; this.bandBottom = 0;
     this.dirty = true; this.wordReady = false;
@@ -193,7 +180,7 @@ export class InkHero {
   enter(instant) {
     if (this.entered) return;
     this.entered = true;
-    // 进入即全屏沉浸（镜头在屏幕里），往下滑才拉远成展厅墙上的屏——见 scrollMode。
+    // 进入即全屏沉浸，往下滑面板直接上移让位——见 scrollMode。
     // 面板底保持白：正式视频是白底素材，转墨色会让视频铺满时跳一下、四周还露深边。
     // 墨迹本身仍是深色（白底泼黑墨，更像水墨），过渡全程无色跳。
     this.o.style.background = '#FFFFFF';
@@ -209,7 +196,6 @@ export class InkHero {
       }
       window.dispatchEvent(new Event('iw:loaded'));
       this.o.style.transition = 'none';
-      this.smoothScroll = 0;
       this.scrollMode = true;
       document.documentElement.style.overflow = '';
     };
@@ -225,7 +211,7 @@ export class InkHero {
   }
   replay() {
     if (!this.entered) return;
-    this.scrollMode = false; this.smoothScroll = 0;
+    this.scrollMode = false;
     document.documentElement.style.overflow = 'hidden';
     document.body.classList.add('ih-open');
     (document.scrollingElement || document.documentElement).scrollTop = 0;
@@ -249,18 +235,6 @@ export class InkHero {
   }
   // 泼墨盖满即直接淡入宣发视频（泼墨过程中墨里露的就是宣发视频当前帧，见 paintTex）
   onCovered() { this.showVideo(); }
-  // 算面板该缩到多大、移到哪，才正好落在背景图那块黑屏上（背景是 cover 铺的，
-  // 先还原 cover 后图在视口里的实际尺寸和偏移，再把黑屏比例换算成视口像素）
-  panelFit() {
-    const vw = this.w || innerWidth, vh = this.h || innerHeight;
-    const cover = Math.max(vw / STAGE.ratio, vh); // cover 后图的显示高
-    const iw = cover * STAGE.ratio, ih = cover;
-    const ox = (vw - iw) / 2, oy = (vh - ih) / 2;
-    const sx = (iw * STAGE.sw) / vw;   // 屏框宽 ÷ 视口宽
-    const sy = (ih * STAGE.sh) / vh;   // 屏框高 ÷ 视口高（跟 sx 不同，屏框更扁）
-    const cx = ox + iw * STAGE.cx, cy = oy + ih * STAGE.cy;
-    return { sx, sy, dx: Math.round(cx - vw / 2), dy: Math.round(cy - vh / 2) };
-  }
 
   // 起播（幂等）。fromStart=true 时先归零：**每次点进入都要从第 0 秒开始**，
   // 免得有人反复进出后看到半截宣发片（元数据没就绪时 currentTime 赋值会抛，吞掉）。
@@ -499,32 +473,15 @@ export class InkHero {
       this.dirty = true;
     }
     if (this.scrollMode && this.entered) {
+      // 用原生 scrollTop 直写（不做平滑）：面板要跟正文 1:1 对齐滑走，
+      // 平滑滞后会在面板底和正文顶之间夹出缝；页面级平滑已由 Lenis 管。
       const sc = (document.scrollingElement || document.documentElement).scrollTop;
-      this.smoothScroll += (sc - this.smoothScroll) * 0.14;
-      if (Math.abs(sc - this.smoothScroll) < 0.4) this.smoothScroll = sc;
       const H = this.h || 800;
-      const grow = H;          // 第 1 屏：镜头从全屏拉远到展厅屏框
-      const hold = H * HOLD;   // 第 2 段：展厅停住给人看清，之后才让位
-      const p = Math.min(this.smoothScroll / grow, 1);
-      const e = p * p * p * (p * (p * 6 - 15) + 10);
-      // 镜头拉远：起点=全屏沉浸，终点=嵌在展厅墙上的屏框里（e:0→1）
-      const f = this.panelFit();
-      const sx = 1 + (f.sx - 1) * e;
-      const sy = 1 + (f.sy - 1) * e;
-      const off = Math.max(0, this.smoothScroll - grow - hold); // 停留结束才让位
-      const x = Math.round(f.dx * e);
-      const y = Math.round(f.dy * e) - off;
-      // 展厅是 fixed 的，让位阶段跟着面板一起滑走，不然会钉在原地不动
-      if (this.stage) this.stage.style.transform = 'translateY(' + (-off) + 'px)';
-      // 全屏沉浸时提示可以往下滑，开始拉远就淡掉
-      if (this.hint) this.hint.style.opacity = e < 0.06 ? '1' : '0';
-      // 让位行程过半才把 header 还回来（面板/长满期间 margins 里不露导航文字）
-      document.body.classList.toggle('ih-open', this.smoothScroll < grow + hold + H * 0.5);
-      this.o.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')';
-      this.o.style.borderRadius = (2 * e).toFixed(1) + 'px';
-      // 屏幕溢光随拉远渐显（全屏时没有墙可照，缩进屏框才有）
-      this.o.style.boxShadow = '0 0 ' + Math.round(90 * e) + 'px ' + Math.round(12 * e)
-        + 'px rgba(160,110,255,' + (0.3 * e).toFixed(2) + ')';
+      // 全屏沉浸时提示可以往下滑，开始让位就淡掉
+      if (this.hint) this.hint.style.opacity = sc < H * 0.06 ? '1' : '0';
+      // 让位行程过半才把 header 还回来（面板期间 margins 里不露导航文字）
+      document.body.classList.toggle('ih-open', sc < H * 0.5);
+      this.o.style.transform = 'translateY(' + (-sc) + 'px)';
     }
     if (this.pts.length || this.dirty) this.render();
     this.raf = requestAnimationFrame(() => this.frame());
