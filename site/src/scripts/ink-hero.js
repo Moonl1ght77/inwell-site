@@ -227,6 +227,10 @@ export class InkHero {
       this.o.style.transition = 'none';
       this.scrollMode = true;
       document.documentElement.style.overflow = '';
+      // canvas 基态 touch-action:none（玩墨要独占触摸）。进入后它仍满屏盖顶，
+      // 不放开的话 iOS 触屏手势全被吃掉、页面滑不动（桌面滚轮不走 touch-action，
+      // 只有真机触屏踩得到）。replay 会还原。
+      this.canvas.style.touchAction = 'pan-y';
     };
     if (instant) { this.showVideo(); arm(); return; }
     // Joe 定稿的过渡：不闪白、保留泼墨、墨滴里露的是视频（不是图 1）。
@@ -254,6 +258,7 @@ export class InkHero {
       try { v.currentTime = 0; } catch (e) {}
     }
     this.pts = []; this.lastPtrT = -1;
+    this.canvas.style.touchAction = '';
     this.o.style.transform = 'none';
     this.o.style.background = '#FFFFFF';
     this.o.style.borderRadius = '0';
