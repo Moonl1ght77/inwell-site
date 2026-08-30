@@ -506,7 +506,10 @@ export class InkHero {
       const bh = this.bandBottom - this.bandTop;
       ctx.drawImage(this.word, 0, this.bandTop * k, w * k, bh * k, 0, this.bandTop, w, bh);
     }
-    if (live) {
+    // 墨里透画面只留给玩墨阶段（墨迹跟着鼠标露出字母动画，这是首屏的看点）。
+    // 点击之后的泼墨阶段不再往墨里贴视频：那会让四联画面从一团团墨形里露出来，
+    // 就是 Joe 不要的「墨团溶解」。进入后墨是整片实心的，盖满即整片退开。
+    if (live && !this.entered) {
       const reg = this.drawFabric(bx0, by0, bx1, by1);
       if (reg) {
         ctx.globalAlpha = this._fade; // 与墨身同步淡出
