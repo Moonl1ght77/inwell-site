@@ -107,9 +107,15 @@ const germs = [
             d="M60,318 Q120,300 180,318 T300,318 T420,318"
             stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.4"
           />
-          <text class="iw-tp-label" data-tech-label x="60" y="362">{t(lang, 'tech.p2.l2')}</text>
-          <rect class="iw-tp-track" x="60" y="376" width="360" height="8" rx="4" />
-          <rect class="iw-tp-bar" data-dry-bar x="60" y="376" width="360" height="8" rx="4" />
+          {/* 干爽度对照：普通面料只到 40%，英维尔推满 100%（数字随滚动跳） */}
+          <text class="iw-tp-cap" data-tech-label x="60" y="356">{t(lang, 'tech.p2.l3')}</text>
+          <rect class="iw-tp-track" x="60" y="366" width="360" height="8" rx="4" />
+          <rect class="iw-tp-plainbar" x="60" y="366" width="144" height="8" rx="4" />
+          <text class="iw-tp-label" data-tech-label x="60" y="410">
+            {t(lang, 'tech.p2.l2')} <tspan data-count="100" data-suffix="%">100%</tspan>
+          </text>
+          <rect class="iw-tp-track" x="60" y="420" width="360" height="8" rx="4" />
+          <rect class="iw-tp-bar" data-dry-bar x="60" y="420" width="360" height="8" rx="4" />
         </svg>
       )}
 
@@ -129,28 +135,53 @@ const germs = [
 
       {id === 'water' && (
         <svg viewBox="0 0 480 480" fill="none" aria-hidden="true">
-          <text class="iw-tp-label" data-tech-label x="240" y="60" text-anchor="middle">{t(lang, 'tech.p4.l1')}</text>
+          <text class="iw-tp-label" data-tech-label x="240" y="52" text-anchor="middle">{t(lang, 'tech.p4.l1')}</text>
+          <line class="iw-tp-divider" x1="240" y1="84" x2="240" y2="432" />
+
+          {/* 左：普通面料——水滴落下后洇开、渗进去 */}
+          <text class="iw-tp-cap" data-tech-label x="128" y="112" text-anchor="middle">{t(lang, 'tech.cmp.plain')}</text>
+          <ellipse class="iw-tp-wet" data-wet cx="128" cy="322" rx="62" ry="13" />
+          <circle class="iw-tp-plainbead" data-plainbead cx="128" cy="292" r="14" />
+          <path class="iw-tp-plainline" d="M46,306 Q128,288 210,306" />
+          <path class="iw-tp-plainline" d="M46,326 Q128,308 210,326" opacity="0.45" />
+          <text class="iw-tp-cap" data-tech-label x="128" y="392" text-anchor="middle">{t(lang, 'tech.p4.l3')}</text>
+
+          {/* 右：英维尔面料——雨滴成珠停在表面 */}
+          <text class="iw-tp-cap is-on" data-tech-label x="354" y="112" text-anchor="middle">{t(lang, 'tech.cmp.inwell')}</text>
           {rain.map((r) => (
-            <line data-rain x1={r.x} y1={r.y1} x2={r.x} y2={r.y2} stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.35" />
+            <line data-rain x1={270 + ((r.x - 96) % 170)} y1={r.y1 + 40} x2={270 + ((r.x - 96) % 170)} y2={r.y2 + 40} stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.35" />
           ))}
-          {beads.map((b) => (
-            <circle class="iw-tp-air" data-bead data-fy={b.fy} cx={b.x} cy={b.y - b.r} r={b.r} />
+          {beads.map((b, i) => (
+            <circle class="iw-tp-air" data-bead data-fy={b.fy} cx={282 + i * 36} cy={b.y - b.r} r={b.r} />
           ))}
-          <path d="M60,306 Q240,282 420,306" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
-          <path d="M60,326 Q240,302 420,326" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.4" />
-          <text class="iw-tp-label" data-tech-label x="240" y="400" text-anchor="middle">{t(lang, 'tech.p4.l2')}</text>
+          <path d="M270,306 Q354,288 438,306" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M270,326 Q354,308 438,326" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.4" />
+          <text class="iw-tp-label" data-tech-label x="354" y="392" text-anchor="middle">{t(lang, 'tech.p4.l2')}</text>
         </svg>
       )}
 
       {id === 'triple' && (
         <svg viewBox="0 0 480 480" fill="none" aria-hidden="true">
-          <text class="iw-tp-label" data-tech-label x="240" y="86" text-anchor="middle">{t(lang, 'tech.p5.l1')}</text>
-          <line x1={slope.x1} y1={slope.y1} x2={slope.x2} y2={slope.y2} stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
-          <line x1={slope.x1} y1={slope.y1 + 20} x2={slope.x2} y2={slope.y2 + 20} stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.4" />
-          {repels.map((d) => (
-            <circle class="iw-tp-air" data-repel data-fx={d.fx} data-fy={d.fy} cx={d.cx} cy={d.cy} r={d.r} />
+          <text class="iw-tp-label" data-tech-label x="240" y="52" text-anchor="middle">{t(lang, 'tech.p5.l1')}</text>
+          <line class="iw-tp-divider" x1="240" y1="84" x2="240" y2="432" />
+
+          {/* 左：普通面料——三滴停在原地摊开渗入 */}
+          <text class="iw-tp-cap" data-tech-label x="128" y="112" text-anchor="middle">{t(lang, 'tech.cmp.plain')}</text>
+          <line class="iw-tp-plainline" x1="46" y1="286" x2="210" y2="322" />
+          <line class="iw-tp-plainline" x1="46" y1="306" x2="210" y2="342" opacity="0.45" />
+          {[0, 1, 2].map((i) => (
+            <ellipse class="iw-tp-wet" data-stain cx={78 + i * 52} cy={293 + i * 11} rx="26" ry="8" />
           ))}
-          <text class="iw-tp-label" data-tech-label x="240" y="430" text-anchor="middle">{t(lang, 'tech.p5.l2')}</text>
+          <text class="iw-tp-cap" data-tech-label x="128" y="392" text-anchor="middle">{t(lang, 'tech.p5.l3')}</text>
+
+          {/* 右：英维尔面料——三滴沿斜面滚到边缘 */}
+          <text class="iw-tp-cap is-on" data-tech-label x="354" y="112" text-anchor="middle">{t(lang, 'tech.cmp.inwell')}</text>
+          <line x1="272" y1="286" x2="436" y2="322" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="272" y1="306" x2="436" y2="342" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.4" />
+          {repels.map((d, i) => (
+            <circle class="iw-tp-air" data-repel data-fx="-150" data-fy="-33" cx={372 + i * 26} cy={306 + i * 6 - d.r} r={d.r} />
+          ))}
+          <text class="iw-tp-label" data-tech-label x="354" y="392" text-anchor="middle">{t(lang, 'tech.p5.l2')}</text>
         </svg>
       )}
 
@@ -178,7 +209,12 @@ const germs = [
           ))}
           <rect class="iw-tp-track" x="60" y="368" width="360" height="8" rx="4" />
           <rect class="iw-tp-bar" data-wash-bar x="60" y="368" width="360" height="8" rx="4" />
-          <text class="iw-tp-label" data-tech-label x="240" y="416" text-anchor="middle">{t(lang, 'tech.p7.l1')}</text>
+          {/* 洗涤次数随滚动从 0 跳到 150，菌落同步消退 */}
+          <text class="iw-tp-cap" data-tech-label x="60" y="404">{t(lang, 'tech.p7.l3')}</text>
+          <text class="iw-tp-upf" data-tech-label x="420" y="406" text-anchor="end">
+            <tspan data-count="150">150</tspan>
+          </text>
+          <text class="iw-tp-label" data-tech-label x="240" y="446" text-anchor="middle">{t(lang, 'tech.p7.l1')}</text>
         </svg>
       )}
 
@@ -251,6 +287,17 @@ const germs = [
         tl.from(el, { opacity: 0, y: 10, duration: 0.5, ease: 'none' }, i * 0.15);
       });
 
+      // 关键数字随滚动从 0 跳到终值：静态终态里写的就是终值，JS 不跑也读得到
+      q(panel, '[data-count]').forEach((el) => {
+        const to = Number(el.dataset.count);
+        const suffix = el.dataset.suffix || '';
+        const o = { v: 0 };
+        tl.to(o, {
+          v: to, duration: 1, ease: 'none',
+          onUpdate() { el.textContent = Math.round(o.v) + suffix; },
+        }, 0);
+      });
+
       // 文案跟着滚动分段长出来：标题留给 motion.js 的 splitreveal，这里只管正文和链接
       const desc = panel.querySelector('.iw-techpanel-desc');
       const link = panel.querySelector('.iw-techpanel-link');
@@ -282,7 +329,7 @@ const germs = [
           break;
 
         case 'water':
-          // 雨滴落到面料表面成珠：先下落，落定后珠体微微弹一下
+          // 左右同时演示同一场雨：普通面料那滴摊开渗进去，英维尔这侧成珠停在表面
           q(panel, '[data-rain]').forEach((el, i) => {
             tl.from(el, { opacity: 0, y: -40, duration: 0.4, ease: 'none' }, i * 0.05);
           });
@@ -291,15 +338,21 @@ const germs = [
             tl.from(el, { y: Number(el.dataset.fy), opacity: 0.35, duration: 0.6, ease: 'none' }, at)
               .from(el, { scaleY: 0.6, transformOrigin: 'center bottom', duration: 0.25, ease: 'none' }, at + 0.6);
           });
+          tl.from(panel.querySelector('[data-plainbead]'), { y: -240, opacity: 0.35, duration: 0.6, ease: 'none' }, 0.25)
+            .to(panel.querySelector('[data-plainbead]'), { scaleX: 2.4, scaleY: 0.2, opacity: 0, transformOrigin: 'center bottom', duration: 0.5, ease: 'none' }, 0.85)
+            .from(panel.querySelector('[data-wet]'), { scaleX: 0.15, opacity: 0, transformOrigin: 'center center', duration: 0.6, ease: 'none' }, 0.9);
           break;
 
         case 'triple':
-          // 三滴自斜面上端滚到下端——油 / 污 / 水都留在表面，不渗进去
+          // 左侧三滴原地摊开渗进纤维；右侧三滴沿斜面一路滚出边缘
           q(panel, '[data-repel]').forEach((el, i) => {
             tl.from(el, {
               x: Number(el.dataset.fx), y: Number(el.dataset.fy), opacity: 0,
               duration: 0.9, ease: 'none',
             }, i * 0.16);
+          });
+          q(panel, '[data-stain]').forEach((el, i) => {
+            tl.from(el, { scaleX: 0.12, opacity: 0, transformOrigin: 'center center', duration: 0.8, ease: 'none' }, 0.2 + i * 0.16);
           });
           break;
 
@@ -427,6 +480,43 @@ const germs = [
 
   .iw-tp-bar {
     fill: var(--iw-purple);
+  }
+
+  /* 对照演示：左半屏「普通面料」一律灰调、右半屏英维尔用品牌紫，
+     不靠文字靠颜色就能看出哪边是我们的。 */
+  .iw-tp-divider {
+    stroke: var(--iw-gray-200);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 7;
+  }
+
+  .iw-tp-cap {
+    fill: var(--iw-gray-600);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    opacity: 0.75;
+  }
+
+  .iw-tp-cap.is-on {
+    fill: var(--iw-purple);
+    opacity: 1;
+  }
+
+  .iw-tp-plainline {
+    stroke: var(--iw-gray-400);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .iw-tp-plainbead,
+  .iw-tp-wet {
+    fill: var(--iw-gray-400);
+    opacity: 0.55;
+  }
+
+  .iw-tp-plainbar {
+    fill: var(--iw-gray-400);
   }
 
   .iw-techpanel-copy .iw-h2 {

@@ -143,7 +143,7 @@
   "tech.p1.l2": "Heat carried away",
   "tech.p2.desc": "A skin-friendly face pulls moisture off the body and spreads it across the surface to evaporate fast — sweat-wicking, breathable, comfortable.",
   "tech.p2.l1": "Moisture rises",
-  "tech.p2.l2": "100% dry",
+  "tech.p2.l2": "Dryness",
   "tech.p3.desc": "Dense construction plus UV absorbers block UVA and UVB, available in UPF 50+ and UPF 100+ grades — light and breathable, never stuffy.",
   "tech.p3.l1": "UV blocked",
   "tech.p3.l2": "UPF 50+ / 100+",
@@ -158,5 +158,11 @@
   "tech.p6.l2": "Cooling + antibacterial",
   "tech.p7.desc": "Meets the 7A antibacterial grade (standard T/JSZTIA 001-2023) and keeps a strong antibacterial effect after 150 wash cycles — effective against S. aureus, E. coli and C. albicans.",
   "tech.p7.l1": "Effective after 150 washes",
-  "tech.p7.l2": "7A grade"
+  "tech.p7.l2": "7A grade",
+  "tech.cmp.plain": "Ordinary fabric",
+  "tech.cmp.inwell": "InWELL fabric",
+  "tech.p2.l3": "Ordinary 40%",
+  "tech.p4.l3": "Soaks through",
+  "tech.p5.l3": "Sinks into fibres",
+  "tech.p7.l3": "Wash cycles"
 }
