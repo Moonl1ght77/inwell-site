@@ -20,7 +20,6 @@ const wall = [
   { file: 'sport-golf.mp4', key: 'inkhero.wall.golf' },
 ].map((p, i) => ({
   ...p,
-  n: String(i + 1).padStart(2, '0'),
   label: t(lang, p.key),
   clipD: poly(desk[i].pts),
   clipM: poly(mob[i].pts),
@@ -64,7 +63,7 @@ const wall = [
         <figure class="ih-panel" style={`--clip-d:${p.clipD}; --clip-m:${p.clipM}; --dx:${p.dx}; --dw:${p.dw}; --my:${p.my}; --mh:${p.mh}; --lx:${p.lx}; --ly:${p.ly};`}>
           <video data-ih-wall-video src={`/hero/${p.file}`} muted loop playsinline preload="none"></video>
           <span class="ih-panel-shade"></span>
-          <figcaption class="ih-panel-tag"><i>{p.n}</i><b>{p.label}</b></figcaption>
+          <figcaption class="ih-panel-tag"><b>{p.label}</b></figcaption>
         </figure>
       ))}
       {/* 品牌章：骑中缝正中压屏。logo-mark.svg = 原 logo 抠白底后 potrace 分层
@@ -143,15 +142,11 @@ const wall = [
     margin: 0; text-align: center; color: #fff;
     font-family: var(--iw-font-display, 'Space Grotesk', Inter, sans-serif);
   }
-  .ih-panel-tag i {
-    display: block; font-style: normal; font-weight: 500;
-    font-size: 11px; letter-spacing: .34em; padding-left: .34em;
-    opacity: .66; margin-bottom: 10px;
-  }
-  /* 编号和词之间一道 22px 细金线感的白 hairline，撑住"目录条"的仪式感 */
-  .ih-panel-tag i::after {
+  /* 原先这里是编号 01~04，Joe 判它看着像能点进详情页的序号，去掉。
+     hairline 本来挂在编号的 ::after 上，改挂到品类词头上，这道分隔留着。 */
+  .ih-panel-tag b::before {
     content: ''; display: block; width: 22px; height: 1px;
-    margin: 10px auto 0; background: rgba(255,255,255,.55);
+    margin: 0 auto 10px; background: rgba(255,255,255,.55);
   }
   .ih-panel-tag b {
     display: block; font-weight: 700; text-transform: uppercase;
@@ -186,8 +181,7 @@ const wall = [
       left: 22px; bottom: auto; top: var(--ly);
       transform: translateY(-50%); text-align: left;
     }
-    .ih-panel-tag i { margin-bottom: 6px; }
-    .ih-panel-tag i::after { margin: 6px 0 0; }
+    .ih-panel-tag b::before { margin: 0 0 6px; }
     .ih-panel-tag b { font-size: 13px; }
     /* 高尔夫是竖版素材（1080×1450），横带 cover 默认取正中只剩衣角——取景偏上露挥杆 */
     .ih-panel:nth-child(4) video { object-position: 50% 22%; }
