@@ -16,6 +16,9 @@
 #      curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 #      sudo apt install -y nodejs
 #
+# 只更新静态产物时不必跑本脚本：用 deploy/push-dist.sh（tar over ssh + 空包守卫 +
+#    原子切换）。本机没装 rsync、scp -r 又会嵌套出 dist/dist，那条路走不通。
+#
 # 3. 建目录，属主改成当前登录用户（方便本脚本用 rsync/scp 直接写，不用每次 sudo）：
 #      sudo mkdir -p /var/www/inwell/dist /opt/inwell-inquiry
 #      sudo chown -R "$USER":"$USER" /var/www/inwell /opt/inwell-inquiry
