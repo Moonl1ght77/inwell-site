@@ -22,8 +22,7 @@ const langs = [
 <header class="iw-header" data-iw-header>
   <div class="iw-header-inner">
     <a class="iw-header-logo" href={localePath(lang, '/')}>
-      <img src="/img/logo.png" alt={site.brand} width="32" height="32" />
-      <span class="iw-header-brand">{site.brand}</span>
+      <img src="/img/logo-mark.svg" alt={site.brand} width="1284" height="648" />
     </a>
 
     <nav class="iw-header-nav" aria-label="Primary">
@@ -160,18 +159,15 @@ const langs = [
     margin-right: auto;
   }
 
+  /* 整幅 logo 按高度铺开：原先 32×32 + object-fit:cover 把这张 802×384 的
+     横向 logo 裁成中间一小块，圆角又给它套了个框（Joe：小小的还被框起来了）。
+     换矢量版 + width:auto 才是完整 logo，白底方块和圆角一并去掉。 */
   .iw-header-logo img {
-    width: 32px;
-    height: 32px;
-    border-radius: var(--iw-radius-sm);
-    object-fit: cover;
+    height: 44px;
+    width: auto;
+    display: block;
   }
 
-  .iw-header-brand {
-    font-weight: 700;
-    font-size: 18px;
-    letter-spacing: -0.2px;
-  }
 
   .iw-header-nav {
     display: flex;

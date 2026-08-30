@@ -23,8 +23,7 @@ const contactRows = [
   <div class="iw-footer-inner iw-container">
     <div class="iw-footer-col">
       <a class="iw-footer-brand" href={localePath(lang, '/')}>
-        <img src="/img/logo.png" alt={site.brand} width="28" height="28" />
-        <span>{site.brand}</span>
+        <img src="/img/logo-mark.svg" alt={site.brand} width="1284" height="648" />
       </a>
       <p class="iw-footer-tagline">{t(lang, 'footer.tagline')}</p>
     </div>
@@ -85,10 +84,9 @@ const contactRows = [
   }
 
   .iw-footer-brand img {
-    width: 28px;
-    height: 28px;
-    border-radius: var(--iw-radius-sm);
-    object-fit: cover;
+    height: 40px;
+    width: auto;
+    display: block;
   }
 
   .iw-footer-tagline {
