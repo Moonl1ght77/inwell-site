@@ -84,11 +84,19 @@ export class InkHero {
     // 缓冲够了再开始拉。一起拉的话，玩墨阶段要用的字母视频迟迟没帧，
     // 首次进站看着就是"卡住不动"。2s 兜底，免得字母视频一直不 canplay 就永远不拉。
     if (this.videos.length) {
+      // 手机/触屏换小码视频：墙上每条带在窄屏只有约 375px 宽，1880×1080 的源
+      // 白解码。-m 版是 940px 宽（高尔夫竖版按高 720），四段合计 1.65MB，
+      // 桌面版是 9.1MB。Joe iPhone 实测「有点卡顿」，四路同时解码是主因。
       const kick = () => {
         clearTimeout(this.preloadTimer);
+        // 在 kick 里取：this.coarse 要到 init 后半段才赋值，在这上面算会拿到 undefined
+        const small = this.wallMq.matches || this.coarse;
         for (const v of this.videos) {
           if (v.preload === 'auto') continue;
           v.preload = 'auto';
+          if (small && !/-m\.mp4$/.test(v.getAttribute('src') || '')) {
+            v.setAttribute('src', (v.getAttribute('src') || '').replace(/\.mp4$/, '-m.mp4'));
+          }
           if (v.load) v.load();
           // 预热解码器：数据到了就悄悄起播再暂停回第 0 秒。四段视频在首屏期间
           // 就把首帧解出来，点击进入时才是"立刻有画面"——否则点下去要现解码，
