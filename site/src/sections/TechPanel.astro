@@ -1,7 +1,7 @@
 ---
 import { t, localePath } from '../i18n/t.js';
 
-const { lang = 'en', id, index = 0, flip = false, fnKey, descKey, cat } = Astro.props;
+const { lang = 'en', id, index = 0, flip = false, titleKey, descKey, cat } = Astro.props;
 
 const num = String(index + 1).padStart(2, '0');
 const r1 = (n) => Math.round(n * 10) / 10;
@@ -9,20 +9,21 @@ const r1 = (n) => Math.round(n * 10) / 10;
 /* 所有 SVG 都按「动画完成态」画：JS 不跑 / reduced-motion / 窄屏时看到的就是终态，语义完整。
    GSAP 只负责 from(初始态) → 终态 的 scrub 回放。 */
 
-/* p1 速干：终态 = 水滴已上升汽化（小、淡、靠上）。dy = 回落到面料表面的位移 */
+/* p2 速干：终态 = 水滴已上升汽化（小、淡、靠上）。dy = 回落到面料表面的位移 */
 const drops = [
   { x: 92, y: 168 }, { x: 152, y: 138 }, { x: 214, y: 184 },
   { x: 274, y: 146 }, { x: 334, y: 174 }, { x: 392, y: 142 },
 ].map((d) => ({ ...d, dy: 288 - d.y }));
 
-/* p2 四面弹：6×6 网格 = 每向 7 条线；四角箭头 ax/ay = 内收的初始位移 */
-const gridPos = Array.from({ length: 7 }, (_, i) => 114 + i * 42);
-const arrows = [
-  { d: 'M356,124 L402,78 M402,78 L388,78 M402,78 L402,92', ax: -15, ay: 15 },
-  { d: 'M124,124 L78,78 M78,78 L92,78 M78,78 L78,92', ax: 15, ay: 15 },
-  { d: 'M356,356 L402,402 M402,402 L388,402 M402,402 L402,388', ax: -15, ay: -15 },
-  { d: 'M124,356 L78,402 M78,402 L92,402 M78,402 L78,388', ax: 15, ay: -15 },
-];
+/* p1 凉感：下弧 = 贴身面，上弧 = 面料；接触层内冷感颗粒，热量以上行箭头导出 */
+const coolDots = Array.from({ length: 9 }, (_, i) => ({
+  x: 84 + i * 39,
+  y: 300 + (i % 2 ? 11 : -9),
+}));
+const heatArrows = [128, 208, 288, 368].map((x) => ({
+  x,
+  d: `M${x},262 L${x},148 M${x - 10},166 L${x},148 L${x + 10},166`,
+}));
 
 /* p3 防晒：盾弧 = 圆心 (240,405.4) 半径 200 的上凸弧；
    射线自太阳中心打向盾弧，终态止于盾弧（被挡短），初始态穿透到 1.3 倍处 */
@@ -48,22 +49,40 @@ const spikes = Array.from({ length: 8 }, (_, i) => {
   };
 });
 
-/* p4 透气：终态 = 粒子已穿过织物停在右侧（浅紫）；网点 = 织物截面的孔隙 */
-const airDots = Array.from({ length: 9 }, (_, i) => ({ x: 336 + (i % 3) * 32, y: 108 + i * 33 }));
-const meshDots = Array.from({ length: 8 }, (_, i) => ({ y: 104 + i * 38 }));
-
-/* p5 保暖：空气层内 3 条热浪；外侧冷点（雪花简笔）终态已淡出到 0.15 */
-const waves = [
-  'M96,206 q24,-18 48,0 t48,0 t48,0 t48,0 t48,0',
-  'M96,240 q24,18 48,0 t48,0 t48,0 t48,0 t48,0',
-  'M96,274 q24,-18 48,0 t48,0 t48,0 t48,0 t48,0',
-];
-const snow = [
-  { x: 104, y: 92 }, { x: 208, y: 62 }, { x: 306, y: 70 },
-  { x: 402, y: 96 }, { x: 150, y: 396 }, { x: 340, y: 392 },
-].map((s) => ({
-  d: `M${s.x - 8},${s.y} L${s.x + 8},${s.y} M${s.x - 4},${s.y - 7} L${s.x + 4},${s.y + 7} M${s.x - 4},${s.y + 7} L${s.x + 4},${s.y - 7}`,
+/* p4 科技防水：终态 = 雨滴已在面料表面成珠。fy = 落下前的起始位移 */
+const beads = [
+  { x: 118, y: 292, r: 13 }, { x: 188, y: 284, r: 9 }, { x: 258, y: 294, r: 15 },
+  { x: 326, y: 284, r: 10 }, { x: 392, y: 292, r: 12 },
+].map((b, i) => ({ ...b, fy: -(210 + i * 26) }));
+const rain = [96, 156, 216, 276, 336, 396].map((x, i) => ({
+  x, y1: 96 + (i % 3) * 22, y2: 140 + (i % 3) * 22,
 }));
+
+/* p5 三防：斜面 = 面料表面，三滴（水 / 油 / 污）终态已滚到斜面下端 */
+const slope = { x1: 62, y1: 286, x2: 418, y2: 362 };
+const slopeAt = (t) => ({
+  x: slope.x1 + (slope.x2 - slope.x1) * t,
+  y: slope.y1 + (slope.y2 - slope.y1) * t,
+});
+const repels = [
+  { t: 0.62, r: 15, labelKey: 'oil' }, { t: 0.76, r: 11, labelKey: 'stain' }, { t: 0.9, r: 13, labelKey: 'water' },
+].map((d) => {
+  const p = slopeAt(d.t);
+  const s = slopeAt(d.t - 0.5);
+  return { ...d, cx: Math.round(p.x), cy: Math.round(p.y - d.r - 3), fx: Math.round(s.x - p.x), fy: Math.round(s.y - p.y) };
+});
+
+/* p6 SORONA：一股纱线穿过画面，上侧冰凉颗粒、下侧抗菌因子（空心环） */
+const yarnPath = 'M64,240 q40,-56 80,0 t80,0 t80,0 t80,0 t80,0';
+const coolBits = Array.from({ length: 7 }, (_, i) => ({ x: 96 + i * 48, y: 150 + (i % 3) * 22, r: 5 - (i % 3) }));
+const germRings = Array.from({ length: 6 }, (_, i) => ({ x: 110 + i * 52, y: 326 + (i % 2) * 26, r: 9 + (i % 3) * 3 }));
+
+/* p7 7A 抗菌：150 次洗涤刻度条 + 菌落点（终态已淡到近无） */
+const washTicks = Array.from({ length: 6 }, (_, i) => ({ x: 72 + i * 67.2, label: i * 30 }));
+const germs = [
+  { x: 128, y: 150, r: 16 }, { x: 196, y: 116, r: 11 }, { x: 258, y: 158, r: 19 },
+  { x: 318, y: 118, r: 13 }, { x: 372, y: 156, r: 15 }, { x: 226, y: 196, r: 10 },
+];
 ---
 
 <section
@@ -76,7 +95,7 @@ const snow = [
     <div class="iw-techpanel-visual" data-iw-reveal>
       {id === 'dry' && (
         <svg viewBox="0 0 480 480" fill="none" aria-hidden="true">
-          <text class="iw-tp-label" data-tech-label x="240" y="86" text-anchor="middle">{t(lang, 'tech.p1.l1')}</text>
+          <text class="iw-tp-label" data-tech-label x="240" y="86" text-anchor="middle">{t(lang, 'tech.p2.l1')}</text>
           {drops.map((d) => (
             <circle class="iw-tp-drop" data-drop={d.dy} cx={d.x} cy={d.y} r="4" opacity="0.18" />
           ))}
@@ -88,26 +107,78 @@ const snow = [
             d="M60,318 Q120,300 180,318 T300,318 T420,318"
             stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.4"
           />
-          <text class="iw-tp-label" data-tech-label x="60" y="362">{t(lang, 'tech.p1.l2')}</text>
+          <text class="iw-tp-label" data-tech-label x="60" y="362">{t(lang, 'tech.p2.l2')}</text>
           <rect class="iw-tp-track" x="60" y="376" width="360" height="8" rx="4" />
           <rect class="iw-tp-bar" data-dry-bar x="60" y="376" width="360" height="8" rx="4" />
         </svg>
       )}
 
-      {id === 'stretch' && (
+      {id === 'cool' && (
         <svg viewBox="0 0 480 480" fill="none" aria-hidden="true">
-          <text class="iw-tp-label" data-tech-label x="240" y="52" text-anchor="middle">{t(lang, 'tech.p2.l1')}</text>
-          <g data-grid stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-            {gridPos.map((p) => <line x1={p} y1="114" x2={p} y2="366" />)}
-            {gridPos.map((p) => <line x1="114" y1={p} x2="366" y2={p} />)}
-          </g>
-          {arrows.map((a) => (
-            <path
-              data-arrow data-ax={a.ax} data-ay={a.ay} d={a.d}
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-            />
+          <text class="iw-tp-label" data-tech-label x="240" y="104" text-anchor="middle">{t(lang, 'tech.p1.l2')}</text>
+          {heatArrows.map((a) => (
+            <path data-heat d={a.d} stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
           ))}
-          <text class="iw-tp-label" data-tech-label x="240" y="444" text-anchor="middle">{t(lang, 'tech.p2.l2')}</text>
+          <path d="M60,286 Q240,262 420,286" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          {coolDots.map((d) => <circle class="iw-tp-mesh" data-coolbit cx={d.x} cy={d.y} r="4.5" />)}
+          <path d="M60,330 Q240,306 420,330" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <path d="M60,352 Q240,328 420,352" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.4" />
+          <text class="iw-tp-label" data-tech-label x="240" y="410" text-anchor="middle">{t(lang, 'tech.p1.l1')}</text>
+        </svg>
+      )}
+
+      {id === 'water' && (
+        <svg viewBox="0 0 480 480" fill="none" aria-hidden="true">
+          <text class="iw-tp-label" data-tech-label x="240" y="60" text-anchor="middle">{t(lang, 'tech.p4.l1')}</text>
+          {rain.map((r) => (
+            <line data-rain x1={r.x} y1={r.y1} x2={r.x} y2={r.y2} stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.35" />
+          ))}
+          {beads.map((b) => (
+            <circle class="iw-tp-air" data-bead data-fy={b.fy} cx={b.x} cy={b.y - b.r} r={b.r} />
+          ))}
+          <path d="M60,306 Q240,282 420,306" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M60,326 Q240,302 420,326" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.4" />
+          <text class="iw-tp-label" data-tech-label x="240" y="400" text-anchor="middle">{t(lang, 'tech.p4.l2')}</text>
+        </svg>
+      )}
+
+      {id === 'triple' && (
+        <svg viewBox="0 0 480 480" fill="none" aria-hidden="true">
+          <text class="iw-tp-label" data-tech-label x="240" y="86" text-anchor="middle">{t(lang, 'tech.p5.l1')}</text>
+          <line x1={slope.x1} y1={slope.y1} x2={slope.x2} y2={slope.y2} stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+          <line x1={slope.x1} y1={slope.y1 + 20} x2={slope.x2} y2={slope.y2 + 20} stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.4" />
+          {repels.map((d) => (
+            <circle class="iw-tp-air" data-repel data-fx={d.fx} data-fy={d.fy} cx={d.cx} cy={d.cy} r={d.r} />
+          ))}
+          <text class="iw-tp-label" data-tech-label x="240" y="430" text-anchor="middle">{t(lang, 'tech.p5.l2')}</text>
+        </svg>
+      )}
+
+      {id === 'sorona' && (
+        <svg viewBox="0 0 480 480" fill="none" aria-hidden="true">
+          <text class="iw-tp-label" data-tech-label x="240" y="80" text-anchor="middle">{t(lang, 'tech.p6.l1')}</text>
+          {coolBits.map((c) => <circle class="iw-tp-air" data-coolbit cx={c.x} cy={c.y} r={c.r} />)}
+          <path data-yarn d={yarnPath} stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+          {germRings.map((g) => (
+            <circle data-germring cx={g.x} cy={g.y} r={g.r} stroke="currentColor" stroke-width="1.5" opacity="0.5" />
+          ))}
+          <text class="iw-tp-label" data-tech-label x="240" y="424" text-anchor="middle">{t(lang, 'tech.p6.l2')}</text>
+        </svg>
+      )}
+
+      {id === 'antibac' && (
+        <svg viewBox="0 0 480 480" fill="none" aria-hidden="true">
+          <text class="iw-tp-label" data-tech-label x="240" y="66" text-anchor="middle">{t(lang, 'tech.p7.l2')}</text>
+          {germs.map((g) => (
+            <circle class="iw-tp-mesh" data-germ cx={g.x} cy={g.y} r={g.r} opacity="0.14" />
+          ))}
+          <text class="iw-tp-upf" data-tech-label x="240" y="300" text-anchor="middle">7A</text>
+          {washTicks.map((w) => (
+            <line x1={w.x} y1="352" x2={w.x} y2="362" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.35" />
+          ))}
+          <rect class="iw-tp-track" x="60" y="368" width="360" height="8" rx="4" />
+          <rect class="iw-tp-bar" data-wash-bar x="60" y="368" width="360" height="8" rx="4" />
+          <text class="iw-tp-label" data-tech-label x="240" y="416" text-anchor="middle">{t(lang, 'tech.p7.l1')}</text>
         </svg>
       )}
 
@@ -128,52 +199,24 @@ const snow = [
             data-shield d="M70,300 A200,200 0 0 1 410,300"
             stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
           />
-          <text class="iw-tp-upf" data-tech-label x="240" y="268" text-anchor="middle">UPF 50+</text>
+          <text class="iw-tp-upf" data-tech-label x="240" y="268" text-anchor="middle">{t(lang, 'tech.p3.l2')}</text>
           <path d="M70,360 Q240,336 410,360" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
           <path d="M70,378 Q240,354 410,378" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.4" />
           <text class="iw-tp-label" data-tech-label x="240" y="430" text-anchor="middle">{t(lang, 'tech.p3.l1')}</text>
         </svg>
       )}
 
-      {id === 'breathe' && (
-        <svg viewBox="0 0 480 480" fill="none" aria-hidden="true">
-          <text class="iw-tp-label" data-tech-label x="110" y="60" text-anchor="middle">{t(lang, 'tech.p4.l1')}</text>
-          <text class="iw-tp-label" data-tech-label x="380" y="60" text-anchor="middle">{t(lang, 'tech.p4.l2')}</text>
-          <path d="M220,84 C238,148 202,212 220,276 C238,340 202,372 220,404" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-          <path d="M260,84 C278,148 242,212 260,276 C278,340 242,372 260,404" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-          {meshDots.map((m) => <circle class="iw-tp-mesh" cx="240" cy={m.y} r="2.5" />)}
-          {airDots.map((a) => <circle class="iw-tp-air" data-air cx={a.x} cy={a.y} r="5" />)}
-        </svg>
-      )}
 
-      {id === 'thermal' && (
-        <svg viewBox="0 0 480 480" fill="none" aria-hidden="true">
-          <defs>
-            <radialGradient id="iw-tp-warm" cx="50%" cy="50%" r="60%">
-              <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.15" />
-              <stop offset="100%" stop-color="#7C3AED" stop-opacity="0" />
-            </radialGradient>
-          </defs>
-          <path data-warm d="M60,170 Q240,132 420,170 L420,310 Q240,272 60,310 Z" fill="url(#iw-tp-warm)" />
-          {snow.map((s) => (
-            <path data-cold d={s.d} stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.15" />
-          ))}
-          <path d="M60,170 Q240,132 420,170" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-          <path d="M60,310 Q240,272 420,310" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-          <text class="iw-tp-label" data-tech-label x="240" y="180" text-anchor="middle">{t(lang, 'tech.p5.l1')}</text>
-          {waves.map((d) => (
-            <path data-wave d={d} stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.75" />
-          ))}
-          <text class="iw-tp-label" data-tech-label x="240" y="446" text-anchor="middle">{t(lang, 'tech.p5.l2')}</text>
-        </svg>
-      )}
     </div>
 
     <div class="iw-techpanel-copy" data-iw-reveal>
       <p class="iw-kicker">{num}</p>
-      <h3 class="iw-h2" data-iw-splitreveal="lines">{t(lang, fnKey)}</h3>
+      <h3 class="iw-h2" data-iw-splitreveal="lines">{t(lang, titleKey)}</h3>
       <p class="iw-techpanel-desc">{t(lang, descKey)}</p>
-      <a class="iw-techpanel-link" href={localePath(lang, `/fabrics?cat=${encodeURIComponent(cat)}`)}>
+      <a
+        class="iw-techpanel-link"
+        href={localePath(lang, cat ? `/fabrics?cat=${encodeURIComponent(cat)}` : '/fabrics')}
+      >
         {t(lang, 'tech.related')}
         <span aria-hidden="true">→</span>
       </a>
@@ -228,21 +271,63 @@ const snow = [
           }, 0);
           break;
 
-        case 'stretch': {
-          // 网格自中心四向拉伸 1 → 1.22 → 1.05，四角箭头同步外扩渐显
-          const grid = panel.querySelector('[data-grid]');
-          tl.fromTo(grid,
-            { scale: 1, transformOrigin: 'center' },
-            { scale: 1.22, duration: 0.6, ease: 'none' }, 0)
-            .to(grid, { scale: 1.06, duration: 0.4, ease: 'none' }, 0.6);
-          q(panel, '[data-arrow]').forEach((el, i) => {
+        case 'cool':
+          // 冷感颗粒沿接触层逐颗亮起，体热箭头随后上行导出
+          q(panel, '[data-coolbit]').forEach((el, i) => {
+            tl.from(el, { opacity: 0, scale: 0.4, transformOrigin: 'center', duration: 0.5, ease: 'none' }, i * 0.06);
+          });
+          q(panel, '[data-heat]').forEach((el, i) => {
+            tl.from(el, { opacity: 0, y: 46, duration: 0.7, ease: 'none' }, 0.4 + i * 0.09);
+          });
+          break;
+
+        case 'water':
+          // 雨滴落到面料表面成珠：先下落，落定后珠体微微弹一下
+          q(panel, '[data-rain]').forEach((el, i) => {
+            tl.from(el, { opacity: 0, y: -40, duration: 0.4, ease: 'none' }, i * 0.05);
+          });
+          q(panel, '[data-bead]').forEach((el, i) => {
+            const at = 0.25 + i * 0.1;
+            tl.from(el, { y: Number(el.dataset.fy), opacity: 0.35, duration: 0.6, ease: 'none' }, at)
+              .from(el, { scaleY: 0.6, transformOrigin: 'center bottom', duration: 0.25, ease: 'none' }, at + 0.6);
+          });
+          break;
+
+        case 'triple':
+          // 三滴自斜面上端滚到下端——油 / 污 / 水都留在表面，不渗进去
+          q(panel, '[data-repel]').forEach((el, i) => {
             tl.from(el, {
-              opacity: 0, x: Number(el.dataset.ax), y: Number(el.dataset.ay),
-              duration: 0.7, ease: 'none',
-            }, i * 0.06);
+              x: Number(el.dataset.fx), y: Number(el.dataset.fy), opacity: 0,
+              duration: 0.9, ease: 'none',
+            }, i * 0.16);
+          });
+          break;
+
+        case 'sorona': {
+          // 纱线先描出来，冰凉颗粒与抗菌因子再依附上去
+          const yarn = panel.querySelector('[data-yarn]');
+          const len = yarn.getTotalLength();
+          tl.fromTo(yarn,
+            { strokeDasharray: len, strokeDashoffset: len },
+            { strokeDashoffset: 0, duration: 0.9, ease: 'none' }, 0);
+          q(panel, '[data-coolbit]').forEach((el, i) => {
+            tl.from(el, { opacity: 0, y: -24, duration: 0.5, ease: 'none' }, 0.5 + i * 0.07);
+          });
+          q(panel, '[data-germring]').forEach((el, i) => {
+            tl.from(el, { opacity: 0, scale: 0.3, transformOrigin: 'center', duration: 0.5, ease: 'none' }, 0.6 + i * 0.07);
           });
           break;
         }
+
+        case 'antibac':
+          // 洗涤条 0 → 150 次推满，菌落随洗涤次数增加而消退
+          tl.from(panel.querySelector('[data-wash-bar]'), {
+            scaleX: 0, transformOrigin: 'left center', duration: 1.1, ease: 'none',
+          }, 0);
+          q(panel, '[data-germ]').forEach((el, i) => {
+            tl.from(el, { opacity: 0.7, scale: 1.25, transformOrigin: 'center', duration: 0.9, ease: 'none' }, i * 0.08);
+          });
+          break;
 
         case 'uv': {
           // 盾弧描边 0 → 100%，射线在盾弧处折断变短，UPF 标签渐显
@@ -260,27 +345,7 @@ const snow = [
           break;
         }
 
-        case 'breathe':
-          // 气流粒子自左侧穿过织物到右侧（x 平移 + y 波动），穿过后转浅紫
-          q(panel, '[data-air]').forEach((el, i) => {
-            const at = i * 0.07;
-            tl.fromTo(el, { x: -230 }, { x: 0, duration: 1, ease: 'none' }, at)
-              .fromTo(el, { fill: '#7C3AED' }, { fill: '#C4B5FD', duration: 1, ease: 'none' }, at)
-              .fromTo(el, { y: -16 }, { y: 14, duration: 0.5, ease: 'sine.inOut' }, at)
-              .to(el, { y: 0, duration: 0.5, ease: 'sine.inOut' }, at + 0.5);
-          });
-          break;
 
-        case 'thermal':
-          // 热浪波幅增大 + 空气层暖紫径向渐变填充 + 外侧冷点渐隐
-          q(panel, '[data-wave]').forEach((el, i) => {
-            tl.from(el, { scaleY: 0.2, transformOrigin: 'center', duration: 0.8, ease: 'none' }, i * 0.1);
-          });
-          tl.from(panel.querySelector('[data-warm]'), { opacity: 0, duration: 1, ease: 'none' }, 0);
-          q(panel, '[data-cold]').forEach((el, i) => {
-            tl.from(el, { opacity: 0.85, scale: 1.4, transformOrigin: 'center', duration: 0.8, ease: 'none' }, i * 0.06);
-          });
-          break;
       }
 
       // 终态停一拍：图示搭完后按住约 20% 的滚动距离再放行，不让完成帧一闪而过

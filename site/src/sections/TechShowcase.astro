@@ -4,13 +4,18 @@ import TechPanel from './TechPanel.astro';
 
 const { lang = 'en' } = Astro.props;
 
-// cat 用中文类名，与 Categories.astro / Excel 建品模板一致，直接对接 /fabrics?cat=
+// 七项体系逐条对应英维尔吊牌实物（凉感 / 速干 / 防晒 / 科技防水 / 三防 / SORONA / 7A 抗菌）。
+// cat 用中文类名，与 Categories.astro / Excel 建品模板一致，直接对接 /fabrics?cat=；
+// cat 为 null 的几项在产品库里还没有对应类目（功能性面料现有 0 款），链接落到全部面料，
+// 不往空筛选里送客户。
 const panels = [
-  { id: 'dry', fnKey: 'fn.速干', descKey: 'tech.p1.desc', cat: 'T恤面料' },
-  { id: 'stretch', fnKey: 'fn.四面弹', descKey: 'tech.p2.desc', cat: '瑜伽面料' },
-  { id: 'uv', fnKey: 'fn.防晒', descKey: 'tech.p3.desc', cat: '防晒面料' },
-  { id: 'breathe', fnKey: 'fn.透气', descKey: 'tech.p4.desc', cat: '运动休闲套装面料' },
-  { id: 'thermal', fnKey: 'fn.保暖', descKey: 'tech.p5.desc', cat: '保暖套装面料' },
+  { id: 'cool', titleKey: 'tech.t1', descKey: 'tech.p1.desc', cat: '瑜伽面料' },
+  { id: 'dry', titleKey: 'tech.t2', descKey: 'tech.p2.desc', cat: 'T恤面料' },
+  { id: 'uv', titleKey: 'tech.t3', descKey: 'tech.p3.desc', cat: '防晒面料' },
+  { id: 'water', titleKey: 'tech.t4', descKey: 'tech.p4.desc', cat: null },
+  { id: 'triple', titleKey: 'tech.t5', descKey: 'tech.p5.desc', cat: null },
+  { id: 'sorona', titleKey: 'tech.t6', descKey: 'tech.p6.desc', cat: null },
+  { id: 'antibac', titleKey: 'tech.t7', descKey: 'tech.p7.desc', cat: null },
 ];
 ---
 
@@ -24,14 +29,14 @@ const panels = [
 
 <nav class="iw-techdots" aria-label={t(lang, 'techprev.kicker')}>
   {panels.map((p, i) => (
-    <a href={`#tech-${i + 1}`} data-tech-dot={i} aria-label={t(lang, p.fnKey)}>
+    <a href={`#tech-${i + 1}`} data-tech-dot={i} aria-label={t(lang, p.titleKey)}>
       <span></span>
     </a>
   ))}
 </nav>
 
 {panels.map((p, i) => (
-  <TechPanel lang={lang} id={p.id} index={i} flip={i % 2 === 1} fnKey={p.fnKey} descKey={p.descKey} cat={p.cat} />
+  <TechPanel lang={lang} id={p.id} index={i} flip={i % 2 === 1} titleKey={p.titleKey} descKey={p.descKey} cat={p.cat} />
 ))}
 
 <script>
