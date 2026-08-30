@@ -96,7 +96,7 @@ export class InkHero {
           // 只在还没点进去时预热。数据到得晚、用户已经进来了的话，这段必须
           // 整个跳过——否则它会在视频正播的时候 pause 回第 0 秒，画面直接定住
           // （Joe：点进来视频不动了）。play() 是异步的，settle 里要再查一次。
-          v.addEventListener('loadeddata', () => {
+          v.addEventListener('canplay', () => {
             if (this.entered) return;
             const pr = v.play();
             const settle = () => {
@@ -109,7 +109,7 @@ export class InkHero {
         }
       };
       if (this.tex) this.tex.addEventListener('canplaythrough', kick, { once: true });
-      this.preloadTimer = setTimeout(kick, 2000);
+      this.preloadTimer = setTimeout(kick, 1200);
     }
     this.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.coarse = matchMedia('(pointer: coarse)').matches;
@@ -276,7 +276,11 @@ export class InkHero {
     // 从虚化淡入。原先点击后是「泼墨铺满 + 墨形里露视频」，Joe 判它是墨团在溶解，
     // 整段撤掉——点击后不再产生任何墨（不 startWipe），玩墨阶段的墨迹原样保留。
     this.sweep = null; this.wipe = null;
-    this.playVideo(true); // 从第 0 秒起播（这次点击是用户手势，自动播放策略也拦不住）
+    // 玩墨层已定住，4K 字母视频（hero-letters.mp4）再解码就是纯浪费，而且它正好
+    // 跟四段墙视频抢同一批硬解资源——进入这一下的卡顿有它一份。停掉。
+    if (this.tex && this.tex.pause) { try { this.tex.pause(); } catch (e) {} }
+    // 预热已把四段停在第 0 秒，这里直接 play：不带 seek，起播那一下没有额外开销
+    this.playVideo(true);
     // 定住画面再虚化：canvas 每帧重画的话，blur 就得逐帧重算一遍，进入那一下必顿。
     // 定住后 GPU 只对一张静止位图做一次模糊，几乎零成本。
     this.frozen = true;
@@ -337,7 +341,10 @@ export class InkHero {
   playVideo(fromStart) {
     for (const v of this.videos) {
       if (!v.play) continue;
-      if (fromStart) { try { v.currentTime = 0; } catch (e) {} }
+      // 已经停在开头就别再 seek：currentTime=0 是一次真 seek，四段同时 seek 会让
+      // 解码管线全部重来，起播那一下就是一个明显的卡顿（Joe：卡一下才播）。
+      // 首屏预热已经把它们停在 0，正常路径下这里一次 seek 都不做。
+      if (fromStart && v.currentTime > 0.05) { try { v.currentTime = 0; } catch (e) {} }
       const pr = v.play();
       if (pr && pr.catch) pr.catch(() => {});
     }
