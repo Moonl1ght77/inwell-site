@@ -98,6 +98,7 @@ export class InkHero {
     // 停在中部），带着残留 scrollTop 进 arm 会把面板钉错文档位置——Joe iPhone
     // 实测顶部凭空多出一屏空白就是这么来的。
     (document.scrollingElement || document.documentElement).scrollTop = 0;
+    document.body.classList.add('ih-splash'); // 巨字首屏藏导航，arm 里撤
     this.ro = new ResizeObserver(() => this.resize());
     this.ro.observe(this.canvas);
     this.onMove = (e) => this.pointer(e);
@@ -127,6 +128,7 @@ export class InkHero {
     this.raf = requestAnimationFrame(() => this.frame());
   }
   destroy() {
+    document.body.classList.remove('ih-splash');
     cancelAnimationFrame(this.raf);
     [this.sweepTimer, this.enterTimer, this.floodTimer, this.coverTimer, this.dwellTimer, this.videoTimer, this.cleanTimer, this.preloadTimer].forEach(clearTimeout);
     clearInterval(this.loopTimer);
@@ -217,6 +219,7 @@ export class InkHero {
     this.o.style.boxShadow = 'none';
     if (this.hint) this.hint.style.opacity = '0';
     const arm = () => {
+      document.body.classList.remove('ih-splash'); // 进来了，导航从这里开始常驻
       // 提示文案换成"下滑"（进入前是"点击进入"），让位开始后由 scrollMode 淡掉。
       // 进入态压在视频墙上，灰字看不清——转白+投影，replay 时还原回灰
       if (this.hint) {
@@ -260,6 +263,7 @@ export class InkHero {
     if (!this.entered) return;
     this.scrollMode = false;
     document.documentElement.style.overflow = 'hidden';
+    document.body.classList.add('ih-splash'); // 退回巨字首屏，导航跟着收起
     (document.scrollingElement || document.documentElement).scrollTop = 0;
     this.o.style.transition = this.TRANS;
     [this.enterTimer, this.floodTimer, this.coverTimer, this.dwellTimer, this.videoTimer, this.cleanTimer].forEach(clearTimeout);

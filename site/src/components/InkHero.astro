@@ -90,6 +90,12 @@ const wall = [
      正文从跑道之后开始，交接时正文刚好顶到视口顶（1:1 上移）。 */
   .ih-root { position: relative; height: 100svh; }
 
+  /* 巨字首屏（还没点进去）不要导航，Joe 定：点进去之后才开始显示。
+     进入后（arm）就撤掉这个类，之后全站常驻——注意跟旧版 ih-open 不一样，
+     旧版一直藏到让位滚过半屏，首屏那一整段都没有导航入口。 */
+  body.ih-splash .iw-header { opacity: 0; pointer-events: none; }
+  .iw-header { transition: opacity .45s ease; }
+
 </style>
 
 <style>
