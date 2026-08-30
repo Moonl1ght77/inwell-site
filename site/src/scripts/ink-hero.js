@@ -93,9 +93,16 @@ export class InkHero {
           // 预热解码器：数据到了就悄悄起播再暂停回第 0 秒。四段视频在首屏期间
           // 就把首帧解出来，点击进入时才是"立刻有画面"——否则点下去要现解码，
           // 第一下必然发涩（Joe：hero 视频加载不够丝滑）。静音视频不受自动播放策略限制。
+          // 只在还没点进去时预热。数据到得晚、用户已经进来了的话，这段必须
+          // 整个跳过——否则它会在视频正播的时候 pause 回第 0 秒，画面直接定住
+          // （Joe：点进来视频不动了）。play() 是异步的，settle 里要再查一次。
           v.addEventListener('loadeddata', () => {
+            if (this.entered) return;
             const pr = v.play();
-            const settle = () => { try { v.pause(); v.currentTime = 0; } catch (e) {} };
+            const settle = () => {
+              if (this.entered) return;
+              try { v.pause(); v.currentTime = 0; } catch (e) {}
+            };
             if (pr && pr.then) pr.then(settle).catch(() => {});
             else settle();
           }, { once: true });
@@ -241,6 +248,8 @@ export class InkHero {
         this.hint.style.color = '#fff';
         this.hint.style.textShadow = '0 1px 14px rgba(8,4,18,.55)';
       }
+      // 兜底再起播一次：预热、缓冲等时序都可能让某一段还停着，play() 幂等
+      this.playVideo();
       window.dispatchEvent(new Event('iw:loaded'));
       this.o.style.transition = 'none';
       this.scrollMode = true;
