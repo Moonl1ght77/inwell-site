@@ -98,7 +98,6 @@ export class InkHero {
     // 停在中部），带着残留 scrollTop 进 arm 会把面板钉错文档位置——Joe iPhone
     // 实测顶部凭空多出一屏空白就是这么来的。
     (document.scrollingElement || document.documentElement).scrollTop = 0;
-    document.body.classList.add('ih-open'); // 面板/玩墨期间藏 header（CSS 在 InkHero.astro）
     this.ro = new ResizeObserver(() => this.resize());
     this.ro.observe(this.canvas);
     this.onMove = (e) => this.pointer(e);
@@ -128,7 +127,6 @@ export class InkHero {
     this.raf = requestAnimationFrame(() => this.frame());
   }
   destroy() {
-    document.body.classList.remove('ih-open');
     cancelAnimationFrame(this.raf);
     [this.sweepTimer, this.enterTimer, this.floodTimer, this.coverTimer, this.dwellTimer, this.videoTimer, this.cleanTimer, this.preloadTimer].forEach(clearTimeout);
     clearInterval(this.loopTimer);
@@ -262,7 +260,6 @@ export class InkHero {
     if (!this.entered) return;
     this.scrollMode = false;
     document.documentElement.style.overflow = 'hidden';
-    document.body.classList.add('ih-open');
     (document.scrollingElement || document.documentElement).scrollTop = 0;
     this.o.style.transition = this.TRANS;
     [this.enterTimer, this.floodTimer, this.coverTimer, this.dwellTimer, this.videoTimer, this.cleanTimer].forEach(clearTimeout);
@@ -552,8 +549,6 @@ export class InkHero {
       const sc = (document.scrollingElement || document.documentElement).scrollTop;
       const H = this.h || 800;
       if (this.hint) this.hint.style.opacity = sc < H * 0.06 ? '1' : '0';
-      // 让位行程过半才把 header 还回来（面板期间 margins 里不露导航文字）
-      document.body.classList.toggle('ih-open', sc < H * 0.5);
     }
     if (this.pts.length || this.dirty) this.render();
     this.raf = requestAnimationFrame(() => this.frame());
