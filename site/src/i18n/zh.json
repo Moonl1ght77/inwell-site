@@ -164,5 +164,6 @@
   "tech.p2.l3": "普通面料 40%",
   "tech.p4.l3": "渗入洇湿",
   "tech.p5.l3": "渗进纤维",
-  "tech.p7.l3": "洗涤次数"
+  "tech.p7.l3": "洗涤次数",
+  "detail.spec.backings": "可选底布"
 }

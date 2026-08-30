@@ -3,11 +3,12 @@ import { t } from '../i18n/t.js';
 
 const { lang = 'en' } = Astro.props;
 
+// 面料 99 / 分类 8 = 产品库实际数（2026-08-30 换真实数据后同步，别再手改成整数）
 // 认证 3 = OEKO-TEX STANDARD 100 + GRS 4.0 + Higg FEM（证书商家 2026-08-25 提供）；
 // 2023 = 建厂年份（商家口述）。原 24h 报价承诺商家未确认，已撤
 const stats = [
-  { count: 70, suffix: '+', labelKey: 'stats.fabrics' },
-  { count: 15, suffix: '', labelKey: 'stats.categories' },
+  { count: 99, suffix: '', labelKey: 'stats.fabrics' },
+  { count: 8, suffix: '', labelKey: 'stats.categories' },
   { count: 3, suffix: '', labelKey: 'stats.certs' },
   { count: 2023, suffix: '', labelKey: 'stats.reply' },
 ];

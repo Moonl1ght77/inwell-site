@@ -1,1678 +1,2745 @@
 [
   {
-    "handle": "iw-8021",
-    "nameEn": "AeroFlex Knit",
-    "nameZh": "轻弹针织",
-    "category": "瑜伽面料",
-    "composition": "80% Nylon 20% Spandex",
-    "gsm": 220,
-    "widthCm": 150,
-    "functions": [
-      "速干",
-      "四面弹"
-    ],
-    "applications": [
-      "Yoga",
-      "Leggings"
-    ],
-    "moq": "500m",
-    "images": [
-      "/img/products/iw-8021-1-640.webp"
-    ],
-    "descriptionEn": "A buttery-soft warp knit engineered for studio-to-street versatility.",
-    "imagesLarge": [
-      "/img/products/iw-8021-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-8022",
-    "nameEn": "HydroGlide Swim",
-    "nameZh": "劲塑泳感",
-    "category": "泳装面料",
-    "composition": "82% Nylon 18% Spandex",
-    "gsm": 200,
-    "widthCm": 150,
-    "functions": [
-      "四面弹",
-      "抗菌"
-    ],
-    "applications": [
-      "Swimwear",
-      "Competitive Swim"
-    ],
-    "moq": "300m",
-    "images": [
-      "/img/products/iw-8022-1-640.webp"
-    ],
-    "descriptionEn": "High-spandex circular knit built for chlorine-heavy pools and a second-skin fit.",
-    "imagesLarge": [
-      "/img/products/iw-8022-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-8023",
-    "nameEn": "SolarGuard Shield",
-    "nameZh": "御晒盾能",
-    "category": "防晒面料",
-    "composition": "90% Nylon 10% Spandex",
-    "gsm": 140,
-    "widthCm": 160,
-    "functions": [
-      "防晒",
-      "透气"
-    ],
-    "applications": [
-      "Sun Shirts",
-      "Outdoor"
-    ],
-    "moq": "800m",
-    "images": [
-      "/img/products/iw-8023-1-640.webp"
-    ],
-    "descriptionEn": "Lightweight UPF50+ weave that blocks harsh UV without trapping heat.",
-    "imagesLarge": [
-      "/img/products/iw-8023-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-8024",
-    "nameEn": "PureTouch Jersey",
-    "nameZh": "亲肤棉感",
-    "category": "T恤面料",
-    "composition": "95% Polyester 5% Spandex",
-    "gsm": 180,
-    "widthCm": 160,
-    "functions": [
-      "吸湿排汗",
-      "透气"
-    ],
-    "applications": [
-      "T-Shirts",
-      "Casual Wear"
-    ],
-    "moq": "1000m",
-    "images": [
-      "/img/products/iw-8024-1-640.webp"
-    ],
-    "descriptionEn": "Cotton-feel single jersey with a moisture-wicking finish for everyday tees.",
-    "imagesLarge": [
-      "/img/products/iw-8024-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-8025",
-    "nameEn": "FlexMotion Interlock",
-    "nameZh": "律动弹网",
+    "handle": "iw-1001",
+    "nameEn": "IceFlow Butterfly Mesh 1",
+    "nameZh": "冰凉蝴蝶孔1#",
     "category": "运动休闲套装面料",
-    "composition": "87% Polyester 13% Spandex",
-    "gsm": 240,
-    "widthCm": 150,
+    "composition": "Nylon 87% Spandex 13%",
+    "gsm": 160,
+    "gsmLabel": "160",
+    "widthCm": 160,
     "functions": [
       "四面弹",
-      "吸湿排汗"
+      "凉感",
+      "透气"
     ],
     "applications": [
-      "Tracksuits",
-      "Joggers"
+      "运动套装",
+      "训练服",
+      "休闲裤"
     ],
-    "moq": "600m",
+    "moq": "",
     "images": [
       "/img/products/iw-8025-1-640.webp"
     ],
-    "descriptionEn": "Brushed-back interlock that holds shape through squats and sprints alike.",
     "imagesLarge": [
       "/img/products/iw-8025-1-1600.webp"
-    ]
+    ],
+    "descriptionEn": "IceFlow Butterfly Mesh 1: 160 gsm, 160 cm usable width; Nylon 87% Spandex 13%. For tracksuits, training wear and casual pants.",
+    "backings": []
   },
   {
-    "handle": "iw-8026",
-    "nameEn": "ClassicPique Polo",
-    "nameZh": "商务网眼",
-    "category": "商务休闲polo系列",
-    "composition": "96% Cotton 4% Spandex",
-    "gsm": 200,
-    "widthCm": 150,
-    "functions": [
-      "吸湿排汗",
-      "抗菌"
-    ],
-    "applications": [
-      "Polo Shirts",
-      "Business Casual"
-    ],
-    "moq": "400m",
-    "images": [
-      "/img/products/iw-8026-1-640.webp"
-    ],
-    "descriptionEn": "Pique-textured stretch cotton that keeps a crisp collar through a full workday.",
-    "imagesLarge": [
-      "/img/products/iw-8026-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-8027",
-    "nameEn": "ThermaCore Fleece",
-    "nameZh": "暖芯绒里",
-    "category": "保暖套装面料",
-    "composition": "82% Polyester 18% Spandex",
-    "gsm": 280,
-    "widthCm": 155,
-    "functions": [
-      "保暖",
-      "透气"
-    ],
-    "applications": [
-      "Thermal Wear",
-      "Winter Sports"
-    ],
-    "moq": "500m",
-    "images": [
-      "/img/products/iw-8027-1-640.webp"
-    ],
-    "descriptionEn": "Brushed double-face fleece that traps warmth without adding bulk.",
-    "imagesLarge": [
-      "/img/products/iw-8027-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-8028",
-    "nameEn": "VividPrint Jersey",
-    "nameZh": "印彩针织",
-    "category": "印花系列",
-    "composition": "92% Polyester 8% Spandex",
-    "gsm": 160,
-    "widthCm": 150,
-    "functions": [
-      "凉感",
-      "速干"
-    ],
-    "applications": [
-      "Printed Activewear",
-      "Custom Prints"
-    ],
-    "moq": "300m",
-    "images": [
-      "/img/products/iw-8028-1-640.webp"
-    ],
-    "descriptionEn": "A cooling, ink-ready jersey base built to keep sublimation prints vivid.",
-    "imagesLarge": [
-      "/img/products/iw-8028-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9001",
-    "nameEn": "LunaSoft Jersey",
-    "nameZh": "云柔针织",
-    "category": "瑜伽面料",
-    "composition": "75% Nylon 25% Spandex",
-    "gsm": 180,
-    "widthCm": 150,
-    "functions": [
-      "速干",
-      "四面弹"
-    ],
-    "applications": [
-      "Yoga",
-      "Leggings"
-    ],
-    "moq": "300m",
-    "images": [
-      "/img/products/iw-9001-1-640.webp"
-    ],
-    "descriptionEn": "A four-way stretch knit with a second-skin hand feel, built for studio sessions and all-day wear.",
-    "imagesLarge": [
-      "/img/products/iw-9001-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9002",
-    "nameEn": "CoreMotion Rib",
-    "nameZh": "律动罗纹",
-    "category": "瑜伽面料",
-    "composition": "80% Nylon 20% Spandex",
-    "gsm": 210,
-    "widthCm": 160,
-    "functions": [
-      "四面弹",
-      "吸湿排汗",
-      "透气"
-    ],
-    "applications": [
-      "Yoga",
-      "Leggings"
-    ],
-    "moq": "500m",
-    "images": [
-      "/img/products/iw-9002-1-640.webp"
-    ],
-    "descriptionEn": "A four-way stretch knit with a second-skin hand feel, built for studio sessions and all-day wear.",
-    "imagesLarge": [
-      "/img/products/iw-9002-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9003",
-    "nameEn": "ZenStretch Knit",
-    "nameZh": "禅意弹力",
-    "category": "瑜伽面料",
-    "composition": "72% Nylon 28% Spandex",
-    "gsm": 240,
-    "widthCm": 152,
-    "functions": [
-      "吸湿排汗",
-      "透气"
-    ],
-    "applications": [
-      "Yoga",
-      "Leggings"
-    ],
-    "moq": "300m",
-    "images": [
-      "/img/products/iw-9003-1-640.webp"
-    ],
-    "descriptionEn": "A four-way stretch knit with a second-skin hand feel, built for studio sessions and all-day wear.",
-    "imagesLarge": [
-      "/img/products/iw-9003-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9004",
-    "nameEn": "AuraFlow Jersey",
-    "nameZh": "流光亲肤",
-    "category": "瑜伽面料",
-    "composition": "78% Polyester 22% Spandex",
-    "gsm": 190,
-    "widthCm": 165,
-    "functions": [
-      "透气",
-      "速干",
-      "四面弹"
-    ],
-    "applications": [
-      "Yoga",
-      "Leggings"
-    ],
-    "moq": "500m",
-    "images": [
-      "/img/products/iw-9004-1-640.webp"
-    ],
-    "descriptionEn": "A four-way stretch knit with a second-skin hand feel, built for studio sessions and all-day wear.",
-    "imagesLarge": [
-      "/img/products/iw-9004-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9005",
-    "nameEn": "VelaForm Knit",
-    "nameZh": "塑形微磨毛",
-    "category": "瑜伽面料",
-    "composition": "75% Nylon 25% Spandex",
-    "gsm": 220,
-    "widthCm": 155,
-    "functions": [
-      "速干",
-      "四面弹"
-    ],
-    "applications": [
-      "Yoga",
-      "Leggings"
-    ],
-    "moq": "300m",
-    "images": [
-      "/img/products/iw-9005-1-640.webp"
-    ],
-    "descriptionEn": "A four-way stretch knit with a second-skin hand feel, built for studio sessions and all-day wear.",
-    "imagesLarge": [
-      "/img/products/iw-9005-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9006",
-    "nameEn": "NudeFeel Interlock",
-    "nameZh": "裸感双面",
-    "category": "瑜伽面料",
-    "composition": "80% Nylon 20% Spandex",
-    "gsm": 250,
-    "widthCm": 150,
-    "functions": [
-      "四面弹",
-      "吸湿排汗",
-      "透气"
-    ],
-    "applications": [
-      "Yoga",
-      "Leggings"
-    ],
-    "moq": "500m",
-    "images": [
-      "/img/products/iw-9006-1-640.webp"
-    ],
-    "descriptionEn": "A four-way stretch knit with a second-skin hand feel, built for studio sessions and all-day wear.",
-    "imagesLarge": [
-      "/img/products/iw-9006-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9007",
-    "nameEn": "CloudRise Knit",
-    "nameZh": "云升针织",
-    "category": "瑜伽面料",
-    "composition": "72% Nylon 28% Spandex",
-    "gsm": 200,
-    "widthCm": 160,
-    "functions": [
-      "吸湿排汗",
-      "透气"
-    ],
-    "applications": [
-      "Yoga",
-      "Leggings"
-    ],
-    "moq": "300m",
-    "images": [
-      "/img/products/iw-9007-1-640.webp"
-    ],
-    "descriptionEn": "A four-way stretch knit with a second-skin hand feel, built for studio sessions and all-day wear.",
-    "imagesLarge": [
-      "/img/products/iw-9007-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9008",
-    "nameEn": "AquaSheen Tricot",
-    "nameZh": "水光经编",
-    "category": "泳装面料",
-    "composition": "82% Nylon 18% Spandex",
-    "gsm": 170,
-    "widthCm": 150,
-    "functions": [
-      "四面弹",
-      "速干"
-    ],
-    "applications": [
-      "Swimwear",
-      "Beachwear"
-    ],
-    "moq": "300m",
-    "images": [
-      "/img/products/iw-9008-1-640.webp"
-    ],
-    "descriptionEn": "A chlorine-resistant stretch tricot with a lustrous surface and excellent shape retention in and out of water.",
-    "imagesLarge": [
-      "/img/products/iw-9008-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9009",
-    "nameEn": "TideLine Lycra",
-    "nameZh": "潮线莱卡",
-    "category": "泳装面料",
-    "composition": "80% Nylon 20% Spandex",
-    "gsm": 185,
-    "widthCm": 160,
-    "functions": [
-      "速干",
-      "抗菌",
-      "四面弹"
-    ],
-    "applications": [
-      "Swimwear",
-      "Beachwear"
-    ],
-    "moq": "500m",
-    "images": [
-      "/img/products/iw-9009-1-640.webp"
-    ],
-    "descriptionEn": "A chlorine-resistant stretch tricot with a lustrous surface and excellent shape retention in and out of water.",
-    "imagesLarge": [
-      "/img/products/iw-9009-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9010",
-    "nameEn": "RoyalDive Knit",
-    "nameZh": "深潜蓝针织",
-    "category": "泳装面料",
-    "composition": "85% Polyester 15% Spandex",
-    "gsm": 200,
-    "widthCm": 152,
-    "functions": [
-      "抗菌",
-      "四面弹"
-    ],
-    "applications": [
-      "Swimwear",
-      "Beachwear"
-    ],
-    "moq": "300m",
-    "images": [
-      "/img/products/iw-9010-1-640.webp"
-    ],
-    "descriptionEn": "A chlorine-resistant stretch tricot with a lustrous surface and excellent shape retention in and out of water.",
-    "imagesLarge": [
-      "/img/products/iw-9010-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9011",
-    "nameEn": "LagoonSilk Tricot",
-    "nameZh": "泻湖缎光",
-    "category": "泳装面料",
-    "composition": "82% Nylon 18% Spandex",
-    "gsm": 175,
-    "widthCm": 165,
-    "functions": [
-      "四面弹",
-      "速干",
-      "抗菌"
-    ],
-    "applications": [
-      "Swimwear",
-      "Beachwear"
-    ],
-    "moq": "500m",
-    "images": [
-      "/img/products/iw-9011-1-640.webp"
-    ],
-    "descriptionEn": "A chlorine-resistant stretch tricot with a lustrous surface and excellent shape retention in and out of water.",
-    "imagesLarge": [
-      "/img/products/iw-9011-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9012",
-    "nameEn": "CoralGlow Swim",
-    "nameZh": "珊瑚光感",
-    "category": "泳装面料",
-    "composition": "80% Nylon 20% Spandex",
-    "gsm": 190,
-    "widthCm": 155,
-    "functions": [
-      "速干",
-      "抗菌"
-    ],
-    "applications": [
-      "Swimwear",
-      "Beachwear"
-    ],
-    "moq": "300m",
-    "images": [
-      "/img/products/iw-9012-1-640.webp"
-    ],
-    "descriptionEn": "A chlorine-resistant stretch tricot with a lustrous surface and excellent shape retention in and out of water.",
-    "imagesLarge": [
-      "/img/products/iw-9012-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9013",
-    "nameEn": "PearlSwim Satin",
-    "nameZh": "珍珠泳缎",
-    "category": "泳装面料",
-    "composition": "85% Polyester 15% Spandex",
-    "gsm": 205,
-    "widthCm": 150,
-    "functions": [
-      "抗菌",
-      "四面弹",
-      "速干"
-    ],
-    "applications": [
-      "Swimwear",
-      "Beachwear"
-    ],
-    "moq": "500m",
-    "images": [
-      "/img/products/iw-9013-1-640.webp"
-    ],
-    "descriptionEn": "A chlorine-resistant stretch tricot with a lustrous surface and excellent shape retention in and out of water.",
-    "imagesLarge": [
-      "/img/products/iw-9013-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9014",
-    "nameEn": "MarineFlex Knit",
-    "nameZh": "海洋弹力",
-    "category": "泳装面料",
-    "composition": "82% Nylon 18% Spandex",
-    "gsm": 180,
-    "widthCm": 160,
-    "functions": [
-      "四面弹",
-      "速干"
-    ],
-    "applications": [
-      "Swimwear",
-      "Beachwear"
-    ],
-    "moq": "300m",
-    "images": [
-      "/img/products/iw-9014-1-640.webp"
-    ],
-    "descriptionEn": "A chlorine-resistant stretch tricot with a lustrous surface and excellent shape retention in and out of water.",
-    "imagesLarge": [
-      "/img/products/iw-9014-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9015",
-    "nameEn": "SurfStream Lycra",
-    "nameZh": "浪流莱卡",
-    "category": "泳装面料",
-    "composition": "80% Nylon 20% Spandex",
-    "gsm": 195,
-    "widthCm": 152,
-    "functions": [
-      "速干",
-      "抗菌",
-      "四面弹"
-    ],
-    "applications": [
-      "Swimwear",
-      "Beachwear"
-    ],
-    "moq": "500m",
-    "images": [
-      "/img/products/iw-9015-1-640.webp"
-    ],
-    "descriptionEn": "A chlorine-resistant stretch tricot with a lustrous surface and excellent shape retention in and out of water.",
-    "imagesLarge": [
-      "/img/products/iw-9015-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9016",
-    "nameEn": "ShadeMesh Air",
-    "nameZh": "遮阳网眼",
-    "category": "防晒面料",
-    "composition": "88% Nylon 12% Spandex",
-    "gsm": 120,
-    "widthCm": 150,
-    "functions": [
-      "防晒",
-      "透气"
-    ],
-    "applications": [
-      "Sun-protective wear",
-      "Outdoor"
-    ],
-    "moq": "300m",
-    "images": [
-      "/img/products/iw-9016-1-640.webp"
-    ],
-    "descriptionEn": "A high-density lightweight weave rated for UV protection while staying cool and breathable in full sun.",
-    "imagesLarge": [
-      "/img/products/iw-9016-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9017",
-    "nameEn": "PureShield Weave",
-    "nameZh": "纯净盾织",
-    "category": "防晒面料",
-    "composition": "90% Nylon 10% Spandex",
-    "gsm": 135,
-    "widthCm": 160,
-    "functions": [
-      "透气",
-      "凉感",
-      "速干"
-    ],
-    "applications": [
-      "Sun-protective wear",
-      "Outdoor"
-    ],
-    "moq": "500m",
-    "images": [
-      "/img/products/iw-9017-1-640.webp"
-    ],
-    "descriptionEn": "A high-density lightweight weave rated for UV protection while staying cool and breathable in full sun.",
-    "imagesLarge": [
-      "/img/products/iw-9017-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9018",
-    "nameEn": "SilkVeil Guard",
-    "nameZh": "丝幕防护",
-    "category": "防晒面料",
-    "composition": "92% Polyester 8% Spandex",
-    "gsm": 155,
-    "widthCm": 152,
-    "functions": [
-      "凉感",
-      "速干"
-    ],
-    "applications": [
-      "Sun-protective wear",
-      "Outdoor"
-    ],
-    "moq": "300m",
-    "images": [
-      "/img/products/iw-9018-1-640.webp"
-    ],
-    "descriptionEn": "A high-density lightweight weave rated for UV protection while staying cool and breathable in full sun.",
-    "imagesLarge": [
-      "/img/products/iw-9018-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9019",
-    "nameEn": "NightMesh Guard",
-    "nameZh": "墨网防护",
-    "category": "防晒面料",
-    "composition": "88% Nylon 12% Spandex",
-    "gsm": 125,
-    "widthCm": 165,
-    "functions": [
-      "速干",
-      "防晒",
-      "透气"
-    ],
-    "applications": [
-      "Sun-protective wear",
-      "Outdoor"
-    ],
-    "moq": "500m",
-    "images": [
-      "/img/products/iw-9019-1-640.webp"
-    ],
-    "descriptionEn": "A high-density lightweight weave rated for UV protection while staying cool and breathable in full sun.",
-    "imagesLarge": [
-      "/img/products/iw-9019-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9020",
-    "nameEn": "OpenAir Mesh",
-    "nameZh": "透氧大网眼",
-    "category": "防晒面料",
-    "composition": "90% Nylon 10% Spandex",
-    "gsm": 140,
-    "widthCm": 155,
-    "functions": [
-      "防晒",
-      "透气"
-    ],
-    "applications": [
-      "Sun-protective wear",
-      "Outdoor"
-    ],
-    "moq": "300m",
-    "images": [
-      "/img/products/iw-9020-1-640.webp"
-    ],
-    "descriptionEn": "A high-density lightweight weave rated for UV protection while staying cool and breathable in full sun.",
-    "imagesLarge": [
-      "/img/products/iw-9020-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9021",
-    "nameEn": "AquaBreeze Voile",
-    "nameZh": "水漾轻纱",
-    "category": "防晒面料",
-    "composition": "92% Polyester 8% Spandex",
-    "gsm": 160,
-    "widthCm": 150,
-    "functions": [
-      "透气",
-      "凉感",
-      "速干"
-    ],
-    "applications": [
-      "Sun-protective wear",
-      "Outdoor"
-    ],
-    "moq": "500m",
-    "images": [
-      "/img/products/iw-9021-1-640.webp"
-    ],
-    "descriptionEn": "A high-density lightweight weave rated for UV protection while staying cool and breathable in full sun.",
-    "imagesLarge": [
-      "/img/products/iw-9021-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9022",
-    "nameEn": "CrinkleShield Cloth",
-    "nameZh": "细褶防晒布",
-    "category": "防晒面料",
-    "composition": "88% Nylon 12% Spandex",
-    "gsm": 130,
-    "widthCm": 160,
-    "functions": [
-      "凉感",
-      "速干"
-    ],
-    "applications": [
-      "Sun-protective wear",
-      "Outdoor"
-    ],
-    "moq": "300m",
-    "images": [
-      "/img/products/iw-9022-1-640.webp"
-    ],
-    "descriptionEn": "A high-density lightweight weave rated for UV protection while staying cool and breathable in full sun.",
-    "imagesLarge": [
-      "/img/products/iw-9022-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9023",
-    "nameEn": "CrimsonSoft Knit",
-    "nameZh": "绯红软针织",
-    "category": "T恤面料",
-    "composition": "100% Polyester",
-    "gsm": 140,
-    "widthCm": 150,
-    "functions": [
-      "吸湿排汗",
-      "透气"
-    ],
-    "applications": [
-      "T-shirts",
-      "Casual tops"
-    ],
-    "moq": "300m",
-    "images": [
-      "/img/products/iw-9023-1-640.webp"
-    ],
-    "descriptionEn": "A soft-hand jersey that wicks fast and holds its shape wash after wash — the workhorse of everyday tops.",
-    "imagesLarge": [
-      "/img/products/iw-9023-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9024",
-    "nameEn": "SunbeamJersey",
-    "nameZh": "晨光平纹",
-    "category": "T恤面料",
-    "composition": "95% Polyester 5% Spandex",
-    "gsm": 160,
-    "widthCm": 160,
-    "functions": [
-      "透气",
-      "速干",
-      "抗菌"
-    ],
-    "applications": [
-      "T-shirts",
-      "Casual tops"
-    ],
-    "moq": "500m",
-    "images": [
-      "/img/products/iw-9024-1-640.webp"
-    ],
-    "descriptionEn": "A soft-hand jersey that wicks fast and holds its shape wash after wash — the workhorse of everyday tops.",
-    "imagesLarge": [
-      "/img/products/iw-9024-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9025",
-    "nameEn": "MicroDot Jersey",
-    "nameZh": "微孔平纹",
-    "category": "T恤面料",
-    "composition": "92% Polyester 8% Spandex",
-    "gsm": 185,
-    "widthCm": 152,
-    "functions": [
-      "速干",
-      "抗菌"
-    ],
-    "applications": [
-      "T-shirts",
-      "Casual tops"
-    ],
-    "moq": "300m",
-    "images": [
-      "/img/products/iw-9025-1-640.webp"
-    ],
-    "descriptionEn": "A soft-hand jersey that wicks fast and holds its shape wash after wash — the workhorse of everyday tops.",
-    "imagesLarge": [
-      "/img/products/iw-9025-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9026",
-    "nameEn": "DrapePore Knit",
-    "nameZh": "垂感透孔",
-    "category": "T恤面料",
-    "composition": "60% Cotton 40% Polyester",
-    "gsm": 145,
-    "widthCm": 165,
-    "functions": [
-      "抗菌",
-      "凉感",
-      "吸湿排汗"
-    ],
-    "applications": [
-      "T-shirts",
-      "Casual tops"
-    ],
-    "moq": "500m",
-    "images": [
-      "/img/products/iw-9026-1-640.webp"
-    ],
-    "descriptionEn": "A soft-hand jersey that wicks fast and holds its shape wash after wash — the workhorse of everyday tops.",
-    "imagesLarge": [
-      "/img/products/iw-9026-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9027",
-    "nameEn": "SageTouch Knit",
-    "nameZh": "鼠尾草亲肤",
-    "category": "T恤面料",
-    "composition": "100% Polyester",
-    "gsm": 170,
-    "widthCm": 155,
-    "functions": [
-      "凉感",
-      "吸湿排汗"
-    ],
-    "applications": [
-      "T-shirts",
-      "Casual tops"
-    ],
-    "moq": "300m",
-    "images": [
-      "/img/products/iw-9027-1-640.webp"
-    ],
-    "descriptionEn": "A soft-hand jersey that wicks fast and holds its shape wash after wash — the workhorse of everyday tops.",
-    "imagesLarge": [
-      "/img/products/iw-9027-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9028",
-    "nameEn": "InkWash Cotton-Feel",
-    "nameZh": "墨染棉感",
-    "category": "T恤面料",
-    "composition": "95% Polyester 5% Spandex",
-    "gsm": 190,
-    "widthCm": 150,
-    "functions": [
-      "吸湿排汗",
-      "透气",
-      "速干"
-    ],
-    "applications": [
-      "T-shirts",
-      "Casual tops"
-    ],
-    "moq": "500m",
-    "images": [
-      "/img/products/iw-9028-1-640.webp"
-    ],
-    "descriptionEn": "A soft-hand jersey that wicks fast and holds its shape wash after wash — the workhorse of everyday tops.",
-    "imagesLarge": [
-      "/img/products/iw-9028-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9029",
-    "nameEn": "TerraJersey",
-    "nameZh": "陶土平纹",
-    "category": "T恤面料",
-    "composition": "92% Polyester 8% Spandex",
-    "gsm": 155,
-    "widthCm": 160,
-    "functions": [
-      "透气",
-      "速干"
-    ],
-    "applications": [
-      "T-shirts",
-      "Casual tops"
-    ],
-    "moq": "300m",
-    "images": [
-      "/img/products/iw-9029-1-640.webp"
-    ],
-    "descriptionEn": "A soft-hand jersey that wicks fast and holds its shape wash after wash — the workhorse of everyday tops.",
-    "imagesLarge": [
-      "/img/products/iw-9029-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9030",
-    "nameEn": "HeatherMarl Knit",
-    "nameZh": "麻灰混纺",
-    "category": "T恤面料",
-    "composition": "60% Cotton 40% Polyester",
-    "gsm": 175,
-    "widthCm": 152,
-    "functions": [
-      "速干",
-      "抗菌",
-      "凉感"
-    ],
-    "applications": [
-      "T-shirts",
-      "Casual tops"
-    ],
-    "moq": "500m",
-    "images": [
-      "/img/products/iw-9030-1-640.webp"
-    ],
-    "descriptionEn": "A soft-hand jersey that wicks fast and holds its shape wash after wash — the workhorse of everyday tops.",
-    "imagesLarge": [
-      "/img/products/iw-9030-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9031",
-    "nameEn": "StoneMelange Jersey",
-    "nameZh": "石纹混色",
-    "category": "T恤面料",
-    "composition": "100% Polyester",
-    "gsm": 200,
-    "widthCm": 165,
-    "functions": [
-      "抗菌",
-      "凉感"
-    ],
-    "applications": [
-      "T-shirts",
-      "Casual tops"
-    ],
-    "moq": "300m",
-    "images": [
-      "/img/products/iw-9031-1-640.webp"
-    ],
-    "descriptionEn": "A soft-hand jersey that wicks fast and holds its shape wash after wash — the workhorse of everyday tops.",
-    "imagesLarge": [
-      "/img/products/iw-9031-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9032",
-    "nameEn": "CarbonMesh Interlock",
-    "nameZh": "碳网双面",
+    "handle": "iw-1002",
+    "nameEn": "IceFlow Butterfly Mesh 2",
+    "nameZh": "冰凉蝴蝶孔2#",
     "category": "运动休闲套装面料",
-    "composition": "87% Polyester 13% Spandex",
-    "gsm": 220,
-    "widthCm": 150,
+    "composition": "Nylon 88% Spandex 12%",
+    "gsm": 170,
+    "gsmLabel": "170",
+    "widthCm": 160,
     "functions": [
       "四面弹",
-      "吸湿排汗"
+      "凉感",
+      "透气"
     ],
     "applications": [
-      "Tracksuits",
-      "Athleisure sets"
+      "运动套装",
+      "训练服",
+      "休闲裤"
     ],
-    "moq": "300m",
+    "moq": "",
     "images": [
       "/img/products/iw-9032-1-640.webp"
     ],
-    "descriptionEn": "A structured interlock with clean recovery and a matte technical face, made for co-ord sets that keep their line.",
     "imagesLarge": [
       "/img/products/iw-9032-1-1600.webp"
-    ]
+    ],
+    "descriptionEn": "IceFlow Butterfly Mesh 2: 170 gsm, 160 cm usable width; Nylon 88% Spandex 12%. For tracksuits, training wear and casual pants.",
+    "backings": []
   },
   {
-    "handle": "iw-9033",
-    "nameEn": "VarsityMesh Knit",
-    "nameZh": "学院网眼",
+    "handle": "iw-1003",
+    "nameEn": "IceFlow Butterfly Mesh 3",
+    "nameZh": "冰凉蝴蝶孔3#",
     "category": "运动休闲套装面料",
-    "composition": "90% Polyester 10% Spandex",
-    "gsm": 250,
+    "composition": "Nylon 88% Spandex 12%",
+    "gsm": 160,
+    "gsmLabel": "160",
     "widthCm": 160,
     "functions": [
-      "吸湿排汗",
-      "透气",
-      "速干"
+      "四面弹",
+      "凉感",
+      "透气"
     ],
     "applications": [
-      "Tracksuits",
-      "Athleisure sets"
+      "运动套装",
+      "训练服",
+      "休闲裤"
     ],
-    "moq": "500m",
+    "moq": "",
     "images": [
       "/img/products/iw-9033-1-640.webp"
     ],
-    "descriptionEn": "A structured interlock with clean recovery and a matte technical face, made for co-ord sets that keep their line.",
     "imagesLarge": [
       "/img/products/iw-9033-1-1600.webp"
-    ]
+    ],
+    "descriptionEn": "IceFlow Butterfly Mesh 3: 160 gsm, 160 cm usable width; Nylon 88% Spandex 12%. For tracksuits, training wear and casual pants.",
+    "backings": []
   },
   {
-    "handle": "iw-9034",
-    "nameEn": "NavyDrape Ponte",
-    "nameZh": "藏青庞蒂",
+    "handle": "iw-1004",
+    "nameEn": "Corn Mesh",
+    "nameZh": "玉米网",
     "category": "运动休闲套装面料",
-    "composition": "85% Nylon 15% Spandex",
-    "gsm": 280,
-    "widthCm": 152,
+    "composition": "Nylon 92% Spandex 8%",
+    "gsm": 150,
+    "gsmLabel": "150",
+    "widthCm": 170,
     "functions": [
-      "透气",
-      "速干"
+      "四面弹",
+      "透气"
     ],
     "applications": [
-      "Tracksuits",
-      "Athleisure sets"
+      "运动套装",
+      "训练服",
+      "休闲裤"
     ],
-    "moq": "300m",
+    "moq": "",
     "images": [
       "/img/products/iw-9034-1-640.webp"
     ],
-    "descriptionEn": "A structured interlock with clean recovery and a matte technical face, made for co-ord sets that keep their line.",
     "imagesLarge": [
       "/img/products/iw-9034-1-1600.webp"
-    ]
+    ],
+    "descriptionEn": "Corn Mesh: 150 gsm, 170 cm usable width; Nylon 92% Spandex 8%. For tracksuits, training wear and casual pants.",
+    "backings": []
   },
   {
-    "handle": "iw-9035",
-    "nameEn": "OliveTech Knit",
-    "nameZh": "橄榄机能",
+    "handle": "iw-1005",
+    "nameEn": "Nano Mesh",
+    "nameZh": "9933纳米孔",
     "category": "运动休闲套装面料",
-    "composition": "87% Polyester 13% Spandex",
-    "gsm": 230,
-    "widthCm": 165,
+    "composition": "Nylon 92% Spandex 8%",
+    "gsm": 160,
+    "gsmLabel": "160",
+    "widthCm": 168,
     "functions": [
-      "速干",
       "四面弹",
-      "吸湿排汗"
+      "透气"
     ],
     "applications": [
-      "Tracksuits",
-      "Athleisure sets"
+      "运动套装",
+      "训练服",
+      "休闲裤"
     ],
-    "moq": "500m",
+    "moq": "",
     "images": [
       "/img/products/iw-9035-1-640.webp"
     ],
-    "descriptionEn": "A structured interlock with clean recovery and a matte technical face, made for co-ord sets that keep their line.",
     "imagesLarge": [
       "/img/products/iw-9035-1-1600.webp"
-    ]
+    ],
+    "descriptionEn": "Nano Mesh: 160 gsm, 168 cm usable width; Nylon 92% Spandex 8%. For tracksuits, training wear and casual pants.",
+    "backings": []
   },
   {
-    "handle": "iw-9036",
-    "nameEn": "GreyMatter Mesh",
-    "nameZh": "灰质网布",
-    "category": "运动休闲套装面料",
-    "composition": "90% Polyester 10% Spandex",
-    "gsm": 260,
-    "widthCm": 155,
+    "handle": "iw-1006",
+    "nameEn": "Active Piqué",
+    "nameZh": "动感珠地",
+    "category": "商务休闲polo系列",
+    "composition": "Nylon 87% Spandex 13%",
+    "gsm": 165,
+    "gsmLabel": "165",
+    "widthCm": 160,
     "functions": [
-      "四面弹",
-      "吸湿排汗"
+      "四面弹"
     ],
     "applications": [
-      "Tracksuits",
-      "Athleisure sets"
+      "Polo衫",
+      "商务休闲上衣"
     ],
-    "moq": "300m",
+    "moq": "",
+    "images": [
+      "/img/products/iw-8026-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-8026-1-1600.webp"
+    ],
+    "descriptionEn": "Active Piqué: 165 gsm, 160 cm usable width; Nylon 87% Spandex 13%. For polo shirts and business-casual tops.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1007",
+    "nameEn": "Step Stripe 1",
+    "nameZh": "步步高1#",
+    "category": "运动休闲套装面料",
+    "composition": "Nylon 81% Spandex 19%",
+    "gsm": 160,
+    "gsmLabel": "160",
+    "widthCm": 160,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "运动套装",
+      "训练服",
+      "休闲裤"
+    ],
+    "moq": "",
     "images": [
       "/img/products/iw-9036-1-640.webp"
     ],
-    "descriptionEn": "A structured interlock with clean recovery and a matte technical face, made for co-ord sets that keep their line.",
     "imagesLarge": [
       "/img/products/iw-9036-1-1600.webp"
-    ]
+    ],
+    "descriptionEn": "Step Stripe 1: 160 gsm, 160 cm usable width; Nylon 81% Spandex 19%. For tracksuits, training wear and casual pants.",
+    "backings": []
   },
   {
-    "handle": "iw-9037",
-    "nameEn": "JacquardMotion Knit",
-    "nameZh": "提花律动",
+    "handle": "iw-1008",
+    "nameEn": "Step Stripe 2",
+    "nameZh": "步步高2#",
     "category": "运动休闲套装面料",
-    "composition": "85% Nylon 15% Spandex",
-    "gsm": 290,
-    "widthCm": 150,
+    "composition": "Nylon 83% Spandex 17%",
+    "gsm": 165,
+    "gsmLabel": "165",
+    "widthCm": 160,
     "functions": [
-      "吸湿排汗",
-      "透气",
-      "速干"
+      "四面弹"
     ],
     "applications": [
-      "Tracksuits",
-      "Athleisure sets"
+      "运动套装",
+      "训练服",
+      "休闲裤"
     ],
-    "moq": "500m",
+    "moq": "",
     "images": [
       "/img/products/iw-9037-1-640.webp"
     ],
-    "descriptionEn": "A structured interlock with clean recovery and a matte technical face, made for co-ord sets that keep their line.",
     "imagesLarge": [
       "/img/products/iw-9037-1-1600.webp"
-    ]
+    ],
+    "descriptionEn": "Step Stripe 2: 165 gsm, 160 cm usable width; Nylon 83% Spandex 17%. For tracksuits, training wear and casual pants.",
+    "backings": []
   },
   {
-    "handle": "iw-9038",
-    "nameEn": "CharcoalEye Knit",
-    "nameZh": "炭点双珠地",
-    "category": "运动休闲套装面料",
-    "composition": "87% Polyester 13% Spandex",
-    "gsm": 240,
+    "handle": "iw-1009",
+    "nameEn": "Track Stripe",
+    "nameZh": "跑道条",
+    "category": "瑜伽面料",
+    "composition": "Nylon 79% Spandex 21%",
+    "gsm": 160,
+    "gsmLabel": "160",
     "widthCm": 160,
     "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "瑜伽裤",
+      "紧身衣",
+      "运动内衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-8021-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-8021-1-1600.webp"
+    ],
+    "descriptionEn": "Track Stripe: 160 gsm, 160 cm usable width; Nylon 79% Spandex 21%. For yoga leggings, base layers and sports bras.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1010",
+    "nameEn": "Fine Check",
+    "nameZh": "精致格",
+    "category": "瑜伽面料",
+    "composition": "Nylon 79% Spandex 21%",
+    "gsm": 165,
+    "gsmLabel": "165",
+    "widthCm": 160,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "瑜伽裤",
+      "紧身衣",
+      "运动内衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9001-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9001-1-1600.webp"
+    ],
+    "descriptionEn": "Fine Check: 165 gsm, 160 cm usable width; Nylon 79% Spandex 21%. For yoga leggings, base layers and sports bras.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1011",
+    "nameEn": "Nylon Double Warp Plain 1",
+    "nameZh": "锦纶双经平1",
+    "category": "瑜伽面料",
+    "composition": "Nylon 80% Spandex 20%",
+    "gsm": 150,
+    "gsmLabel": "150",
+    "widthCm": 160,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "瑜伽裤",
+      "紧身衣",
+      "运动内衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9002-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9002-1-1600.webp"
+    ],
+    "descriptionEn": "Nylon Double Warp Plain 1: 150 gsm, 160 cm usable width; Nylon 80% Spandex 20%. For yoga leggings, base layers and sports bras.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1012",
+    "nameEn": "Fine Warp Stripe 2",
+    "nameZh": "单经细条2",
+    "category": "瑜伽面料",
+    "composition": "Nylon 80% Spandex 20%",
+    "gsm": 160,
+    "gsmLabel": "160",
+    "widthCm": 160,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "瑜伽裤",
+      "紧身衣",
+      "运动内衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9003-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9003-1-1600.webp"
+    ],
+    "descriptionEn": "Fine Warp Stripe 2: 160 gsm, 160 cm usable width; Nylon 80% Spandex 20%. For yoga leggings, base layers and sports bras.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1013",
+    "nameEn": "BareFeel Nylon Double-Face",
+    "nameZh": "裸感锦双面",
+    "category": "瑜伽面料",
+    "composition": "Nylon 75% Spandex 25%",
+    "gsm": 220,
+    "gsmLabel": "220",
+    "widthCm": 160,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "瑜伽裤",
+      "紧身衣",
+      "运动内衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9004-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9004-1-1600.webp"
+    ],
+    "descriptionEn": "BareFeel Nylon Double-Face: 220 gsm, 160 cm usable width; Nylon 75% Spandex 25%. For yoga leggings, base layers and sports bras.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1014",
+    "nameEn": "SkinTouch Nylon Double-Face",
+    "nameZh": "亲肤裸感锦双面",
+    "category": "瑜伽面料",
+    "composition": "Nylon 81% Spandex 19%",
+    "gsm": 190,
+    "gsmLabel": "190",
+    "widthCm": 160,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "瑜伽裤",
+      "紧身衣",
+      "运动内衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9005-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9005-1-1600.webp"
+    ],
+    "descriptionEn": "SkinTouch Nylon Double-Face: 190 gsm, 160 cm usable width; Nylon 81% Spandex 19%. For yoga leggings, base layers and sports bras.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1015",
+    "nameEn": "BareFeel Double-Face Brushed",
+    "nameZh": "裸感锦双面-单磨毛",
+    "category": "瑜伽面料",
+    "composition": "Nylon 75% Spandex 25%",
+    "gsm": 220,
+    "gsmLabel": "220",
+    "widthCm": 160,
+    "functions": [
+      "四面弹",
+      "保暖"
+    ],
+    "applications": [
+      "瑜伽裤",
+      "紧身衣",
+      "运动内衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9006-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9006-1-1600.webp"
+    ],
+    "descriptionEn": "BareFeel Double-Face Brushed: 220 gsm, 160 cm usable width; Nylon 75% Spandex 25%. For yoga leggings, base layers and sports bras.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1016",
+    "nameEn": "BareFeel Double-Face Double-Brushed",
+    "nameZh": "裸感锦双面-双磨毛",
+    "category": "瑜伽面料",
+    "composition": "Nylon 75% Spandex 25%",
+    "gsm": 220,
+    "gsmLabel": "220",
+    "widthCm": 160,
+    "functions": [
+      "四面弹",
+      "保暖"
+    ],
+    "applications": [
+      "瑜伽裤",
+      "紧身衣",
+      "运动内衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9007-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9007-1-1600.webp"
+    ],
+    "descriptionEn": "BareFeel Double-Face Double-Brushed: 220 gsm, 160 cm usable width; Nylon 75% Spandex 25%. For yoga leggings, base layers and sports bras.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1017",
+    "nameEn": "Raw-Edge Wide Stripe",
+    "nameZh": "随意裁粗条",
+    "category": "瑜伽面料",
+    "composition": "Polyester 80% Spandex 20%",
+    "gsm": 160,
+    "gsmLabel": "160",
+    "widthCm": 160,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "瑜伽裤",
+      "紧身衣",
+      "运动内衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-8021-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-8021-1-1600.webp"
+    ],
+    "descriptionEn": "Raw-Edge Wide Stripe: 160 gsm, 160 cm usable width; Polyester 80% Spandex 20%. For yoga leggings, base layers and sports bras.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1018",
+    "nameEn": "Raw-Edge Fine Stripe",
+    "nameZh": "随意裁细条",
+    "category": "瑜伽面料",
+    "composition": "Polyester 78% Spandex 22%",
+    "gsm": 160,
+    "gsmLabel": "160",
+    "widthCm": 160,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "瑜伽裤",
+      "紧身衣",
+      "运动内衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9001-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9001-1-1600.webp"
+    ],
+    "descriptionEn": "Raw-Edge Fine Stripe: 160 gsm, 160 cm usable width; Polyester 78% Spandex 22%. For yoga leggings, base layers and sports bras.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1019",
+    "nameEn": "IceFlow Yarn 4",
+    "nameZh": "冰凉丝-4",
+    "category": "运动休闲套装面料",
+    "composition": "Nylon 87% Spandex 13%",
+    "gsm": 175,
+    "gsmLabel": "175",
+    "widthCm": 160,
+    "functions": [
+      "四面弹",
+      "凉感"
+    ],
+    "applications": [
+      "运动套装",
+      "训练服",
+      "休闲裤"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9038-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9038-1-1600.webp"
+    ],
+    "descriptionEn": "IceFlow Yarn 4: 175 gsm, 160 cm usable width; Nylon 87% Spandex 13%. For tracksuits, training wear and casual pants.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1020",
+    "nameEn": "Ultralight Swim Knit 1",
+    "nameZh": "N超薄泳布01#",
+    "category": "泳装面料",
+    "composition": "Nylon 86% Spandex 14%",
+    "gsm": 120,
+    "gsmLabel": "120",
+    "widthCm": 160,
+    "functions": [
+      "四面弹",
+      "速干"
+    ],
+    "applications": [
+      "泳装",
+      "冲浪衣",
+      "速干沙滩裤"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-8022-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-8022-1-1600.webp"
+    ],
+    "descriptionEn": "Ultralight Swim Knit 1: 120 gsm, 160 cm usable width; Nylon 86% Spandex 14%. For swimwear, surf tops and quick-dry beach shorts.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1021",
+    "nameEn": "IceFlow Rib",
+    "nameZh": "冰凉罗纹",
+    "category": "瑜伽面料",
+    "composition": "Nylon 87% Spandex 13%",
+    "gsm": 170,
+    "gsmLabel": "170",
+    "widthCm": 160,
+    "functions": [
+      "四面弹",
+      "凉感"
+    ],
+    "applications": [
+      "瑜伽裤",
+      "紧身衣",
+      "运动内衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9002-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9002-1-1600.webp"
+    ],
+    "descriptionEn": "IceFlow Rib: 170 gsm, 160 cm usable width; Nylon 87% Spandex 13%. For yoga leggings, base layers and sports bras.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1022",
+    "nameEn": "Waffle Knit",
+    "nameZh": "华夫格",
+    "category": "瑜伽面料",
+    "composition": "Nylon 74% Spandex 26%",
+    "gsm": 195,
+    "gsmLabel": "195",
+    "widthCm": 160,
+    "functions": [
+      "四面弹",
+      "透气"
+    ],
+    "applications": [
+      "瑜伽裤",
+      "紧身衣",
+      "运动内衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9003-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9003-1-1600.webp"
+    ],
+    "descriptionEn": "Waffle Knit: 195 gsm, 160 cm usable width; Nylon 74% Spandex 26%. For yoga leggings, base layers and sports bras.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1023",
+    "nameEn": "Single Piqué",
+    "nameZh": "单珠地",
+    "category": "商务休闲polo系列",
+    "composition": "Nylon 84% Spandex 16%",
+    "gsm": 170,
+    "gsmLabel": "170",
+    "widthCm": 160,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "Polo衫",
+      "商务休闲上衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9041-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9041-1-1600.webp"
+    ],
+    "descriptionEn": "Single Piqué: 170 gsm, 160 cm usable width; Nylon 84% Spandex 16%. For polo shirts and business-casual tops.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1024",
+    "nameEn": "Raw-Edge Double-Face",
+    "nameZh": "随身裁（涤双面）",
+    "category": "运动休闲套装面料",
+    "composition": "Polyester 83% Spandex 17%",
+    "gsm": 230,
+    "gsmLabel": "230",
+    "widthCm": 160,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "运动套装",
+      "训练服",
+      "休闲裤"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9039-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9039-1-1600.webp"
+    ],
+    "descriptionEn": "Raw-Edge Double-Face: 230 gsm, 160 cm usable width; Polyester 83% Spandex 17%. For tracksuits, training wear and casual pants.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1025",
+    "nameEn": "Raw-Edge Knit 1",
+    "nameZh": "随身裁1#",
+    "category": "运动休闲套装面料",
+    "composition": "90%Polyester +10%Spandex",
+    "gsm": 170,
+    "gsmLabel": "170",
+    "widthCm": 165,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "运动套装",
+      "训练服",
+      "休闲裤"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9040-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9040-1-1600.webp"
+    ],
+    "descriptionEn": "Raw-Edge Knit 1: 170 gsm, 165 cm usable width; 90%Polyester +10%Spandex. For tracksuits, training wear and casual pants.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1026",
+    "nameEn": "Raw-Edge Knit 3",
+    "nameZh": "随身裁3#",
+    "category": "瑜伽面料",
+    "composition": "Polyester 75% Spandex 25%",
+    "gsm": 250,
+    "gsmLabel": "250",
+    "widthCm": 160,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "瑜伽裤",
+      "紧身衣",
+      "运动内衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9004-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9004-1-1600.webp"
+    ],
+    "descriptionEn": "Raw-Edge Knit 3: 250 gsm, 160 cm usable width; Polyester 75% Spandex 25%. For yoga leggings, base layers and sports bras.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1027",
+    "nameEn": "Raw-Edge Single-Brushed",
+    "nameZh": "随身裁单磨",
+    "category": "运动休闲套装面料",
+    "composition": "Polyester 83%+Spandex 17%",
+    "gsm": 230,
+    "gsmLabel": "230",
+    "widthCm": 160,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "运动套装",
+      "训练服",
+      "休闲裤"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-8025-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-8025-1-1600.webp"
+    ],
+    "descriptionEn": "Raw-Edge Single-Brushed: 230 gsm, 160 cm usable width; Polyester 83%+Spandex 17%. For tracksuits, training wear and casual pants.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1028",
+    "nameEn": "Raw-Edge Double-Brushed",
+    "nameZh": "随身裁双磨",
+    "category": "运动休闲套装面料",
+    "composition": "Polyester 83%+Spandex 17%",
+    "gsm": 230,
+    "gsmLabel": "230",
+    "widthCm": 160,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "运动套装",
+      "训练服",
+      "休闲裤"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9032-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9032-1-1600.webp"
+    ],
+    "descriptionEn": "Raw-Edge Double-Brushed: 230 gsm, 160 cm usable width; Polyester 83%+Spandex 17%. For tracksuits, training wear and casual pants.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1029",
+    "nameEn": "Step Stripe 3",
+    "nameZh": "步步高3#",
+    "category": "运动休闲套装面料",
+    "composition": "Polyester 82% Spandex 18%",
+    "gsm": 160,
+    "gsmLabel": "160",
+    "widthCm": 160,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "运动套装",
+      "训练服",
+      "休闲裤"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9033-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9033-1-1600.webp"
+    ],
+    "descriptionEn": "Step Stripe 3: 160 gsm, 160 cm usable width; Polyester 82% Spandex 18%. For tracksuits, training wear and casual pants.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1030",
+    "nameEn": "Step Stripe 4",
+    "nameZh": "步步高4#",
+    "category": "运动休闲套装面料",
+    "composition": "Polyester 81% Spandex 19%",
+    "gsm": 160,
+    "gsmLabel": "160",
+    "widthCm": 160,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "运动套装",
+      "训练服",
+      "休闲裤"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9034-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9034-1-1600.webp"
+    ],
+    "descriptionEn": "Step Stripe 4: 160 gsm, 160 cm usable width; Polyester 81% Spandex 19%. For tracksuits, training wear and casual pants.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1031",
+    "nameEn": "Poly Track Stripe",
+    "nameZh": "T跑道条",
+    "category": "瑜伽面料",
+    "composition": "Polyester 79% Spandex 21%",
+    "gsm": 160,
+    "gsmLabel": "160",
+    "widthCm": 160,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "瑜伽裤",
+      "紧身衣",
+      "运动内衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9005-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9005-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Track Stripe: 160 gsm, 160 cm usable width; Polyester 79% Spandex 21%. For yoga leggings, base layers and sports bras.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1032",
+    "nameEn": "Poly Fine Check",
+    "nameZh": "T精致格",
+    "category": "瑜伽面料",
+    "composition": "Polyester 79% Spandex 21%",
+    "gsm": 160,
+    "gsmLabel": "160",
+    "widthCm": 160,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "瑜伽裤",
+      "紧身衣",
+      "运动内衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9006-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9006-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Fine Check: 160 gsm, 160 cm usable width; Polyester 79% Spandex 21%. For yoga leggings, base layers and sports bras.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1033",
+    "nameEn": "Track Stripe 3",
+    "nameZh": "NT跑道条3#",
+    "category": "运动休闲套装面料",
+    "composition": "",
+    "gsm": 160,
+    "gsmLabel": "160",
+    "widthCm": 160,
+    "functions": [],
+    "applications": [
+      "运动套装",
+      "训练服",
+      "休闲裤"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9035-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9035-1-1600.webp"
+    ],
+    "descriptionEn": "Track Stripe 3: 160 gsm, 160 cm usable width. For tracksuits, training wear and casual pants.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1034",
+    "nameEn": "Fine Check 3",
+    "nameZh": "NT精致格3#",
+    "category": "运动休闲套装面料",
+    "composition": "",
+    "gsm": 160,
+    "gsmLabel": "160",
+    "widthCm": 160,
+    "functions": [],
+    "applications": [
+      "运动套装",
+      "训练服",
+      "休闲裤"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9036-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9036-1-1600.webp"
+    ],
+    "descriptionEn": "Fine Check 3: 160 gsm, 160 cm usable width. For tracksuits, training wear and casual pants.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1035",
+    "nameEn": "Glossy Swim Knit",
+    "nameZh": "N水光泳布",
+    "category": "泳装面料",
+    "composition": "Nylon 80% Spandex 20%",
+    "gsm": 165,
+    "gsmLabel": "165",
+    "widthCm": 215,
+    "functions": [
+      "四面弹",
+      "速干"
+    ],
+    "applications": [
+      "泳装",
+      "冲浪衣",
+      "速干沙滩裤"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9008-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9008-1-1600.webp"
+    ],
+    "descriptionEn": "Glossy Swim Knit: 165 gsm, 215 cm usable width; Nylon 80% Spandex 20%. For swimwear, surf tops and quick-dry beach shorts.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1036",
+    "nameEn": "Outdoor Crinkle",
+    "nameZh": "户外小皱",
+    "category": "运动系列",
+    "composition": "Nylon 86% Spandex 14%",
+    "gsm": 180,
+    "gsmLabel": "180",
+    "widthCm": 170,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "户外运动服",
+      "机能夹克"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-8025-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-8025-1-1600.webp"
+    ],
+    "descriptionEn": "Outdoor Crinkle: 180 gsm, 170 cm usable width; Nylon 86% Spandex 14%. For outdoor sportswear and technical jackets.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1037",
+    "nameEn": "Poly Ripple Jacquard",
+    "nameZh": "T宝利提花",
+    "category": "运动休闲套装面料",
+    "composition": "Polyester 81% Spandex 19%",
+    "gsm": 200,
+    "gsmLabel": "200",
+    "widthCm": 170,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "运动套装",
+      "训练服",
+      "休闲裤"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9037-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9037-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Ripple Jacquard: 200 gsm, 170 cm usable width; Polyester 81% Spandex 19%. For tracksuits, training wear and casual pants.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1038",
+    "nameEn": "Poly Pinwheel Jacquard",
+    "nameZh": "T风车提花",
+    "category": "运动休闲套装面料",
+    "composition": "Polyester 84% Spandex 16%",
+    "gsm": 150,
+    "gsmLabel": "150",
+    "widthCm": 165,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "运动套装",
+      "训练服",
+      "休闲裤"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9038-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9038-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Pinwheel Jacquard: 150 gsm, 165 cm usable width; Polyester 84% Spandex 16%. For tracksuits, training wear and casual pants.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1039",
+    "nameEn": "Poly Arrow Jacquard",
+    "nameZh": "T箭头提花",
+    "category": "运动休闲套装面料",
+    "composition": "Polyester 81% Spandex 19%",
+    "gsm": 200,
+    "gsmLabel": "200",
+    "widthCm": 165,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "运动套装",
+      "训练服",
+      "休闲裤"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9039-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9039-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Arrow Jacquard: 200 gsm, 165 cm usable width; Polyester 81% Spandex 19%. For tracksuits, training wear and casual pants.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1040",
+    "nameEn": "Poly Twill Knit",
+    "nameZh": "T斜纹布",
+    "category": "运动休闲套装面料",
+    "composition": "Polyester 81% Spandex 19%",
+    "gsm": 170,
+    "gsmLabel": "170",
+    "widthCm": 170,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "运动套装",
+      "训练服",
+      "休闲裤"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9040-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9040-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Twill Knit: 170 gsm, 170 cm usable width; Polyester 81% Spandex 19%. For tracksuits, training wear and casual pants.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1041",
+    "nameEn": "Poly Pinwheel Stripe",
+    "nameZh": "T风车条仔",
+    "category": "运动休闲套装面料",
+    "composition": "Polyester 89% Spandex 11%",
+    "gsm": 170,
+    "gsmLabel": "170",
+    "widthCm": 170,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "运动套装",
+      "训练服",
+      "休闲裤"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-8025-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-8025-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Pinwheel Stripe: 170 gsm, 170 cm usable width; Polyester 89% Spandex 11%. For tracksuits, training wear and casual pants.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1042",
+    "nameEn": "Poly Cotton-Feel Eyelet 4",
+    "nameZh": "T棉感提孔4#",
+    "category": "T恤面料",
+    "composition": "Polyester 100%",
+    "gsm": 140,
+    "gsmLabel": "140",
+    "widthCm": 160,
+    "functions": [
+      "透气",
+      "吸湿排汗"
+    ],
+    "applications": [
+      "T恤",
+      "休闲上衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-8024-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-8024-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Cotton-Feel Eyelet 4: 140 gsm, 160 cm usable width; Polyester 100%. For T-shirts and casual tops.",
+    "backings": []
+  },
+  {
+    "handle": "iw-1043",
+    "nameEn": "Poly Cotton-Feel Eyelet 5",
+    "nameZh": "T棉感提孔5#",
+    "category": "T恤面料",
+    "composition": "Polyester 100%",
+    "gsm": 140,
+    "gsmLabel": "140",
+    "widthCm": 160,
+    "functions": [
+      "透气",
+      "吸湿排汗"
+    ],
+    "applications": [
+      "T恤",
+      "休闲上衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9023-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9023-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Cotton-Feel Eyelet 5: 140 gsm, 160 cm usable width; Polyester 100%. For T-shirts and casual tops.",
+    "backings": []
+  },
+  {
+    "handle": "iw-2001",
+    "nameEn": "Poly Cotton-Feel Plain",
+    "nameZh": "T棉感平纹",
+    "category": "T恤面料",
+    "composition": "Polyester 100%",
+    "gsm": 140,
+    "gsmLabel": "140",
+    "widthCm": 160,
+    "functions": [
+      "吸湿排汗"
+    ],
+    "applications": [
+      "T恤",
+      "休闲上衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9024-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9024-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Cotton-Feel Plain: 140 gsm, 160 cm usable width; Polyester 100%. For T-shirts and casual tops.",
+    "backings": []
+  },
+  {
+    "handle": "iw-2002",
+    "nameEn": "Poly Cotton-Feel Eyelet 1",
+    "nameZh": "T棉感提孔1#",
+    "category": "T恤面料",
+    "composition": "Polyester 100%",
+    "gsm": 140,
+    "gsmLabel": "140",
+    "widthCm": 160,
+    "functions": [
+      "透气",
+      "吸湿排汗"
+    ],
+    "applications": [
+      "T恤",
+      "休闲上衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9025-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9025-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Cotton-Feel Eyelet 1: 140 gsm, 160 cm usable width; Polyester 100%. For T-shirts and casual tops.",
+    "backings": []
+  },
+  {
+    "handle": "iw-2003",
+    "nameEn": "Poly Cotton-Feel Eyelet 2",
+    "nameZh": "T棉感提孔2#",
+    "category": "T恤面料",
+    "composition": "Polyester 100%",
+    "gsm": 140,
+    "gsmLabel": "140",
+    "widthCm": 160,
+    "functions": [
+      "透气",
+      "吸湿排汗"
+    ],
+    "applications": [
+      "T恤",
+      "休闲上衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9026-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9026-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Cotton-Feel Eyelet 2: 140 gsm, 160 cm usable width; Polyester 100%. For T-shirts and casual tops.",
+    "backings": []
+  },
+  {
+    "handle": "iw-2004",
+    "nameEn": "Poly Cotton-Feel Eyelet 3",
+    "nameZh": "T棉感提孔3#",
+    "category": "T恤面料",
+    "composition": "Polyester 100%",
+    "gsm": 140,
+    "gsmLabel": "140",
+    "widthCm": 160,
+    "functions": [
+      "透气",
+      "吸湿排汗"
+    ],
+    "applications": [
+      "T恤",
+      "休闲上衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9027-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9027-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Cotton-Feel Eyelet 3: 140 gsm, 160 cm usable width; Polyester 100%. For T-shirts and casual tops.",
+    "backings": []
+  },
+  {
+    "handle": "iw-2005",
+    "nameEn": "Poly Cotton-Feel Stripe",
+    "nameZh": "T棉感条仔",
+    "category": "T恤面料",
+    "composition": "Polyester 100%",
+    "gsm": 120,
+    "gsmLabel": "120",
+    "widthCm": 160,
+    "functions": [
+      "吸湿排汗"
+    ],
+    "applications": [
+      "T恤",
+      "休闲上衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9028-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9028-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Cotton-Feel Stripe: 120 gsm, 160 cm usable width; Polyester 100%. For T-shirts and casual tops.",
+    "backings": []
+  },
+  {
+    "handle": "iw-2006",
+    "nameEn": "Poly Cotton-Feel Jacquard 1",
+    "nameZh": "T棉感提花01",
+    "category": "T恤面料",
+    "composition": "Polyester 100%",
+    "gsm": 160,
+    "gsmLabel": "160",
+    "widthCm": 165,
+    "functions": [
+      "吸湿排汗"
+    ],
+    "applications": [
+      "T恤",
+      "休闲上衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9029-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9029-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Cotton-Feel Jacquard 1: 160 gsm, 165 cm usable width; Polyester 100%. For T-shirts and casual tops.",
+    "backings": []
+  },
+  {
+    "handle": "iw-2007",
+    "nameEn": "Poly Cotton-Feel Jacquard 2",
+    "nameZh": "T棉感提花02",
+    "category": "T恤面料",
+    "composition": "Polyester 100%",
+    "gsm": 160,
+    "gsmLabel": "160",
+    "widthCm": 150,
+    "functions": [
+      "吸湿排汗"
+    ],
+    "applications": [
+      "T恤",
+      "休闲上衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9030-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9030-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Cotton-Feel Jacquard 2: 160 gsm, 150 cm usable width; Polyester 100%. For T-shirts and casual tops.",
+    "backings": []
+  },
+  {
+    "handle": "iw-2008",
+    "nameEn": "Poly Cotton-Feel Jacquard 3",
+    "nameZh": "T棉感提花03",
+    "category": "T恤面料",
+    "composition": "Polyester 100%",
+    "gsm": 150,
+    "gsmLabel": "150",
+    "widthCm": 165,
+    "functions": [
+      "吸湿排汗"
+    ],
+    "applications": [
+      "T恤",
+      "休闲上衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9031-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9031-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Cotton-Feel Jacquard 3: 150 gsm, 165 cm usable width; Polyester 100%. For T-shirts and casual tops.",
+    "backings": []
+  },
+  {
+    "handle": "iw-2009",
+    "nameEn": "Poly Cotton-Feel Jacquard 4",
+    "nameZh": "T棉感提花04",
+    "category": "T恤面料",
+    "composition": "Polyester 100%",
+    "gsm": 180,
+    "gsmLabel": "180",
+    "widthCm": 150,
+    "functions": [
+      "吸湿排汗"
+    ],
+    "applications": [
+      "T恤",
+      "休闲上衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-8024-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-8024-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Cotton-Feel Jacquard 4: 180 gsm, 150 cm usable width; Polyester 100%. For T-shirts and casual tops.",
+    "backings": []
+  },
+  {
+    "handle": "iw-2010",
+    "nameEn": "Poly Cotton-Feel Jacquard 6",
+    "nameZh": "T棉感提花06",
+    "category": "T恤面料",
+    "composition": "Polyester 100%",
+    "gsm": 155,
+    "gsmLabel": "155",
+    "widthCm": 160,
+    "functions": [
+      "吸湿排汗"
+    ],
+    "applications": [
+      "T恤",
+      "休闲上衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9023-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9023-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Cotton-Feel Jacquard 6: 155 gsm, 160 cm usable width; Polyester 100%. For T-shirts and casual tops.",
+    "backings": []
+  },
+  {
+    "handle": "iw-2011",
+    "nameEn": "Poly Cat-Eye Jacquard Fine",
+    "nameZh": "T小猫眼提花",
+    "category": "运动休闲套装面料",
+    "composition": "Polyester 83%+Spandex 17%",
+    "gsm": 170,
+    "gsmLabel": "170",
+    "widthCm": 175,
+    "functions": [
+      "四面弹",
+      "透气"
+    ],
+    "applications": [
+      "运动套装",
+      "训练服",
+      "休闲裤"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9032-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9032-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Cat-Eye Jacquard Fine: 170 gsm, 175 cm usable width; Polyester 83%+Spandex 17%. For tracksuits, training wear and casual pants.",
+    "backings": []
+  },
+  {
+    "handle": "iw-2012",
+    "nameEn": "Poly Grid Check Large",
+    "nameZh": "T 大方格",
+    "category": "瑜伽面料",
+    "composition": "Polyester 80%+Spandex 20%",
+    "gsm": 180,
+    "gsmLabel": "180",
+    "widthCm": 165,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "瑜伽裤",
+      "紧身衣",
+      "运动内衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9007-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9007-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Grid Check Large: 180 gsm, 165 cm usable width; Polyester 80%+Spandex 20%. For yoga leggings, base layers and sports bras.",
+    "backings": []
+  },
+  {
+    "handle": "iw-2013",
+    "nameEn": "Poly Twill Check",
+    "nameZh": "T 斜纹格仔",
+    "category": "运动休闲套装面料",
+    "composition": "Polyester 82%+Spandex 18%",
+    "gsm": 180,
+    "gsmLabel": "180",
+    "widthCm": 170,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "运动套装",
+      "训练服",
+      "休闲裤"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9033-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9033-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Twill Check: 180 gsm, 170 cm usable width; Polyester 82%+Spandex 18%. For tracksuits, training wear and casual pants.",
+    "backings": []
+  },
+  {
+    "handle": "iw-2014",
+    "nameEn": "Poly Twill Jacquard",
+    "nameZh": "T斜纹提花",
+    "category": "运动休闲套装面料",
+    "composition": "Polyester 83%+Spandex 17%",
+    "gsm": 170,
+    "gsmLabel": "170",
+    "widthCm": 170,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "运动套装",
+      "训练服",
+      "休闲裤"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9034-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9034-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Twill Jacquard: 170 gsm, 170 cm usable width; Polyester 83%+Spandex 17%. For tracksuits, training wear and casual pants.",
+    "backings": []
+  },
+  {
+    "handle": "iw-2015",
+    "nameEn": "Poly Diamond Check",
+    "nameZh": "T 菱形小格仔",
+    "category": "运动休闲套装面料",
+    "composition": "Polyester 81%+Spandex 19%",
+    "gsm": 170,
+    "gsmLabel": "170",
+    "widthCm": 170,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "运动套装",
+      "训练服",
+      "休闲裤"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9035-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9035-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Diamond Check: 170 gsm, 170 cm usable width; Polyester 81%+Spandex 19%. For tracksuits, training wear and casual pants.",
+    "backings": []
+  },
+  {
+    "handle": "iw-2016",
+    "nameEn": "Poly Slub Stripe",
+    "nameZh": "T 竹节条",
+    "category": "运动休闲套装面料",
+    "composition": "Polyester 92%+Spandex 8%",
+    "gsm": 150,
+    "gsmLabel": "150",
+    "widthCm": 165,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "运动套装",
+      "训练服",
+      "休闲裤"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9036-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9036-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Slub Stripe: 150 gsm, 165 cm usable width; Polyester 92%+Spandex 8%. For tracksuits, training wear and casual pants.",
+    "backings": []
+  },
+  {
+    "handle": "iw-2017",
+    "nameEn": "Poly Cat-Eye Jacquard",
+    "nameZh": "T 猫眼提花",
+    "category": "运动休闲套装面料",
+    "composition": "Polyester 82%+Spandex 18%",
+    "gsm": 180,
+    "gsmLabel": "180",
+    "widthCm": 175,
+    "functions": [
+      "四面弹",
+      "透气"
+    ],
+    "applications": [
+      "运动套装",
+      "训练服",
+      "休闲裤"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9037-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9037-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Cat-Eye Jacquard: 180 gsm, 175 cm usable width; Polyester 82%+Spandex 18%. For tracksuits, training wear and casual pants.",
+    "backings": []
+  },
+  {
+    "handle": "iw-2018",
+    "nameEn": "Poly Bubble Knit",
+    "nameZh": "T 泡泡布",
+    "category": "运动休闲套装面料",
+    "composition": "Polyester 82%+Spandex 18%",
+    "gsm": 200,
+    "gsmLabel": "200",
+    "widthCm": 170,
+    "functions": [
+      "四面弹",
+      "透气"
+    ],
+    "applications": [
+      "运动套装",
+      "训练服",
+      "休闲裤"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9038-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9038-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Bubble Knit: 200 gsm, 170 cm usable width; Polyester 82%+Spandex 18%. For tracksuits, training wear and casual pants.",
+    "backings": []
+  },
+  {
+    "handle": "iw-2019",
+    "nameEn": "Poly Single Warp Stripe",
+    "nameZh": "T 单经条仔",
+    "category": "瑜伽面料",
+    "composition": "Polyester 78%+Spandex 22%",
+    "gsm": 170,
+    "gsmLabel": "170",
+    "widthCm": 165,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "瑜伽裤",
+      "紧身衣",
+      "运动内衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-8021-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-8021-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Single Warp Stripe: 170 gsm, 165 cm usable width; Polyester 78%+Spandex 22%. For yoga leggings, base layers and sports bras.",
+    "backings": []
+  },
+  {
+    "handle": "iw-2020",
+    "nameEn": "Poly Crinkle Stripe",
+    "nameZh": "T 皱皱条仔",
+    "category": "运动系列",
+    "composition": "Polyester 88%+Spandex 12%",
+    "gsm": 220,
+    "gsmLabel": "220",
+    "widthCm": 165,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "户外运动服",
+      "机能夹克"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9032-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9032-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Crinkle Stripe: 220 gsm, 165 cm usable width; Polyester 88%+Spandex 12%. For outdoor sportswear and technical jackets.",
+    "backings": []
+  },
+  {
+    "handle": "iw-2021",
+    "nameEn": "Poly Grid Check",
+    "nameZh": "T 方格布",
+    "category": "运动休闲套装面料",
+    "composition": "Polyester 86%+Spandex 14%",
+    "gsm": 220,
+    "gsmLabel": "220",
+    "widthCm": 165,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "运动套装",
+      "训练服",
+      "休闲裤"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9039-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9039-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Grid Check: 220 gsm, 165 cm usable width; Polyester 86%+Spandex 14%. For tracksuits, training wear and casual pants.",
+    "backings": []
+  },
+  {
+    "handle": "iw-2022",
+    "nameEn": "Poly Stripe Check",
+    "nameZh": "T 条仔格",
+    "category": "运动休闲套装面料",
+    "composition": "Polyester 88%+Spandex 12%",
+    "gsm": 200,
+    "gsmLabel": "200",
+    "widthCm": 170,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "运动套装",
+      "训练服",
+      "休闲裤"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9040-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9040-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Stripe Check: 200 gsm, 170 cm usable width; Polyester 88%+Spandex 12%. For tracksuits, training wear and casual pants.",
+    "backings": []
+  },
+  {
+    "handle": "iw-2023",
+    "nameEn": "Poly Warp Rib Stripe",
+    "nameZh": "T经编罗纹条仔",
+    "category": "瑜伽面料",
+    "composition": "Polyester 80%+Spandex 20%",
+    "gsm": 150,
+    "gsmLabel": "150",
+    "widthCm": 170,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "瑜伽裤",
+      "紧身衣",
+      "运动内衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9001-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9001-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Warp Rib Stripe: 150 gsm, 170 cm usable width; Polyester 80%+Spandex 20%. For yoga leggings, base layers and sports bras.",
+    "backings": []
+  },
+  {
+    "handle": "iw-3001",
+    "nameEn": "Poly Fine Check 2",
+    "nameZh": "T精致格2#",
+    "category": "瑜伽面料",
+    "composition": "Polyester 79% Spandex 21%",
+    "gsm": 165,
+    "gsmLabel": "165",
+    "widthCm": 165,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "瑜伽裤",
+      "紧身衣",
+      "运动内衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9002-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9002-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Fine Check 2: 165 gsm, 165 cm usable width; Polyester 79% Spandex 21%. For yoga leggings, base layers and sports bras.",
+    "backings": []
+  },
+  {
+    "handle": "iw-3002",
+    "nameEn": "Poly Swim Mesh Large",
+    "nameZh": "T泳布大孔",
+    "category": "泳装面料",
+    "composition": "Polyester 86% Spandex 14%",
+    "gsm": 180,
+    "gsmLabel": "180",
+    "widthCm": 160,
+    "functions": [
+      "四面弹",
       "透气",
       "速干"
     ],
     "applications": [
-      "Tracksuits",
-      "Athleisure sets"
+      "泳装",
+      "冲浪衣",
+      "速干沙滩裤"
     ],
-    "moq": "300m",
+    "moq": "",
     "images": [
-      "/img/products/iw-9038-1-640.webp"
+      "/img/products/iw-9009-1-640.webp"
     ],
-    "descriptionEn": "A structured interlock with clean recovery and a matte technical face, made for co-ord sets that keep their line.",
     "imagesLarge": [
-      "/img/products/iw-9038-1-1600.webp"
-    ]
+      "/img/products/iw-9009-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Swim Mesh Large: 180 gsm, 160 cm usable width; Polyester 86% Spandex 14%. For swimwear, surf tops and quick-dry beach shorts.",
+    "backings": []
   },
   {
-    "handle": "iw-9039",
-    "nameEn": "UrbanMoss Knit",
-    "nameZh": "城市苔绿",
-    "category": "运动休闲套装面料",
-    "composition": "90% Polyester 10% Spandex",
-    "gsm": 265,
-    "widthCm": 152,
-    "functions": [
-      "速干",
-      "四面弹",
-      "吸湿排汗"
-    ],
-    "applications": [
-      "Tracksuits",
-      "Athleisure sets"
-    ],
-    "moq": "500m",
-    "images": [
-      "/img/products/iw-9039-1-640.webp"
-    ],
-    "descriptionEn": "A structured interlock with clean recovery and a matte technical face, made for co-ord sets that keep their line.",
-    "imagesLarge": [
-      "/img/products/iw-9039-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9040",
-    "nameEn": "ProCourt Jersey",
-    "nameZh": "赛场速干",
-    "category": "运动休闲套装面料",
-    "composition": "85% Nylon 15% Spandex",
-    "gsm": 295,
-    "widthCm": 165,
-    "functions": [
-      "四面弹",
-      "吸湿排汗"
-    ],
-    "applications": [
-      "Tracksuits",
-      "Athleisure sets"
-    ],
-    "moq": "300m",
-    "images": [
-      "/img/products/iw-9040-1-640.webp"
-    ],
-    "descriptionEn": "A structured interlock with clean recovery and a matte technical face, made for co-ord sets that keep their line.",
-    "imagesLarge": [
-      "/img/products/iw-9040-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9041",
-    "nameEn": "ClaretPique",
-    "nameZh": "赤霞珠珠地",
-    "category": "商务休闲polo系列",
-    "composition": "96% Cotton 4% Spandex",
-    "gsm": 170,
-    "widthCm": 150,
-    "functions": [
-      "透气",
-      "吸湿排汗"
-    ],
-    "applications": [
-      "Polo shirts",
-      "Business casual"
-    ],
-    "moq": "300m",
-    "images": [
-      "/img/products/iw-9041-1-640.webp"
-    ],
-    "descriptionEn": "A classic pique with a crisp micro-texture that reads business on top and breathes like sportswear underneath.",
-    "imagesLarge": [
-      "/img/products/iw-9041-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9042",
-    "nameEn": "OceanPique Knit",
-    "nameZh": "海蓝珠地",
-    "category": "商务休闲polo系列",
-    "composition": "65% Cotton 35% Polyester",
-    "gsm": 190,
+    "handle": "iw-3003",
+    "nameEn": "Poly Swim Mesh Fine",
+    "nameZh": "T泳布小孔",
+    "category": "泳装面料",
+    "composition": "Polyester 82% Spandex 18%",
+    "gsm": 140,
+    "gsmLabel": "140",
     "widthCm": 160,
     "functions": [
-      "吸湿排汗",
-      "抗菌",
-      "透气"
-    ],
-    "applications": [
-      "Polo shirts",
-      "Business casual"
-    ],
-    "moq": "500m",
-    "images": [
-      "/img/products/iw-9042-1-640.webp"
-    ],
-    "descriptionEn": "A classic pique with a crisp micro-texture that reads business on top and breathes like sportswear underneath.",
-    "imagesLarge": [
-      "/img/products/iw-9042-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9043",
-    "nameEn": "RubyBird Pique",
-    "nameZh": "红宝石鸟眼",
-    "category": "商务休闲polo系列",
-    "composition": "100% Polyester",
-    "gsm": 205,
-    "widthCm": 152,
-    "functions": [
-      "抗菌",
-      "透气"
-    ],
-    "applications": [
-      "Polo shirts",
-      "Business casual"
-    ],
-    "moq": "300m",
-    "images": [
-      "/img/products/iw-9043-1-640.webp"
-    ],
-    "descriptionEn": "A classic pique with a crisp micro-texture that reads business on top and breathes like sportswear underneath.",
-    "imagesLarge": [
-      "/img/products/iw-9043-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9044",
-    "nameEn": "OrchidPique",
-    "nameZh": "兰紫珠地",
-    "category": "商务休闲polo系列",
-    "composition": "92% Polyester 8% Spandex",
-    "gsm": 175,
-    "widthCm": 165,
-    "functions": [
+      "四面弹",
       "透气",
-      "吸湿排汗",
-      "抗菌"
+      "速干"
     ],
     "applications": [
-      "Polo shirts",
-      "Business casual"
+      "泳装",
+      "冲浪衣",
+      "速干沙滩裤"
     ],
-    "moq": "500m",
+    "moq": "",
     "images": [
-      "/img/products/iw-9044-1-640.webp"
+      "/img/products/iw-9010-1-640.webp"
     ],
-    "descriptionEn": "A classic pique with a crisp micro-texture that reads business on top and breathes like sportswear underneath.",
     "imagesLarge": [
-      "/img/products/iw-9044-1-1600.webp"
-    ]
+      "/img/products/iw-9010-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Swim Mesh Fine: 140 gsm, 160 cm usable width; Polyester 82% Spandex 18%. For swimwear, surf tops and quick-dry beach shorts.",
+    "backings": []
   },
   {
-    "handle": "iw-9045",
-    "nameEn": "EmberPique Knit",
-    "nameZh": "炭火珠地",
-    "category": "商务休闲polo系列",
-    "composition": "96% Cotton 4% Spandex",
-    "gsm": 195,
-    "widthCm": 155,
-    "functions": [
-      "吸湿排汗",
-      "抗菌"
-    ],
-    "applications": [
-      "Polo shirts",
-      "Business casual"
-    ],
-    "moq": "300m",
-    "images": [
-      "/img/products/iw-9045-1-640.webp"
-    ],
-    "descriptionEn": "A classic pique with a crisp micro-texture that reads business on top and breathes like sportswear underneath.",
-    "imagesLarge": [
-      "/img/products/iw-9045-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9046",
-    "nameEn": "LayerStack Rib",
-    "nameZh": "叠暖罗纹",
-    "category": "保暖套装面料",
-    "composition": "100% Polyester",
-    "gsm": 240,
-    "widthCm": 150,
-    "functions": [
-      "保暖",
-      "透气"
-    ],
-    "applications": [
-      "Thermal sets",
-      "Loungewear"
-    ],
-    "moq": "300m",
-    "images": [
-      "/img/products/iw-9046-1-640.webp"
-    ],
-    "descriptionEn": "A brushed-back thermal knit that traps a stable layer of warm air without adding bulk or weight.",
-    "imagesLarge": [
-      "/img/products/iw-9046-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9047",
-    "nameEn": "HearthMelange Knit",
-    "nameZh": "炉暖混色",
-    "category": "保暖套装面料",
-    "composition": "92% Polyester 8% Spandex",
-    "gsm": 270,
+    "handle": "iw-3004",
+    "nameEn": "Poly Round Mesh",
+    "nameZh": "T圆孔布",
+    "category": "瑜伽面料",
+    "composition": "Polyester 80%+Spandex 20%",
+    "gsm": 160,
+    "gsmLabel": "160",
     "widthCm": 160,
     "functions": [
-      "透气",
-      "吸湿排汗",
-      "保暖"
+      "四面弹",
+      "透气"
     ],
     "applications": [
-      "Thermal sets",
-      "Loungewear"
+      "瑜伽裤",
+      "紧身衣",
+      "运动内衣"
     ],
-    "moq": "500m",
+    "moq": "",
     "images": [
-      "/img/products/iw-9047-1-640.webp"
+      "/img/products/iw-9003-1-640.webp"
     ],
-    "descriptionEn": "A brushed-back thermal knit that traps a stable layer of warm air without adding bulk or weight.",
     "imagesLarge": [
-      "/img/products/iw-9047-1-1600.webp"
-    ]
+      "/img/products/iw-9003-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Round Mesh: 160 gsm, 160 cm usable width; Polyester 80%+Spandex 20%. For yoga leggings, base layers and sports bras.",
+    "backings": []
   },
   {
-    "handle": "iw-9048",
-    "nameEn": "WaffleCore Thermal",
-    "nameZh": "华夫保暖",
-    "category": "保暖套装面料",
-    "composition": "100% Polyester",
-    "gsm": 300,
-    "widthCm": 152,
-    "functions": [
-      "吸湿排汗",
-      "保暖"
-    ],
-    "applications": [
-      "Thermal sets",
-      "Loungewear"
-    ],
-    "moq": "300m",
-    "images": [
-      "/img/products/iw-9048-1-640.webp"
-    ],
-    "descriptionEn": "A brushed-back thermal knit that traps a stable layer of warm air without adding bulk or weight.",
-    "imagesLarge": [
-      "/img/products/iw-9048-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9049",
-    "nameEn": "GreyStone Fleece",
-    "nameZh": "岩灰摇粒",
-    "category": "保暖套装面料",
-    "composition": "92% Polyester 8% Spandex",
-    "gsm": 250,
-    "widthCm": 165,
-    "functions": [
-      "保暖",
-      "透气",
-      "吸湿排汗"
-    ],
-    "applications": [
-      "Thermal sets",
-      "Loungewear"
-    ],
-    "moq": "500m",
-    "images": [
-      "/img/products/iw-9049-1-640.webp"
-    ],
-    "descriptionEn": "A brushed-back thermal knit that traps a stable layer of warm air without adding bulk or weight.",
-    "imagesLarge": [
-      "/img/products/iw-9049-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9050",
-    "nameEn": "SageBrush Fleece",
-    "nameZh": "灰绿刷毛",
-    "category": "保暖套装面料",
-    "composition": "100% Polyester",
-    "gsm": 280,
-    "widthCm": 155,
-    "functions": [
-      "透气",
-      "吸湿排汗"
-    ],
-    "applications": [
-      "Thermal sets",
-      "Loungewear"
-    ],
-    "moq": "300m",
-    "images": [
-      "/img/products/iw-9050-1-640.webp"
-    ],
-    "descriptionEn": "A brushed-back thermal knit that traps a stable layer of warm air without adding bulk or weight.",
-    "imagesLarge": [
-      "/img/products/iw-9050-1-1600.webp"
-    ]
-  },
-  {
-    "handle": "iw-9051",
-    "nameEn": "VioletShimmer Print",
-    "nameZh": "紫晶闪印",
+    "handle": "iw-3005",
+    "nameEn": "Air Mesh 3",
+    "nameZh": "透气孔-3",
     "category": "印花系列",
-    "composition": "92% Polyester 8% Spandex",
-    "gsm": 150,
-    "widthCm": 150,
+    "composition": "Polyester 81% Spandex 19%",
+    "gsm": 140,
+    "gsmLabel": "140",
+    "widthCm": 160,
     "functions": [
-      "速干",
+      "四面弹",
+      "透气"
+    ],
+    "applications": [
+      "印花运动服",
+      "定制图案单品"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-8028-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-8028-1-1600.webp"
+    ],
+    "descriptionEn": "Air Mesh 3: 140 gsm, 160 cm usable width; Polyester 81% Spandex 19%. For printed sportswear and custom-graphic pieces.",
+    "backings": []
+  },
+  {
+    "handle": "iw-3006",
+    "nameEn": "Air Mesh 1",
+    "nameZh": "透气孔-1",
+    "category": "瑜伽面料",
+    "composition": "Polyester 80%Spandex 20%",
+    "gsm": 140,
+    "gsmLabel": "140",
+    "widthCm": 160,
+    "functions": [
+      "四面弹",
+      "透气"
+    ],
+    "applications": [
+      "瑜伽裤",
+      "紧身衣",
+      "运动内衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9004-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9004-1-1600.webp"
+    ],
+    "descriptionEn": "Air Mesh 1: 140 gsm, 160 cm usable width; Polyester 80%Spandex 20%. For yoga leggings, base layers and sports bras.",
+    "backings": []
+  },
+  {
+    "handle": "iw-3007",
+    "nameEn": "Raw-Edge Stripe",
+    "nameZh": "随意裁条仔",
+    "category": "瑜伽面料",
+    "composition": "Polyester 80% Spandex 20%",
+    "gsm": 160,
+    "gsmLabel": "160",
+    "widthCm": 160,
+    "functions": [
       "四面弹"
     ],
     "applications": [
-      "Printed activewear",
-      "Fashion sports"
+      "瑜伽裤",
+      "紧身衣",
+      "运动内衣"
     ],
-    "moq": "300m",
+    "moq": "",
+    "images": [
+      "/img/products/iw-9005-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9005-1-1600.webp"
+    ],
+    "descriptionEn": "Raw-Edge Stripe: 160 gsm, 160 cm usable width; Polyester 80% Spandex 20%. For yoga leggings, base layers and sports bras.",
+    "backings": []
+  },
+  {
+    "handle": "iw-3008",
+    "nameEn": "Air Mesh 2",
+    "nameZh": "透气孔-2",
+    "category": "印花系列",
+    "composition": "Polyester 87%Spandex 13%",
+    "gsm": 140,
+    "gsmLabel": "140",
+    "widthCm": 160,
+    "functions": [
+      "四面弹",
+      "透气"
+    ],
+    "applications": [
+      "印花运动服",
+      "定制图案单品"
+    ],
+    "moq": "",
     "images": [
       "/img/products/iw-9051-1-640.webp"
     ],
-    "descriptionEn": "A digitally printed stretch fabric with high colour fastness — patterns stay sharp through repeated wash and wear.",
     "imagesLarge": [
       "/img/products/iw-9051-1-1600.webp"
-    ]
+    ],
+    "descriptionEn": "Air Mesh 2: 140 gsm, 160 cm usable width; Polyester 87%Spandex 13%. For printed sportswear and custom-graphic pieces.",
+    "backings": []
   },
   {
-    "handle": "iw-9052",
-    "nameEn": "ScarletLuxe Print",
-    "nameZh": "绯红流光",
-    "category": "印花系列",
-    "composition": "88% Polyester 12% Spandex",
-    "gsm": 175,
+    "handle": "iw-3009",
+    "nameEn": "Bubble Mesh",
+    "nameZh": "泡泡网",
+    "category": "瑜伽面料",
+    "composition": "Polyester 76% Spandex 24%",
+    "gsm": 160,
+    "gsmLabel": "160",
     "widthCm": 160,
     "functions": [
       "四面弹",
-      "透气",
-      "凉感"
+      "透气"
     ],
     "applications": [
-      "Printed activewear",
-      "Fashion sports"
+      "瑜伽裤",
+      "紧身衣",
+      "运动内衣"
     ],
-    "moq": "500m",
+    "moq": "",
+    "images": [
+      "/img/products/iw-9006-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9006-1-1600.webp"
+    ],
+    "descriptionEn": "Bubble Mesh: 160 gsm, 160 cm usable width; Polyester 76% Spandex 24%. For yoga leggings, base layers and sports bras.",
+    "backings": []
+  },
+  {
+    "handle": "iw-3010",
+    "nameEn": "4-Way Stretch Interlock",
+    "nameZh": "四面弹健康布",
+    "category": "瑜伽面料",
+    "composition": "94% Spandex 6%",
+    "gsm": 240,
+    "gsmLabel": "240",
+    "widthCm": 160,
+    "functions": [],
+    "applications": [
+      "瑜伽裤",
+      "紧身衣",
+      "运动内衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9007-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9007-1-1600.webp"
+    ],
+    "descriptionEn": "4-Way Stretch Interlock: 240 gsm, 160 cm usable width; 94% Spandex 6%. For yoga leggings, base layers and sports bras.",
+    "backings": []
+  },
+  {
+    "handle": "iw-3011",
+    "nameEn": "Raw-Edge Knit",
+    "nameZh": "随身裁",
+    "category": "印花系列",
+    "composition": "Polyester 83% Spandex 17%",
+    "gsm": 230,
+    "gsmLabel": "230",
+    "widthCm": 160,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "印花运动服",
+      "定制图案单品"
+    ],
+    "moq": "",
     "images": [
       "/img/products/iw-9052-1-640.webp"
     ],
-    "descriptionEn": "A digitally printed stretch fabric with high colour fastness — patterns stay sharp through repeated wash and wear.",
     "imagesLarge": [
       "/img/products/iw-9052-1-1600.webp"
-    ]
+    ],
+    "descriptionEn": "Raw-Edge Knit: 230 gsm, 160 cm usable width; Polyester 83% Spandex 17%. For printed sportswear and custom-graphic pieces.",
+    "backings": []
   },
   {
-    "handle": "iw-9053",
-    "nameEn": "AmethystPleat Print",
-    "nameZh": "紫晶百褶",
-    "category": "印花系列",
-    "composition": "82% Nylon 18% Spandex",
+    "handle": "iw-3012",
+    "nameEn": "Sharkskin Double-Face",
+    "nameZh": "双面鲨鱼皮",
+    "category": "瑜伽面料",
+    "composition": "80%Polyester +20%Spandex",
+    "gsm": 180,
+    "gsmLabel": "180",
+    "widthCm": 160,
+    "functions": [
+      "四面弹"
+    ],
+    "applications": [
+      "瑜伽裤",
+      "紧身衣",
+      "运动内衣"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-8021-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-8021-1-1600.webp"
+    ],
+    "descriptionEn": "Sharkskin Double-Face: 180 gsm, 160 cm usable width; 80%Polyester +20%Spandex. For yoga leggings, base layers and sports bras.",
+    "backings": []
+  },
+  {
+    "handle": "iw-3013",
+    "nameEn": "Bright Swim Knit",
+    "nameZh": "涤有光泳布",
+    "category": "泳装面料",
+    "composition": "Polyester 89% Spandex 11%",
+    "gsm": 180,
+    "gsmLabel": "180",
+    "widthCm": 160,
+    "functions": [
+      "四面弹",
+      "速干"
+    ],
+    "applications": [
+      "泳装",
+      "冲浪衣",
+      "速干沙滩裤"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9011-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9011-1-1600.webp"
+    ],
+    "descriptionEn": "Bright Swim Knit: 180 gsm, 160 cm usable width; Polyester 89% Spandex 11%. For swimwear, surf tops and quick-dry beach shorts.",
+    "backings": []
+  },
+  {
+    "handle": "iw-3014",
+    "nameEn": "Semi-Dull Swim Knit",
+    "nameZh": "涤半光泳布",
+    "category": "泳装面料",
+    "composition": "Polyester 88% Spandex 12%",
+    "gsm": 180,
+    "gsmLabel": "180",
+    "widthCm": 160,
+    "functions": [
+      "四面弹",
+      "速干"
+    ],
+    "applications": [
+      "泳装",
+      "冲浪衣",
+      "速干沙滩裤"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9012-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9012-1-1600.webp"
+    ],
+    "descriptionEn": "Semi-Dull Swim Knit: 180 gsm, 160 cm usable width; Polyester 88% Spandex 12%. For swimwear, surf tops and quick-dry beach shorts.",
+    "backings": []
+  },
+  {
+    "handle": "iw-3015",
+    "nameEn": "Linen-Look Matte Swim",
+    "nameZh": "仿麻消光泳",
+    "category": "泳装面料",
+    "composition": "Polyester 81% Spandex 19%",
     "gsm": 200,
-    "widthCm": 152,
+    "gsmLabel": "200",
+    "widthCm": 160,
     "functions": [
-      "透气",
-      "凉感"
+      "四面弹",
+      "速干"
     ],
     "applications": [
-      "Printed activewear",
-      "Fashion sports"
+      "泳装",
+      "冲浪衣",
+      "速干沙滩裤"
     ],
-    "moq": "300m",
+    "moq": "",
     "images": [
-      "/img/products/iw-9053-1-640.webp"
+      "/img/products/iw-9013-1-640.webp"
     ],
-    "descriptionEn": "A digitally printed stretch fabric with high colour fastness — patterns stay sharp through repeated wash and wear.",
     "imagesLarge": [
-      "/img/products/iw-9053-1-1600.webp"
-    ]
+      "/img/products/iw-9013-1-1600.webp"
+    ],
+    "descriptionEn": "Linen-Look Matte Swim: 200 gsm, 160 cm usable width; Polyester 81% Spandex 19%. For swimwear, surf tops and quick-dry beach shorts.",
+    "backings": []
   },
   {
-    "handle": "iw-9054",
-    "nameEn": "RetroBlock Print",
-    "nameZh": "复古色块",
-    "category": "印花系列",
-    "composition": "92% Polyester 8% Spandex",
-    "gsm": 160,
-    "widthCm": 165,
+    "handle": "iw-3016",
+    "nameEn": "Microfiber Swim Knit",
+    "nameZh": "超细涤泳布",
+    "category": "泳装面料",
+    "composition": "Polyester 89% Spandex 11%",
+    "gsm": 200,
+    "gsmLabel": "200",
+    "widthCm": 160,
     "functions": [
-      "凉感",
-      "速干",
-      "四面弹"
+      "四面弹",
+      "速干"
     ],
     "applications": [
-      "Printed activewear",
-      "Fashion sports"
+      "泳装",
+      "冲浪衣",
+      "速干沙滩裤"
     ],
-    "moq": "500m",
+    "moq": "",
     "images": [
-      "/img/products/iw-9054-1-640.webp"
+      "/img/products/iw-9014-1-640.webp"
     ],
-    "descriptionEn": "A digitally printed stretch fabric with high colour fastness — patterns stay sharp through repeated wash and wear.",
     "imagesLarge": [
-      "/img/products/iw-9054-1-1600.webp"
-    ]
+      "/img/products/iw-9014-1-1600.webp"
+    ],
+    "descriptionEn": "Microfiber Swim Knit: 200 gsm, 160 cm usable width; Polyester 89% Spandex 11%. For swimwear, surf tops and quick-dry beach shorts.",
+    "backings": []
   },
   {
-    "handle": "iw-9055",
-    "nameEn": "DotPop Mesh Print",
-    "nameZh": "波点网印",
-    "category": "印花系列",
-    "composition": "88% Polyester 12% Spandex",
-    "gsm": 185,
-    "widthCm": 155,
+    "handle": "iw-3017",
+    "nameEn": "Bright Swim Knit 2",
+    "nameZh": "涤有光泳布2#",
+    "category": "泳装面料",
+    "composition": "Polyester 91 Spandex 9",
+    "gsm": 280,
+    "gsmLabel": "280",
+    "widthCm": 160,
     "functions": [
-      "速干",
-      "四面弹"
+      "四面弹",
+      "速干"
     ],
     "applications": [
-      "Printed activewear",
-      "Fashion sports"
+      "泳装",
+      "冲浪衣",
+      "速干沙滩裤"
     ],
-    "moq": "300m",
+    "moq": "",
     "images": [
-      "/img/products/iw-9055-1-640.webp"
+      "/img/products/iw-9015-1-640.webp"
     ],
-    "descriptionEn": "A digitally printed stretch fabric with high colour fastness — patterns stay sharp through repeated wash and wear.",
     "imagesLarge": [
-      "/img/products/iw-9055-1-1600.webp"
-    ]
+      "/img/products/iw-9015-1-1600.webp"
+    ],
+    "descriptionEn": "Bright Swim Knit 2: 280 gsm, 160 cm usable width; Polyester 91 Spandex 9. For swimwear, surf tops and quick-dry beach shorts.",
+    "backings": []
   },
   {
-    "handle": "iw-9056",
-    "nameEn": "GlacierPleat Print",
-    "nameZh": "冰川百褶",
-    "category": "印花系列",
-    "composition": "82% Nylon 18% Spandex",
-    "gsm": 210,
+    "handle": "iw-3018",
+    "nameEn": "Poly Semi-Dull Swim Knit",
+    "nameZh": "T半光泳布",
+    "category": "泳装面料",
+    "composition": "Polyester 89 Spandex 11",
+    "gsm": 235,
+    "gsmLabel": "235",
     "widthCm": 150,
     "functions": [
       "四面弹",
-      "透气",
-      "凉感"
+      "速干"
     ],
     "applications": [
-      "Printed activewear",
-      "Fashion sports"
+      "泳装",
+      "冲浪衣",
+      "速干沙滩裤"
     ],
-    "moq": "500m",
+    "moq": "",
     "images": [
-      "/img/products/iw-9056-1-640.webp"
+      "/img/products/iw-8022-1-640.webp"
     ],
-    "descriptionEn": "A digitally printed stretch fabric with high colour fastness — patterns stay sharp through repeated wash and wear.",
     "imagesLarge": [
-      "/img/products/iw-9056-1-1600.webp"
-    ]
+      "/img/products/iw-8022-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Semi-Dull Swim Knit: 235 gsm, 150 cm usable width; Polyester 89 Spandex 11. For swimwear, surf tops and quick-dry beach shorts.",
+    "backings": []
   },
   {
-    "handle": "iw-9057",
-    "nameEn": "BloomTrail Print",
-    "nameZh": "花径印花",
-    "category": "印花系列",
-    "composition": "92% Polyester 8% Spandex",
-    "gsm": 165,
+    "handle": "iw-3019",
+    "nameEn": "Coarse Brushed",
+    "nameZh": "大拉丝",
+    "category": "瑜伽面料",
+    "composition": "Polyester 80%Spandex 20%",
+    "gsm": 170,
+    "gsmLabel": "170",
     "widthCm": 160,
     "functions": [
-      "透气",
-      "凉感"
+      "四面弹",
+      "保暖"
     ],
     "applications": [
-      "Printed activewear",
-      "Fashion sports"
+      "瑜伽裤",
+      "紧身衣",
+      "运动内衣"
     ],
-    "moq": "300m",
+    "moq": "",
     "images": [
-      "/img/products/iw-9057-1-640.webp"
+      "/img/products/iw-9001-1-640.webp"
     ],
-    "descriptionEn": "A digitally printed stretch fabric with high colour fastness — patterns stay sharp through repeated wash and wear.",
     "imagesLarge": [
-      "/img/products/iw-9057-1-1600.webp"
-    ]
+      "/img/products/iw-9001-1-1600.webp"
+    ],
+    "descriptionEn": "Coarse Brushed: 170 gsm, 160 cm usable width; Polyester 80%Spandex 20%. For yoga leggings, base layers and sports bras.",
+    "backings": []
   },
   {
-    "handle": "iw-9058",
-    "nameEn": "MedallionAir Print",
-    "nameZh": "藻井纹印",
+    "handle": "iw-3020",
+    "nameEn": "Fine Brushed",
+    "nameZh": "小拉丝",
     "category": "印花系列",
-    "composition": "88% Polyester 12% Spandex",
-    "gsm": 190,
-    "widthCm": 152,
+    "composition": "Polyester 84%Spandex 16%",
+    "gsm": 160,
+    "gsmLabel": "160",
+    "widthCm": 160,
     "functions": [
-      "凉感",
-      "速干",
+      "四面弹",
+      "保暖"
+    ],
+    "applications": [
+      "印花运动服",
+      "定制图案单品"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9053-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9053-1-1600.webp"
+    ],
+    "descriptionEn": "Fine Brushed: 160 gsm, 160 cm usable width; Polyester 84%Spandex 16%. For printed sportswear and custom-graphic pieces.",
+    "backings": []
+  },
+  {
+    "handle": "iw-3021",
+    "nameEn": "Milk Fiber",
+    "nameZh": "75D牛奶丝",
+    "category": "印花系列",
+    "composition": "Polyester 88% Spandex 12%",
+    "gsm": 170,
+    "gsmLabel": "170",
+    "widthCm": 160,
+    "functions": [
+      "四面弹",
+      "吸湿排汗"
+    ],
+    "applications": [
+      "印花运动服",
+      "定制图案单品"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9054-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9054-1-1600.webp"
+    ],
+    "descriptionEn": "Milk Fiber: 170 gsm, 160 cm usable width; Polyester 88% Spandex 12%. For printed sportswear and custom-graphic pieces.",
+    "backings": []
+  },
+  {
+    "handle": "iw-3022",
+    "nameEn": "Poly-Cotton Feel",
+    "nameZh": "涤纺棉",
+    "category": "印花系列",
+    "composition": "Polyester 86% Spandex 14%",
+    "gsm": 160,
+    "gsmLabel": "160",
+    "widthCm": 160,
+    "functions": [
       "四面弹"
     ],
     "applications": [
-      "Printed activewear",
-      "Fashion sports"
+      "印花运动服",
+      "定制图案单品"
     ],
-    "moq": "500m",
+    "moq": "",
     "images": [
-      "/img/products/iw-9058-1-640.webp"
+      "/img/products/iw-9055-1-640.webp"
     ],
-    "descriptionEn": "A digitally printed stretch fabric with high colour fastness — patterns stay sharp through repeated wash and wear.",
     "imagesLarge": [
-      "/img/products/iw-9058-1-1600.webp"
+      "/img/products/iw-9055-1-1600.webp"
+    ],
+    "descriptionEn": "Poly-Cotton Feel: 160 gsm, 160 cm usable width; Polyester 86% Spandex 14%. For printed sportswear and custom-graphic pieces.",
+    "backings": []
+  },
+  {
+    "handle": "iw-3023",
+    "nameEn": "Milk-Fiber Stretch",
+    "nameZh": "牛奶丝拉架",
+    "category": "印花系列",
+    "composition": "Polyester 91 Spandex 9",
+    "gsm": 145,
+    "gsmLabel": "145",
+    "widthCm": 165,
+    "functions": [
+      "四面弹",
+      "吸湿排汗"
+    ],
+    "applications": [
+      "印花运动服",
+      "定制图案单品"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9056-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9056-1-1600.webp"
+    ],
+    "descriptionEn": "Milk-Fiber Stretch: 145 gsm, 165 cm usable width; Polyester 91 Spandex 9. For printed sportswear and custom-graphic pieces.",
+    "backings": []
+  },
+  {
+    "handle": "iw-4001",
+    "nameEn": "Nylon Double Warp Plain Bonded Series",
+    "nameZh": "锦纶双经平1复合系列",
+    "category": "保暖套装面料",
+    "composition": "Nylon 80% Spandex 20%",
+    "gsm": 280,
+    "gsmLabel": "280-440",
+    "widthCm": 185,
+    "functions": [
+      "四面弹",
+      "保暖"
+    ],
+    "applications": [
+      "秋冬运动套装",
+      "卫衣",
+      "外套内衬"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-8027-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-8027-1-1600.webp"
+    ],
+    "descriptionEn": "Nylon Double Warp Plain Bonded Series: 280-440 gsm, 185 cm usable width; Nylon 80% Spandex 20%; bonded, 4 backing options (face 150 gsm). For autumn/winter sportswear sets, hoodies and jacket linings.",
+    "backings": [
+      "奥粒绒",
+      "银狐绒",
+      "牛奶丝",
+      "牛奶丝抓毛"
+    ]
+  },
+  {
+    "handle": "iw-4002",
+    "nameEn": "Poly Single Warp Plain Bonded Series",
+    "nameZh": "T单经平复合系列",
+    "category": "保暖套装面料",
+    "composition": "",
+    "gsm": 280,
+    "gsmLabel": "280-440",
+    "widthCm": 185,
+    "functions": [
+      "保暖"
+    ],
+    "applications": [
+      "秋冬运动套装",
+      "卫衣",
+      "外套内衬"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9046-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9046-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Single Warp Plain Bonded Series: 280-440 gsm, 185 cm usable width; bonded, 4 backing options (face 150 gsm). For autumn/winter sportswear sets, hoodies and jacket linings.",
+    "backings": [
+      "奥粒绒",
+      "银狐绒",
+      "牛奶丝拉架",
+      "牛奶丝抓毛"
+    ]
+  },
+  {
+    "handle": "iw-4003",
+    "nameEn": "Poly Double Warp Plain Bonded Series",
+    "nameZh": "T双经平复合系列",
+    "category": "保暖套装面料",
+    "composition": "",
+    "gsm": 280,
+    "gsmLabel": "280-440",
+    "widthCm": 185,
+    "functions": [
+      "保暖"
+    ],
+    "applications": [
+      "秋冬运动套装",
+      "卫衣",
+      "外套内衬"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9047-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9047-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Double Warp Plain Bonded Series: 280-440 gsm, 185 cm usable width; bonded, 4 backing options (face 150 gsm). For autumn/winter sportswear sets, hoodies and jacket linings.",
+    "backings": [
+      "奥粒绒",
+      "银狐绒",
+      "牛奶丝拉架",
+      "牛奶丝抓毛"
+    ]
+  },
+  {
+    "handle": "iw-4004",
+    "nameEn": "Fine Check Bonded Series",
+    "nameZh": "精致格复合系列",
+    "category": "保暖套装面料",
+    "composition": "Nylon 79% Spandex 21%",
+    "gsm": 280,
+    "gsmLabel": "280-440",
+    "widthCm": 185,
+    "functions": [
+      "四面弹",
+      "保暖"
+    ],
+    "applications": [
+      "秋冬运动套装",
+      "卫衣",
+      "外套内衬"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9048-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9048-1-1600.webp"
+    ],
+    "descriptionEn": "Fine Check Bonded Series: 280-440 gsm, 185 cm usable width; Nylon 79% Spandex 21%; bonded, 4 backing options (face 150 gsm). For autumn/winter sportswear sets, hoodies and jacket linings.",
+    "backings": [
+      "奥粒绒",
+      "银狐绒",
+      "牛奶丝抓毛",
+      "牛奶丝拉架"
+    ]
+  },
+  {
+    "handle": "iw-4005",
+    "nameEn": "Poly Fine Check Bonded Series",
+    "nameZh": "T精致格复合系列",
+    "category": "保暖套装面料",
+    "composition": "Polyester 79% Spandex 21%",
+    "gsm": 280,
+    "gsmLabel": "280-440",
+    "widthCm": 185,
+    "functions": [
+      "四面弹",
+      "保暖"
+    ],
+    "applications": [
+      "秋冬运动套装",
+      "卫衣",
+      "外套内衬"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9049-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9049-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Fine Check Bonded Series: 280-440 gsm, 185 cm usable width; Polyester 79% Spandex 21%; bonded, 4 backing options (face 150 gsm). For autumn/winter sportswear sets, hoodies and jacket linings.",
+    "backings": [
+      "奥粒绒",
+      "银狐绒",
+      "牛奶丝抓毛",
+      "牛奶丝拉架"
+    ]
+  },
+  {
+    "handle": "iw-4006",
+    "nameEn": "Track Stripe Bonded Series",
+    "nameZh": "跑道条复合系列",
+    "category": "保暖套装面料",
+    "composition": "Nylon 79% Spandex 21%",
+    "gsm": 280,
+    "gsmLabel": "280-440",
+    "widthCm": 185,
+    "functions": [
+      "四面弹",
+      "保暖"
+    ],
+    "applications": [
+      "秋冬运动套装",
+      "卫衣",
+      "外套内衬"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9050-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9050-1-1600.webp"
+    ],
+    "descriptionEn": "Track Stripe Bonded Series: 280-440 gsm, 185 cm usable width; Nylon 79% Spandex 21%; bonded, 4 backing options (face 150 gsm). For autumn/winter sportswear sets, hoodies and jacket linings.",
+    "backings": [
+      "奥粒绒",
+      "银狐绒",
+      "牛奶丝抓毛",
+      "牛奶丝拉架"
+    ]
+  },
+  {
+    "handle": "iw-4007",
+    "nameEn": "Poly Track Stripe Bonded Series",
+    "nameZh": "T跑道条复合系列",
+    "category": "保暖套装面料",
+    "composition": "Polyester 79% Spandex 21%",
+    "gsm": 280,
+    "gsmLabel": "280-440",
+    "widthCm": 185,
+    "functions": [
+      "四面弹",
+      "保暖"
+    ],
+    "applications": [
+      "秋冬运动套装",
+      "卫衣",
+      "外套内衬"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-8027-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-8027-1-1600.webp"
+    ],
+    "descriptionEn": "Poly Track Stripe Bonded Series: 280-440 gsm, 185 cm usable width; Polyester 79% Spandex 21%; bonded, 4 backing options (face 150 gsm). For autumn/winter sportswear sets, hoodies and jacket linings.",
+    "backings": [
+      "奥粒绒",
+      "银狐绒",
+      "牛奶丝抓毛",
+      "牛奶丝拉架"
+    ]
+  },
+  {
+    "handle": "iw-4008",
+    "nameEn": "Fine Warp Stripe Bonded Series",
+    "nameZh": "单经细条2复合系列",
+    "category": "保暖套装面料",
+    "composition": "Nylon 80% Spandex 20%",
+    "gsm": 280,
+    "gsmLabel": "280-440",
+    "widthCm": 185,
+    "functions": [
+      "四面弹",
+      "保暖"
+    ],
+    "applications": [
+      "秋冬运动套装",
+      "卫衣",
+      "外套内衬"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9046-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9046-1-1600.webp"
+    ],
+    "descriptionEn": "Fine Warp Stripe Bonded Series: 280-440 gsm, 185 cm usable width; Nylon 80% Spandex 20%; bonded, 4 backing options (face 150 gsm). For autumn/winter sportswear sets, hoodies and jacket linings.",
+    "backings": [
+      "奥粒绒",
+      "银狐绒",
+      "牛奶丝抓毛",
+      "牛奶丝拉架"
+    ]
+  },
+  {
+    "handle": "iw-4009",
+    "nameEn": "SkinTouch Nylon Double-Face Bonded Series",
+    "nameZh": "亲肤裸感锦双面复合系列",
+    "category": "保暖套装面料",
+    "composition": "Nylon 81% Spandex 19%",
+    "gsm": 360,
+    "gsmLabel": "360-440",
+    "widthCm": 165,
+    "functions": [
+      "四面弹",
+      "保暖"
+    ],
+    "applications": [
+      "秋冬运动套装",
+      "卫衣",
+      "外套内衬"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9047-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9047-1-1600.webp"
+    ],
+    "descriptionEn": "SkinTouch Nylon Double-Face Bonded Series: 360-440 gsm, 165 cm usable width; Nylon 81% Spandex 19%; bonded, 4 backing options (face 200 gsm). For autumn/winter sportswear sets, hoodies and jacket linings.",
+    "backings": [
+      "奥粒绒",
+      "银狐绒",
+      "牛奶丝抓毛",
+      "牛奶丝拉架"
+    ]
+  },
+  {
+    "handle": "iw-4010",
+    "nameEn": "Nylon Warp Interlock Bonded Series",
+    "nameZh": "锦经编哥弟复合系列",
+    "category": "保暖套装面料",
+    "composition": "",
+    "gsm": 360,
+    "gsmLabel": "360-440",
+    "widthCm": 180,
+    "functions": [
+      "保暖"
+    ],
+    "applications": [
+      "秋冬运动套装",
+      "卫衣",
+      "外套内衬"
+    ],
+    "moq": "",
+    "images": [
+      "/img/products/iw-9048-1-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/iw-9048-1-1600.webp"
+    ],
+    "descriptionEn": "Nylon Warp Interlock Bonded Series: 360-440 gsm, 180 cm usable width; bonded, 4 backing options (face 200 gsm). For autumn/winter sportswear sets, hoodies and jacket linings.",
+    "backings": [
+      "奥粒绒",
+      "银狐绒",
+      "牛奶丝抓毛",
+      "牛奶丝拉架"
     ]
   }
 ]

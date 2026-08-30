@@ -5,13 +5,14 @@ const { product, lang = 'en' } = Astro.props;
 
 const rows = [
   { label: t(lang, 'detail.spec.composition'), value: product.composition || '' },
-  { label: t(lang, 'detail.spec.weight'), value: product.gsm ? `${product.gsm} gsm` : '' },
+  { label: t(lang, 'detail.spec.weight'), value: product.gsm ? `${product.gsmLabel || product.gsm} gsm` : '' },
   { label: t(lang, 'detail.spec.width'), value: product.widthCm ? `${product.widthCm} cm` : '' },
   {
     label: t(lang, 'detail.spec.functions'),
     value: (product.functions || []).map((fn) => t(lang, 'fn.' + fn)).join(', '),
   },
   { label: t(lang, 'detail.spec.applications'), value: (product.applications || []).join(', ') },
+  { label: t(lang, 'detail.spec.backings'), value: (product.backings || []).join(' / ') },
   { label: t(lang, 'detail.spec.moq'), value: product.moq || '' },
 ].filter((row) => row.value);
 ---

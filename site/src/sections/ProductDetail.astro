@@ -150,7 +150,7 @@ const related = allProducts
           )}
         </div>
 
-        <p class="iw-detail-moq">{t(lang, 'detail.moq')}: {product.moq}</p>
+        {product.moq && <p class="iw-detail-moq">{t(lang, 'detail.moq')}: {product.moq}</p>}
       </div>
     </div>
   </div>

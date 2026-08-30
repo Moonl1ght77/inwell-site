@@ -60,7 +60,7 @@ const lines = Array.from({ length: 3 }, (_, li) => ({
   <span class="iw-product-info">
     <span class="iw-product-name">{name}</span>
     <span class="iw-product-composition">{product.composition}</span>
-    <span class="iw-product-specs">{product.gsm} gsm · {product.widthCm} cm</span>
+    <span class="iw-product-specs">{product.gsmLabel || product.gsm} gsm · {product.widthCm} cm</span>
     {chips.length > 0 && (
       <span class="iw-product-chips">
         {chips.map((fn) => <span class="iw-chip">{t(lang, 'fn.' + fn)}</span>)}

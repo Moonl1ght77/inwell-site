@@ -164,5 +164,6 @@
   "tech.p2.l3": "Ordinary 40%",
   "tech.p4.l3": "Soaks through",
   "tech.p5.l3": "Sinks into fibres",
-  "tech.p7.l3": "Wash cycles"
+  "tech.p7.l3": "Wash cycles",
+  "detail.spec.backings": "Backing options"
 }
