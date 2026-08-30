@@ -494,6 +494,17 @@ const countries = ['Bangladesh', 'India', 'Pakistan', 'Sri Lanka', 'Vietnam', 'C
     resize: vertical;
   }
 
+  /* iOS Safari 在聚焦「字号小于 16px」的输入框时会自动放大整页——展会上客户
+     拿 iPhone 点一下询盘表单，页面就跳一下、还退不回去。触屏一律给到 16px。
+     桌面维持 14.5px 不动（那儿没有这个行为）。 */
+  @media (hover: none), (max-width: 768px) {
+    .iw-form-field input,
+    .iw-form-field select,
+    .iw-form-field textarea {
+      font-size: 16px;
+    }
+  }
+
   .iw-form-field input:focus,
   .iw-form-field select:focus,
   .iw-form-field textarea:focus {
