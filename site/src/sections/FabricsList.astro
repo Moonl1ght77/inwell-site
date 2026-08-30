@@ -57,7 +57,10 @@ const countSuffix = t(lang, 'fabrics.countSuffix');
         {t(lang, 'categories.all')}
         <span class="iw-chip-num" data-chip-num>{allProducts.length}</span>
       </button>
-      {categories.map((cat) => (
+      {/* 整个产品库里一款都没有的类目直接不渲染——列出来客户点进去空手而归，
+          看着像没做完。留在 categories 数组里不动，将来商家补了货自动出现。
+          （chip 上的 disabled 仍然保留：那是筛选组合导致的临时 0 款，由 filter.js 动态控制） */}
+      {categories.filter((cat) => catCount[cat.key]).map((cat) => (
         <button
           type="button"
           class="iw-fabrics-chip"

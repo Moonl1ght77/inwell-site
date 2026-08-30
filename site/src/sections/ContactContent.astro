@@ -11,10 +11,17 @@ const icons = {
   pin: 'M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11z M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
 };
 
+// 邮箱和 WhatsApp 给成可点的链接：展会现场客户拿手机看，纯文本只能手抄。
+// 地址不给链接（地图 App 各国不一，跳出去反而添乱）。
 const infoRows = [
-  { key: 'contact.email', value: site.email, icon: 'mail' },
-  { key: 'contact.whatsapp', value: site.whatsapp, icon: 'whatsapp' },
-  { key: 'contact.address', value: site.address, icon: 'pin' },
+  { key: 'contact.email', value: site.email, icon: 'mail', href: site.email ? `mailto:${site.email}` : null },
+  {
+    key: 'contact.whatsapp',
+    value: site.whatsapp,
+    icon: 'whatsapp',
+    href: site.whatsapp ? `https://wa.me/${site.whatsapp.replace(/\D/g, '')}` : null,
+  },
+  { key: 'contact.address', value: site.address, icon: 'pin', href: null },
 ].filter((row) => row.value);
 
 // 任务描述明写"词条不必翻列表值"——国家下拉直接放字面值，不走 t()。
@@ -43,7 +50,16 @@ const countries = ['Bangladesh', 'India', 'Pakistan', 'Sri Lanka', 'Vietnam', 'C
               </span>
               <span class="iw-contact-row-text">
                 <span class="iw-contact-row-label">{t(lang, row.key)}</span>
-                <span class="iw-contact-row-value">{row.value}</span>
+                {row.href ? (
+                  <a
+                    class="iw-contact-row-value is-link"
+                    href={row.href}
+                    rel={row.href.startsWith('http') ? 'noopener' : undefined}
+                    target={row.href.startsWith('http') ? '_blank' : undefined}
+                  >{row.value}</a>
+                ) : (
+                  <span class="iw-contact-row-value">{row.value}</span>
+                )}
               </span>
             </li>
           ))}
@@ -288,6 +304,28 @@ const countries = ['Bangladesh', 'India', 'Pakistan', 'Sri Lanka', 'Vietnam', 'C
     font-weight: 600;
     color: var(--iw-ink);
     word-break: break-word;
+  }
+
+  /* 可点的邮箱 / WhatsApp：平时和普通文本一个样，悬停才露出链接身份，
+     免得联系区变成一排蓝字。触屏没有 hover，靠下划线常驻提示可点。 */
+  a.iw-contact-row-value {
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  a.iw-contact-row-value:hover,
+  a.iw-contact-row-value:focus-visible {
+    color: var(--iw-purple);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (hover: none) {
+    a.iw-contact-row-value {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--iw-gray-400);
+    }
   }
 
   .iw-contact-qr {
