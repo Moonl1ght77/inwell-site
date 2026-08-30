@@ -22,8 +22,7 @@ const langs = [
 <header class="iw-header" data-iw-header>
   <div class="iw-header-inner">
     <a class="iw-header-logo" href={localePath(lang, '/')}>
-      <img src="/img/logo-symbol.svg" alt="" width="647" height="538" aria-hidden="true" />
-      <span class="iw-header-brand">{site.brand}</span>
+      <img src="/img/logo-mark.svg" alt={site.brand} width="1284" height="648" />
     </a>
 
     <nav class="iw-header-nav" aria-label="Primary">
@@ -160,23 +159,16 @@ const langs = [
     margin-right: auto;
   }
 
-  /* 只用紫色花体做符号、品牌字另排：整幅 logo 是 802×384 的横向 lockup，塞进
-     页眉高度后字组只剩十几像素、糊成一团；再往前那版 32×32 + object-fit:cover
-     更是只裁出中间一条，圆角还套出个框（Joe：小小的还被框起来了）。
-     logo-symbol.svg = logo-mark.svg 的紫色层，viewBox 收到花体自身 bbox。 */
+  /* 左侧只摆整幅 logo，不另排品牌字（Joe 定）。按高度铺开、width:auto 保原比例；
+     旧版 32×32 + object-fit:cover 会把这张 2:1 的横向 lockup 裁成中间一条，
+     圆角还套出个白框。logo-mark.svg 是矢量版，放多大都锐利。 */
   .iw-header-logo img {
-    height: 48px;
+    height: 60px;
     width: auto;
     display: block;
   }
 
 
-  .iw-header-brand {
-    font-family: var(--iw-font-display);
-    font-weight: 700;
-    font-size: 22px;
-    letter-spacing: -0.3px;
-  }
 
   .iw-header-nav {
     display: flex;
@@ -276,6 +268,8 @@ const langs = [
   }
 
   @media (max-width: 900px) {
+    .iw-header-logo img { height: 44px; }
+
     .iw-header-nav,
     .iw-header-actions .iw-header-langs,
     .iw-header-actions .iw-btn {
