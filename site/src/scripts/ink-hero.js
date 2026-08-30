@@ -267,9 +267,9 @@ export class InkHero {
     (document.scrollingElement || document.documentElement).scrollTop = 0;
     this.o.style.transition = this.TRANS;
     [this.enterTimer, this.floodTimer, this.coverTimer, this.dwellTimer, this.videoTimer, this.cleanTimer].forEach(clearTimeout);
-    this.entered = false; this.wipe = null; this.videoOn = false; this.inkOutAt = null;
+    this.entered = false; this.wipe = null; this.videoOn = false; this.inkOutAt = null; this.inkFreeze = false;
     // 退回玩墨态：停播并归零，下次点进去必定又是完整的一遍
-    if (this.wall) this.wall.style.opacity = '0';
+    if (this.wall) { this.wall.style.transition = ''; this.wall.style.opacity = '0'; }
     for (const v of this.videos) {
       if (v.pause) v.pause();
       try { v.currentTime = 0; } catch (e) {}
@@ -309,11 +309,16 @@ export class InkHero {
   showVideo() {
     this.videoOn = true;
     if (this.wall) {
+      // 视频墙先在墨底下就位（不走 .7s 淡入），墨整片退开时下面已经是成片画面，
+      // 中间不过白。Joe 2026-08-30：不要墨团溶解那一段。
+      this.wall.style.transition = 'none';
       this.wall.style.opacity = '1';
+      void this.wall.offsetWidth; // 强制回流，免得下一帧把 transition 补回来
       this.playVideo();
     }
-    // 视频淡入的同时墨层同步溶解：不这么做，视频铺满后墨块的深色边缘会一直
-    // 浮在视频上（Joe 反馈的"墨又出现"其实是这层残留描边）。
+    // 冻住墨形：泼墨那批墨点各自有寿命，盖满后先后到期，画面就碎成一团团墨块
+    // （Joe 不要的就是这个）。冻住后整层按 INK_OUT_DUR 均匀淡出，像一整张幕布退开。
+    this.inkFreeze = true;
     this.inkOutAt = this.t;
     this.cleanTimer = setTimeout(() => { this.pts = []; this.dirty = true; }, INK_OUT_DUR * 1000 + 120);
   }
@@ -321,7 +326,8 @@ export class InkHero {
     const age = this.t - p.born;
     const a = Math.min(1, age / 0.16), grow = a * (2 - a);
     const L = p.life != null ? p.life : this.linger(), hold = L * 0.3, fade = L * 0.7;
-    const d = age <= hold ? 1 : Math.pow(Math.max(0, 1 - (age - hold) / fade), 1.7);
+    // 冻结态（盖满后）：每滴墨都不再各自衰减，整层交给 computeCircles 均匀淡出
+    const d = this.inkFreeze ? 1 : age <= hold ? 1 : Math.pow(Math.max(0, 1 - (age - hold) / fade), 1.7);
     p._d = d; // 存衰减系数：computeCircles 拿它算整层淡出
     if (d <= 0) return 0;
     const wob = 1 + 0.15 * Math.sin(p.seed + this.t * 2.1) + 0.09 * Math.sin(p.seed * 2.7 - this.t * 3.3);
