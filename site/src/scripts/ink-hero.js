@@ -90,6 +90,15 @@ export class InkHero {
           if (v.preload === 'auto') continue;
           v.preload = 'auto';
           if (v.load) v.load();
+          // 预热解码器：数据到了就悄悄起播再暂停回第 0 秒。四段视频在首屏期间
+          // 就把首帧解出来，点击进入时才是"立刻有画面"——否则点下去要现解码，
+          // 第一下必然发涩（Joe：hero 视频加载不够丝滑）。静音视频不受自动播放策略限制。
+          v.addEventListener('loadeddata', () => {
+            const pr = v.play();
+            const settle = () => { try { v.pause(); v.currentTime = 0; } catch (e) {} };
+            if (pr && pr.then) pr.then(settle).catch(() => {});
+            else settle();
+          }, { once: true });
         }
       };
       if (this.tex) this.tex.addEventListener('canplaythrough', kick, { once: true });
@@ -259,6 +268,11 @@ export class InkHero {
     // 整段撤掉——点击后不再产生任何墨（不 startWipe），玩墨阶段的墨迹原样保留。
     this.sweep = null; this.wipe = null;
     this.playVideo(true); // 从第 0 秒起播（这次点击是用户手势，自动播放策略也拦不住）
+    // 定住画面再虚化：canvas 每帧重画的话，blur 就得逐帧重算一遍，进入那一下必顿。
+    // 定住后 GPU 只对一张静止位图做一次模糊，几乎零成本。
+    this.frozen = true;
+    this.dirty = false;
+    this.canvas.style.willChange = 'filter, opacity';
     this.canvas.style.transition = 'filter ' + ENTER_DUR + 's ease, opacity ' + ENTER_DUR + 's ease';
     this.canvas.style.filter = 'blur(26px)';
     this.canvas.style.opacity = '0';
@@ -278,9 +292,12 @@ export class InkHero {
     this.entered = false; this.wipe = null; this.videoOn = false; this.inkOutAt = null;
     // 退回玩墨态：停播并归零，下次点进去必定又是完整的一遍
     if (this.wall) { this.wall.style.transition = ''; this.wall.style.filter = ''; this.wall.style.opacity = '0'; }
+    this.frozen = false;
+    this.last = performance.now(); // 冻结期间时间没往前走，不重置的话解冻这一帧会跳一大步
     this.canvas.style.transition = 'none';
     this.canvas.style.filter = 'none';
     this.canvas.style.opacity = '1';
+    this.canvas.style.willChange = '';
     for (const v of this.videos) {
       if (v.pause) v.pause();
       try { v.currentTime = 0; } catch (e) {}
@@ -329,14 +346,21 @@ export class InkHero {
       this.playVideo();
       return;
     }
+    // 视频墙只做透明度淡入，不给它加 blur：四段视频一直在播，模糊正在播的视频
+    // 是逐帧重算，进入那一下会明显掉帧（Joe 反馈的「顿一下」）。虚化观感由上面
+    // 那层定住的玩墨画面负责，这层跟着淡进来就够。
     this.wall.style.transition = 'none';
-    this.wall.style.filter = 'blur(20px)';
     this.wall.style.opacity = '0';
+    this.wall.style.willChange = 'opacity';
     void this.wall.offsetWidth; // 先把起点定死，再开过渡，否则浏览器会合并成不动
-    this.wall.style.transition = 'filter ' + ENTER_DUR + 's ease, opacity ' + ENTER_DUR + 's ease';
-    this.wall.style.filter = 'blur(0px)';
+    this.wall.style.transition = 'opacity ' + ENTER_DUR + 's ease';
     this.wall.style.opacity = '1';
     this.playVideo();
+    // 过渡跑完就撤 will-change，别让这两层长期占着合成层
+    setTimeout(() => {
+      this.wall.style.willChange = '';
+      this.canvas.style.willChange = '';
+    }, ENTER_DUR * 1000 + 200);
   }
   ptR(p) {
     const age = this.t - p.born;
@@ -536,6 +560,9 @@ export class InkHero {
     if (!live && !this.sweep && !this.wipe) this.dirty = false;
   }
   frame() {
+    // 进入过场后画面已定住（frozen）：不再重画，blur 只对一张静止位图算一次。
+    // 继续挂 rAF 是为了 replay 解冻后能立刻接着跑。
+    if (this.frozen) { this.raf = requestAnimationFrame(() => this.frame()); return; }
     const now = performance.now();
     this.t += Math.min((now - this.last) / 1000, 0.05);
     this.last = now;
