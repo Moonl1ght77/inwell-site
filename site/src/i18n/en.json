@@ -58,10 +58,6 @@
   "fn.凉感": "Cool Touch",
   "techprev.kicker": "FABRIC TECHNOLOGY",
   "techprev.title": "Engineered Performance",
-  "techprev.desc1": "Fast-evaporating fibers pull moisture to the surface so the fabric dries in minutes, not hours.",
-  "techprev.desc2": "Warp and weft both stretch and recover, giving full range of motion without losing shape.",
-  "techprev.desc3": "A tight, UPF-rated weave blocks harmful rays while staying light enough to wear all day.",
-  "techprev.desc4": "An open-knit structure lets air pass through, keeping the wearer cool under heat and effort.",
   "techprev.cta": "See the Technology",
   "certs.title": "Certified & Trusted",
   "factory.kicker": "THE FACTORY",
@@ -165,5 +161,12 @@
   "tech.p4.l3": "Soaks through",
   "tech.p5.l3": "Sinks into fibres",
   "tech.p7.l3": "Wash cycles",
-  "detail.spec.backings": "Backing options"
+  "detail.spec.backings": "Backing options",
+  "techprev.s1": "Draws body heat away on contact — soft and never stuffy.",
+  "techprev.s2": "Wicks sweat off the skin and spreads it to evaporate fast.",
+  "techprev.s3": "UPF 50+ and 100+ grades, blocking UV while staying light.",
+  "techprev.s4": "Water-repellent finish rated grade 3–4: rain beads and rolls off.",
+  "techprev.s5": "Oil, stains and water all turned away before they sink in.",
+  "techprev.s6": "Made in part with SORONA® bio-based polymer: cool touch plus lasting antibacterial action.",
+  "techprev.s7": "Meets the 7A antibacterial grade, still effective after 150 washes."
 }

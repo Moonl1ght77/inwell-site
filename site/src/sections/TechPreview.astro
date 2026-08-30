@@ -3,11 +3,16 @@ import { t, localePath } from '../i18n/t.js';
 
 const { lang = 'en' } = Astro.props;
 
+// 七项与科技页同源：标题直接引 tech.tN，改一处两边一起变，不会再各说各话。
+// 摘要另起 techprev.sN——卡片里只放一句，科技页那段完整描述太长。
 const cards = [
-  { fn: '速干', descKey: 'techprev.desc1' },
-  { fn: '四面弹', descKey: 'techprev.desc2' },
-  { fn: '防晒', descKey: 'techprev.desc3' },
-  { fn: '透气', descKey: 'techprev.desc4' },
+  { id: 'cool', titleKey: 'tech.t1', descKey: 'techprev.s1' },
+  { id: 'dry', titleKey: 'tech.t2', descKey: 'techprev.s2' },
+  { id: 'uv', titleKey: 'tech.t3', descKey: 'techprev.s3' },
+  { id: 'water', titleKey: 'tech.t4', descKey: 'techprev.s4' },
+  { id: 'triple', titleKey: 'tech.t5', descKey: 'techprev.s5' },
+  { id: 'sorona', titleKey: 'tech.t6', descKey: 'techprev.s6' },
+  { id: 'antibac', titleKey: 'tech.t7', descKey: 'techprev.s7' },
 ];
 ---
 
@@ -21,7 +26,16 @@ const cards = [
     <div class="iw-techprev-grid">
       {cards.map((card, i) => (
         <div class="iw-tech-card" data-iw-reveal data-iw-delay={i}>
-          {card.fn === '速干' && (
+          {card.id === 'cool' && (
+            <svg class="iw-tech-icon" viewBox="0 0 56 56" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <g class="iw-tech-icon-wave">
+                <path d="M28 12v32M14 20l28 16M42 20 14 36" />
+                <path d="M28 12v32M14 20l28 16M42 20 14 36" opacity="0" />
+              </g>
+              <path d="M24 16l4 4 4-4M24 40l4-4 4 4" opacity="0.55" />
+            </svg>
+          )}
+          {card.id === 'dry' && (
             <svg class="iw-tech-icon" viewBox="0 0 56 56" fill="none" aria-hidden="true">
               <g class="iw-tech-icon-drop">
                 <path d="M28 9c0 0 12 15 12 24a12 12 0 1 1-24 0c0-9 12-24 12-24Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
@@ -29,32 +43,52 @@ const cards = [
               <line x1="17" y1="47" x2="39" y2="47" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.4" />
             </svg>
           )}
-          {card.fn === '四面弹' && (
-            <svg class="iw-tech-icon" viewBox="0 0 56 56" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="28" cy="28" r="2.5" fill="currentColor" stroke="none" />
-              <g class="iw-tech-icon-arrow-n"><path d="M28 26V13M23.5 17.5 28 13l4.5 4.5" /></g>
-              <g class="iw-tech-icon-arrow-s"><path d="M28 30v13M23.5 38.5 28 43l4.5-4.5" /></g>
-              <g class="iw-tech-icon-arrow-e"><path d="M30 28h13M38.5 23.5 43 28l-4.5 4.5" /></g>
-              <g class="iw-tech-icon-arrow-w"><path d="M26 28H13M17.5 23.5 13 28l4.5 4.5" /></g>
-            </svg>
-          )}
-          {card.fn === '防晒' && (
+          {card.id === 'uv' && (
             <svg class="iw-tech-icon" viewBox="0 0 56 56" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="28" cy="22" r="7" />
               <path d="M28 9v3M40 15l-2 2M43 25h-3M16 15l2 2M13 25h3" />
               <path class="iw-tech-icon-shield-arc" d="M11 32a17 17 0 0 0 34 0" stroke-dasharray="4 3" />
             </svg>
           )}
-          {card.fn === '透气' && (
+          {card.id === 'water' && (
             <svg class="iw-tech-icon" viewBox="0 0 56 56" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <g class="iw-tech-icon-wave">
-                <path d="M9 20q6-7 12 0t12 0t12 0" />
-                <path d="M9 28q6-7 12 0t12 0t12 0" opacity="0.6" />
-                <path d="M9 36q6-7 12 0t12 0t12 0" opacity="0.35" />
+              <g class="iw-tech-icon-drop">
+                <circle cx="28" cy="24" r="8" />
               </g>
+              <path d="M9 38q19-6 38 0" />
+              <path d="M9 45q19-6 38 0" opacity="0.4" />
+              <path d="M16 16l3 3M40 16l-3 3" opacity="0.5" />
             </svg>
           )}
-          <h3 class="iw-tech-card-title">{t(lang, 'fn.' + card.fn)}</h3>
+          {card.id === 'triple' && (
+            <svg class="iw-tech-icon" viewBox="0 0 56 56" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 34q20-8 40-2" />
+              <circle cx="17" cy="24" r="5" />
+              <circle cx="29" cy="21" r="4" />
+              <circle cx="40" cy="24" r="4.5" />
+              <path d="M8 41q20-8 40-2" opacity="0.4" />
+            </svg>
+          )}
+          {card.id === 'sorona' && (
+            <svg class="iw-tech-icon" viewBox="0 0 56 56" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <g class="iw-tech-icon-wave">
+                <path d="M8 28q7-10 14 0t14 0t12 0" />
+              </g>
+              <circle cx="16" cy="16" r="2.5" />
+              <circle cx="30" cy="13" r="2" />
+              <circle cx="26" cy="42" r="4" opacity="0.6" />
+              <circle cx="39" cy="40" r="3" opacity="0.6" />
+            </svg>
+          )}
+          {card.id === 'antibac' && (
+            <svg class="iw-tech-icon" viewBox="0 0 56 56" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path class="iw-tech-icon-shield-arc" d="M28 8l15 6v12c0 11-7 18-15 22-8-4-15-11-15-22V14l15-6Z" />
+              <circle cx="22" cy="25" r="3" opacity="0.75" />
+              <circle cx="33" cy="23" r="2.2" opacity="0.5" />
+              <circle cx="28" cy="33" r="2.6" opacity="0.35" />
+            </svg>
+          )}
+          <h3 class="iw-tech-card-title">{t(lang, card.titleKey)}</h3>
           <p class="iw-tech-card-desc">{t(lang, card.descKey)}</p>
         </div>
       ))}
