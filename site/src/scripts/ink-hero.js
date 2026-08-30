@@ -1,12 +1,16 @@
 // InWELL Ink Hero — 独立站版（无依赖 vanilla JS，从 Design Component 原型移植）
 // 流程：全屏白底黑巨字 + 鼠标墨迹透出字母动画视频（视频里的字对齐巨字）
-// → 点击：泼一次墨（墨里露四联视频墙当前画面）→ 盖满后视频墙淡入
+// → 点击：玩墨层整片虚化淡出、四联视频墙同时虚化淡入（Joe 2026-08-30 定：
+//    只要虚化过渡，不要泼墨铺满那一段）
 // → 滚轮：面板随滚动 1:1 上移让位给正文（展厅拉远已撤，2026-08-29）。
 // 用法见 InkHero.astro；派发 window 'iw:loaded'（与原 Loader 契约一致）。
 
 // 视频起播后墨层强制溶解的时长（秒）：与视频墙的 .7s 淡入大致同步，
 // 墨溶在视频里，不会有残留描边挂在画面上
 const INK_OUT_DUR = 0.55;
+
+// 点击进入的虚化交接时长（秒）：玩墨层虚化淡出 与 视频墙虚化淡入 同步跑完
+const ENTER_DUR = 0.7;
 
 // ---- 四联斜切视频墙（跑步/网球/瑜伽/高尔夫）----
 // 三条平行斜线把画面切成四个等份斜条（Joe 手绘定的版式）。几何只此一份：
@@ -249,15 +253,19 @@ export class InkHero {
       this.o.style.height = '100svh';
       this.root.style.height = 'calc(100svh - ' + off + 'px)';
     };
-    if (instant) { this.showVideo(); arm(); return; }
-    // Joe 定稿的过渡：不闪白、保留泼墨、墨滴里露的是视频（不是图 1）。
-    // 先偷偷起播视频给 canvas 供帧（<video> 本身仍 opacity 0）→ 收框+快速渐墨
-    // → 泼墨（paintTex 进入态画视频帧）→ 盖满后真 <video> 同画面淡入 → 墨散。
+    if (instant) { this.showVideo(true); arm(); return; }
+    // 过场 = 纯虚化交接（Joe 2026-08-30 定）：玩墨那层整片虚化淡出，视频墙同时
+    // 从虚化淡入。原先点击后是「泼墨铺满 + 墨形里露视频」，Joe 判它是墨团在溶解，
+    // 整段撤掉——点击后不再产生任何墨（不 startWipe），玩墨阶段的墨迹原样保留。
     this.sweep = null; this.wipe = null;
-    this.pts = []; this.dirty = true;
     this.playVideo(true); // 从第 0 秒起播（这次点击是用户手势，自动播放策略也拦不住）
-    this.floodTimer = setTimeout(() => this.startWipe(), 450);
-    this.enterTimer = setTimeout(arm, 1000);
+    this.canvas.style.transition = 'filter ' + ENTER_DUR + 's ease, opacity ' + ENTER_DUR + 's ease';
+    this.canvas.style.filter = 'blur(26px)';
+    this.canvas.style.opacity = '0';
+    this.showVideo();
+    // 虚化完再清点，免得清早了 canvas 上先秃一块
+    this.cleanTimer = setTimeout(() => { this.pts = []; this.dirty = true; }, ENTER_DUR * 1000 + 120);
+    this.enterTimer = setTimeout(arm, ENTER_DUR * 1000 + 250);
   }
   replay() {
     if (!this.entered) return;
@@ -267,9 +275,12 @@ export class InkHero {
     (document.scrollingElement || document.documentElement).scrollTop = 0;
     this.o.style.transition = this.TRANS;
     [this.enterTimer, this.floodTimer, this.coverTimer, this.dwellTimer, this.videoTimer, this.cleanTimer].forEach(clearTimeout);
-    this.entered = false; this.wipe = null; this.videoOn = false; this.inkOutAt = null; this.inkFreeze = false;
+    this.entered = false; this.wipe = null; this.videoOn = false; this.inkOutAt = null;
     // 退回玩墨态：停播并归零，下次点进去必定又是完整的一遍
-    if (this.wall) { this.wall.style.transition = ''; this.wall.style.opacity = '0'; }
+    if (this.wall) { this.wall.style.transition = ''; this.wall.style.filter = ''; this.wall.style.opacity = '0'; }
+    this.canvas.style.transition = 'none';
+    this.canvas.style.filter = 'none';
+    this.canvas.style.opacity = '1';
     for (const v of this.videos) {
       if (v.pause) v.pause();
       try { v.currentTime = 0; } catch (e) {}
@@ -306,28 +317,33 @@ export class InkHero {
     }
   }
 
-  showVideo() {
+  // 视频墙虚化淡入，跟玩墨层的虚化淡出对着走，两层在中途交接。
+  // instant=true 走减少动效路径：直接就位，不做过渡。
+  showVideo(instant) {
     this.videoOn = true;
-    if (this.wall) {
-      // 视频墙先在墨底下就位（不走 .7s 淡入），墨整片退开时下面已经是成片画面，
-      // 中间不过白。Joe 2026-08-30：不要墨团溶解那一段。
+    if (!this.wall) return;
+    if (instant) {
       this.wall.style.transition = 'none';
+      this.wall.style.filter = 'none';
       this.wall.style.opacity = '1';
-      void this.wall.offsetWidth; // 强制回流，免得下一帧把 transition 补回来
       this.playVideo();
+      return;
     }
-    // 冻住墨形：泼墨那批墨点各自有寿命，盖满后先后到期，画面就碎成一团团墨块
-    // （Joe 不要的就是这个）。冻住后整层按 INK_OUT_DUR 均匀淡出，像一整张幕布退开。
-    this.inkFreeze = true;
-    this.inkOutAt = this.t;
-    this.cleanTimer = setTimeout(() => { this.pts = []; this.dirty = true; }, INK_OUT_DUR * 1000 + 120);
+    this.wall.style.transition = 'none';
+    this.wall.style.filter = 'blur(20px)';
+    this.wall.style.opacity = '0';
+    void this.wall.offsetWidth; // 先把起点定死，再开过渡，否则浏览器会合并成不动
+    this.wall.style.transition = 'filter ' + ENTER_DUR + 's ease, opacity ' + ENTER_DUR + 's ease';
+    this.wall.style.filter = 'blur(0px)';
+    this.wall.style.opacity = '1';
+    this.playVideo();
   }
   ptR(p) {
     const age = this.t - p.born;
     const a = Math.min(1, age / 0.16), grow = a * (2 - a);
     const L = p.life != null ? p.life : this.linger(), hold = L * 0.3, fade = L * 0.7;
     // 冻结态（盖满后）：每滴墨都不再各自衰减，整层交给 computeCircles 均匀淡出
-    const d = this.inkFreeze ? 1 : age <= hold ? 1 : Math.pow(Math.max(0, 1 - (age - hold) / fade), 1.7);
+    const d = age <= hold ? 1 : Math.pow(Math.max(0, 1 - (age - hold) / fade), 1.7);
     p._d = d; // 存衰减系数：computeCircles 拿它算整层淡出
     if (d <= 0) return 0;
     const wob = 1 + 0.15 * Math.sin(p.seed + this.t * 2.1) + 0.09 * Math.sin(p.seed * 2.7 - this.t * 3.3);
