@@ -24,12 +24,10 @@
 #    不然服务起来后第一次写日志会因为没权限创建文件而报错：
 #      sudo touch /opt/inwell-inquiry/inquiries.log && sudo chown www-data:www-data /opt/inwell-inquiry/inquiries.log
 #
-# 4. 换真实域名（两处都要换，漏一处都出事）：
-#    a) deploy/Caddyfile 里的 example.com / www.example.com
-#    b) site/astro.config.mjs 里的 site: 'https://example.com'
-#       ——这个值烧进每一页的 canonical/hreflang/og:url，忘改等于全站 canonical 指到别人的域名。
-#       改完要重新跑本脚本（会重新 build）。
-#    然后放 Caddyfile：
+# 4. 域名 inwelltex.com 已于 2026-08-30 填进两处（deploy/Caddyfile + site/astro.config.mjs 的 site）。
+#    换域名时这两处必须同步改，漏一处全站 canonical/hreflang/og:url 就指到别的域名，改完要重跑本脚本（会重新 build）。
+#    DNS 前置：DNSPod 里 @ 和 www 两条 A 记录都指向服务器公网 IP，解析生效后 Caddy 才签得下证书。
+#    放 Caddyfile：
 #      sudo cp deploy/Caddyfile /etc/caddy/Caddyfile
 #      sudo systemctl reload caddy
 #

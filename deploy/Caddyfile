@@ -1,6 +1,6 @@
-# 部署时把下面两处 example.com / www.example.com 换成真实域名，再放到服务器的 /etc/caddy/Caddyfile
+# 正式域名 inwelltex.com（2026-08-29 注册，DNSPod 托管）。放到服务器的 /etc/caddy/Caddyfile 后 caddy reload 即自动签 HTTPS 证书。
 
-example.com, www.example.com {
+inwelltex.com, www.inwelltex.com {
 	encode gzip zstd
 
 	# /api/* 优先反代到询盘接口，其余走静态文件——handle 块互斥（switch 语义），
