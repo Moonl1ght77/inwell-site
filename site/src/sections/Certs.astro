@@ -3,14 +3,19 @@ import { t } from '../i18n/t.js';
 
 const { lang = 'en' } = Astro.props;
 
-// 真实认证（商家证书 2026-08-25 核实）：OEKO-TEX 2607232（Class I，至 2027-07）、
+// 前三项有商家证书原件核实过（2026-08-25）：OEKO-TEX 2607232（Class I，至 2027-07）、
 // GRS 4.0 SGC-GRC07006（SGS，至 2026-07-15）、Higg FEM 2025（Cascale）。
-// Text-only for now; swap `name` for a `logo` field once real cert artwork arrives.
+// 后三项来自官方宣传册 PAGE 16「Certifications, Testing & Compliance」——
+// CMA / CNAS / ilac-MRA 是检测实验室的资质，不是面料认证，所以单列一组、
+// 文案上说清楚是实验室资质，别跟面料认证混为一谈。
+// 仍是纯文字：等商家给证书图再换成 logo。
 const badges = [
   { name: 'OEKO-TEX® STANDARD 100 · Class I' },
   { name: 'GRS 4.0 (Global Recycled Standard)' },
   { name: 'Higg FEM Verified' },
+  { name: 'SGS · GRS / RCS / OCS' },
 ];
+const labMarks = ['CMA', 'CNAS', 'ilac-MRA'];
 ---
 
 <section class="iw-section iw-certs">
@@ -21,6 +26,16 @@ const badges = [
         <div class="iw-cert-badge">{b.name}</div>
       ))}
     </div>
+
+    <p class="iw-certs-sub">
+      {t(lang, 'certs.lab')}
+      <span class="iw-certs-marks">{labMarks.join(' · ')}</span>
+    </p>
+
+    <p class="iw-certs-sub">
+      {t(lang, 'certs.yarn')}
+      <span class="iw-certs-marks">{t(lang, 'certs.yarnList')}</span>
+    </p>
   </div>
 </section>
 
@@ -28,6 +43,20 @@ const badges = [
   .iw-certs {
     padding-top: 48px;
     padding-bottom: 48px;
+  }
+
+  .iw-certs-sub {
+    margin: 14px 0 0;
+    font-size: 13.5px;
+    color: var(--iw-gray-600);
+    text-align: center;
+    line-height: 1.7;
+  }
+
+  .iw-certs-marks {
+    color: var(--iw-ink);
+    font-weight: 600;
+    margin-left: 6px;
   }
 
   .iw-certs-inner {
