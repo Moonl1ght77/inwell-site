@@ -19,8 +19,18 @@ for (const route of ROUTES) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   const consoleErrors = [];
   const failedReqs = [];
-  page.on('console', (m) => m.type() === 'error' && consoleErrors.push(m.text().slice(0, 120)));
-  page.on('requestfailed', (r) => failedReqs.push(`${r.url().slice(-60)} ${r.failure()?.errorText}`));
+  // 故意访问的 404 路由，页面自己那条 404 报错是预期的
+  page.on('console', (m) => {
+    if (m.type() !== 'error') return;
+    if (route.includes('404-check') && /status of 404/.test(m.text())) return;
+    consoleErrors.push(m.text().slice(0, 120));
+  });
+  page.on('requestfailed', (r) => {
+    // 首屏四段运动片是轮播的，切下一段时浏览器会取消上一段的缓冲 = ERR_ABORTED，不是错。
+    // 视频真的没了会走 404，下面 response 那条照样抓得到，所以放过它不漏检。
+    if (r.resourceType() === 'media' && r.failure()?.errorText === 'net::ERR_ABORTED') return;
+    failedReqs.push(`${r.url().slice(-60)} ${r.failure()?.errorText}`);
+  });
   page.on('response', (r) => {
     if (r.status() >= 400 && !route.includes('404-check')) failedReqs.push(`${r.status()} ${r.url().slice(-60)}`);
   });
