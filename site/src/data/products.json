@@ -1038,8 +1038,16 @@
       "休闲上衣"
     ],
     "moq": "",
-    "images": [],
-    "imagesLarge": [],
+    "images": [
+      "/img/products/wbi04-1-640.webp",
+      "/img/products/wbi04-2-640.webp",
+      "/img/products/wbi04-3-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/wbi04-1-1600.webp",
+      "/img/products/wbi04-2-1600.webp",
+      "/img/products/wbi04-3-1600.webp"
+    ],
     "descriptionEn": "Ripple Jacquard (art. WBI04): 165 gsm, 172 cm usable width; Nylon 82% Spandex 18%.",
     "backings": []
   },
@@ -1228,8 +1236,16 @@
       "休闲上衣"
     ],
     "moq": "",
-    "images": [],
-    "imagesLarge": [],
+    "images": [
+      "/img/products/waj0161-1-640.webp",
+      "/img/products/waj0161-2-640.webp",
+      "/img/products/waj0161-3-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/waj0161-1-1600.webp",
+      "/img/products/waj0161-2-1600.webp",
+      "/img/products/waj0161-3-1600.webp"
+    ],
     "descriptionEn": "IceFlow Butterfly Mesh 2 (art. WAJ0161): 170 gsm, 160 cm usable width; Nylon 88% Spandex 12%.",
     "backings": []
   },
@@ -1325,8 +1341,16 @@
       "休闲上衣"
     ],
     "moq": "",
-    "images": [],
-    "imagesLarge": [],
+    "images": [
+      "/img/products/waj0031-1-640.webp",
+      "/img/products/waj0031-2-640.webp",
+      "/img/products/waj0031-3-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/waj0031-1-1600.webp",
+      "/img/products/waj0031-2-1600.webp",
+      "/img/products/waj0031-3-1600.webp"
+    ],
     "descriptionEn": "IceFlow Rib (art. WAJ0031): 170 gsm, 160 cm usable width; Nylon 88% Spandex 12%.",
     "backings": []
   },
@@ -3081,8 +3105,16 @@
       "外套内衬"
     ],
     "moq": "",
-    "images": [],
-    "imagesLarge": [],
+    "images": [
+      "/img/products/wj001-1-640.webp",
+      "/img/products/wj001-2-640.webp",
+      "/img/products/wj001-3-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/wj001-1-1600.webp",
+      "/img/products/wj001-2-1600.webp",
+      "/img/products/wj001-3-1600.webp"
+    ],
     "descriptionEn": "Ultralight Swim Knit 1 (art. WJ001): 120 gsm, 160 cm usable width; Nylon 84% Spandex 16%.",
     "backings": []
   },
@@ -3302,8 +3334,16 @@
       "外套内衬"
     ],
     "moq": "",
-    "images": [],
-    "imagesLarge": [],
+    "images": [
+      "/img/products/wbi0001-31-1-1-640.webp",
+      "/img/products/wbi0001-31-1-2-640.webp",
+      "/img/products/wbi0001-31-1-3-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/wbi0001-31-1-1-1600.webp",
+      "/img/products/wbi0001-31-1-2-1600.webp",
+      "/img/products/wbi0001-31-1-3-1600.webp"
+    ],
     "descriptionEn": "Raw-Edge Knit 2 (art. WBI0001/31#-1随身裁): 140-145 gsm, 160 cm usable width; Polyester 82% Spandex 18%.",
     "backings": []
   },
@@ -4300,8 +4340,16 @@
       "运动内衣"
     ],
     "moq": "",
-    "images": [],
-    "imagesLarge": [],
+    "images": [
+      "/img/products/wan0021-1-640.webp",
+      "/img/products/wan0021-2-640.webp",
+      "/img/products/wan0021-3-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/wan0021-1-1600.webp",
+      "/img/products/wan0021-2-1600.webp",
+      "/img/products/wan0021-3-1600.webp"
+    ],
     "descriptionEn": "BareFeel Nylon Double-Face (art. WAN0021): 220 gsm, 160 cm usable width; Nylon 75% Spandex 25%.",
     "backings": []
   },
@@ -4421,8 +4469,16 @@
       "运动内衣"
     ],
     "moq": "",
-    "images": [],
-    "imagesLarge": [],
+    "images": [
+      "/img/products/e0602-e0602-1-640.webp",
+      "/img/products/e0602-e0602-2-640.webp",
+      "/img/products/e0602-e0602-3-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/e0602-e0602-1-1600.webp",
+      "/img/products/e0602-e0602-2-1600.webp",
+      "/img/products/e0602-e0602-3-1600.webp"
+    ],
     "descriptionEn": "Raw-Edge Knit 1 (art. E0602/E0602): 170 gsm, 165 cm usable width; Polyester 90% Spandex 10%.",
     "backings": []
   },
@@ -4802,8 +4858,16 @@
       "休闲裤"
     ],
     "moq": "",
-    "images": [],
-    "imagesLarge": [],
+    "images": [
+      "/img/products/jaj0021-1-640.webp",
+      "/img/products/jaj0021-2-640.webp",
+      "/img/products/jaj0021-3-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/jaj0021-1-1600.webp",
+      "/img/products/jaj0021-2-1600.webp",
+      "/img/products/jaj0021-3-1600.webp"
+    ],
     "descriptionEn": "Nylon Double Warp Plain 2 (art. JAJ0021): 170 gsm, 160 cm usable width; Nylon 79% Spandex 21%.",
     "backings": []
   },
@@ -4850,8 +4914,16 @@
       "休闲裤"
     ],
     "moq": "",
-    "images": [],
-    "imagesLarge": [],
+    "images": [
+      "/img/products/jai0011-1-640.webp",
+      "/img/products/jai0011-2-640.webp",
+      "/img/products/jai0011-3-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/jai0011-1-1600.webp",
+      "/img/products/jai0011-2-1600.webp",
+      "/img/products/jai0011-3-1600.webp"
+    ],
     "descriptionEn": "Fine Warp Stripe 1 (art. JAI0011): 160 gsm, 160 cm usable width; Nylon 78% Spandex 22%.",
     "backings": []
   },
@@ -4874,8 +4946,16 @@
       "休闲裤"
     ],
     "moq": "",
-    "images": [],
-    "imagesLarge": [],
+    "images": [
+      "/img/products/jai0071-1-640.webp",
+      "/img/products/jai0071-2-640.webp",
+      "/img/products/jai0071-3-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/jai0071-1-1600.webp",
+      "/img/products/jai0071-2-1600.webp",
+      "/img/products/jai0071-3-1600.webp"
+    ],
     "descriptionEn": "Fine Warp Stripe 2 (art. JAI0071): 160 gsm, 160 cm usable width; Nylon 80% Spandex 20%.",
     "backings": []
   },
@@ -4922,8 +5002,16 @@
       "休闲裤"
     ],
     "moq": "",
-    "images": [],
-    "imagesLarge": [],
+    "images": [
+      "/img/products/jai0021-1-640.webp",
+      "/img/products/jai0021-2-640.webp",
+      "/img/products/jai0021-3-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/jai0021-1-1600.webp",
+      "/img/products/jai0021-2-1600.webp",
+      "/img/products/jai0021-3-1600.webp"
+    ],
     "descriptionEn": "Wide Warp Stripe (art. JAI0021): 160 gsm, 160 cm usable width; Nylon 72% Spandex 28%.",
     "backings": []
   },
@@ -4946,8 +5034,16 @@
       "休闲裤"
     ],
     "moq": "",
-    "images": [],
-    "imagesLarge": [],
+    "images": [
+      "/img/products/wai0193-1-640.webp",
+      "/img/products/wai0193-2-640.webp",
+      "/img/products/wai0193-3-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/wai0193-1-1600.webp",
+      "/img/products/wai0193-2-1600.webp",
+      "/img/products/wai0193-3-1600.webp"
+    ],
     "descriptionEn": "Track Stripe (art. WAI0193): 160 gsm, 160 cm usable width; Nylon 79% Spandex 21%.",
     "backings": []
   },
@@ -4970,8 +5066,16 @@
       "休闲裤"
     ],
     "moq": "",
-    "images": [],
-    "imagesLarge": [],
+    "images": [
+      "/img/products/jai0013-1-640.webp",
+      "/img/products/jai0013-2-640.webp",
+      "/img/products/jai0013-3-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/jai0013-1-1600.webp",
+      "/img/products/jai0013-2-1600.webp",
+      "/img/products/jai0013-3-1600.webp"
+    ],
     "descriptionEn": "Fine Check (art. JAI0013): 165 gsm, 160 cm usable width; Nylon 79% Spandex 21%.",
     "backings": []
   },
@@ -5018,8 +5122,16 @@
       "休闲裤"
     ],
     "moq": "",
-    "images": [],
-    "imagesLarge": [],
+    "images": [
+      "/img/products/jai0041-1-640.webp",
+      "/img/products/jai0041-2-640.webp",
+      "/img/products/jai0041-3-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/jai0041-1-1600.webp",
+      "/img/products/jai0041-2-1600.webp",
+      "/img/products/jai0041-3-1600.webp"
+    ],
     "descriptionEn": "Step Stripe 1 (art. JAI0041): 160 gsm, 160 cm usable width; Nylon 81% Spandex 19%.",
     "backings": []
   },
@@ -5042,8 +5154,16 @@
       "休闲裤"
     ],
     "moq": "",
-    "images": [],
-    "imagesLarge": [],
+    "images": [
+      "/img/products/jai0081-1-640.webp",
+      "/img/products/jai0081-2-640.webp",
+      "/img/products/jai0081-3-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/jai0081-1-1600.webp",
+      "/img/products/jai0081-2-1600.webp",
+      "/img/products/jai0081-3-1600.webp"
+    ],
     "descriptionEn": "Step Stripe 2 (art. JAI0081): 165 gsm, 160 cm usable width; Nylon 83% Spandex 17%.",
     "backings": []
   },
@@ -5292,8 +5412,16 @@
       "休闲裤"
     ],
     "moq": "",
-    "images": [],
-    "imagesLarge": [],
+    "images": [
+      "/img/products/jbj0011-1-640.webp",
+      "/img/products/jbj0011-2-640.webp",
+      "/img/products/jbj0011-3-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/jbj0011-1-1600.webp",
+      "/img/products/jbj0011-2-1600.webp",
+      "/img/products/jbj0011-3-1600.webp"
+    ],
     "descriptionEn": "Step Stripe 3 (art. JBJ0011): 160 gsm, 160 cm usable width; Polyester 84% Spandex 16%.",
     "backings": []
   },
@@ -5340,8 +5468,16 @@
       "休闲裤"
     ],
     "moq": "",
-    "images": [],
-    "imagesLarge": [],
+    "images": [
+      "/img/products/jbi008-1-640.webp",
+      "/img/products/jbi008-2-640.webp",
+      "/img/products/jbi008-3-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/jbi008-1-1600.webp",
+      "/img/products/jbi008-2-1600.webp",
+      "/img/products/jbi008-3-1600.webp"
+    ],
     "descriptionEn": "Poly Track Stripe (art. JBI008): 160 gsm, 160 cm usable width; Polyester 80% Spandex 20%.",
     "backings": []
   },
@@ -5364,8 +5500,16 @@
       "休闲裤"
     ],
     "moq": "",
-    "images": [],
-    "imagesLarge": [],
+    "images": [
+      "/img/products/jbi001-1-640.webp",
+      "/img/products/jbi001-2-640.webp",
+      "/img/products/jbi001-3-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/jbi001-1-1600.webp",
+      "/img/products/jbi001-2-1600.webp",
+      "/img/products/jbi001-3-1600.webp"
+    ],
     "descriptionEn": "Poly Fine Check (art. JBI001): 165 gsm, 165 cm usable width; Polyester 79% Spandex 21%.",
     "backings": []
   },
@@ -5436,8 +5580,16 @@
       "休闲裤"
     ],
     "moq": "",
-    "images": [],
-    "imagesLarge": [],
+    "images": [
+      "/img/products/jbi0011-1-640.webp",
+      "/img/products/jbi0011-2-640.webp",
+      "/img/products/jbi0011-3-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/jbi0011-1-1600.webp",
+      "/img/products/jbi0011-2-1600.webp",
+      "/img/products/jbi0011-3-1600.webp"
+    ],
     "descriptionEn": "Raw-Edge Wide Stripe (art. JBI0011): 160 gsm, 160 cm usable width; Polyester 80% Spandex 20%.",
     "backings": []
   },
@@ -5460,8 +5612,16 @@
       "休闲裤"
     ],
     "moq": "",
-    "images": [],
-    "imagesLarge": [],
+    "images": [
+      "/img/products/jbi0021-1-640.webp",
+      "/img/products/jbi0021-2-640.webp",
+      "/img/products/jbi0021-3-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/jbi0021-1-1600.webp",
+      "/img/products/jbi0021-2-1600.webp",
+      "/img/products/jbi0021-3-1600.webp"
+    ],
     "descriptionEn": "Raw-Edge Fine Stripe (art. JBI0021/随意裁细条): 160 gsm, 160 cm usable width; Polyester 78% Spandex 22%.",
     "backings": []
   },
@@ -5484,8 +5644,22 @@
       "户外运动服"
     ],
     "moq": "",
-    "images": [],
-    "imagesLarge": [],
+    "images": [
+      "/img/products/wj002-1-640.webp",
+      "/img/products/wj002-2-640.webp",
+      "/img/products/wj002-3-640.webp",
+      "/img/products/wj002-4-640.webp",
+      "/img/products/wj002-5-640.webp",
+      "/img/products/wj002-6-640.webp"
+    ],
+    "imagesLarge": [
+      "/img/products/wj002-1-1600.webp",
+      "/img/products/wj002-2-1600.webp",
+      "/img/products/wj002-3-1600.webp",
+      "/img/products/wj002-4-1600.webp",
+      "/img/products/wj002-5-1600.webp",
+      "/img/products/wj002-6-1600.webp"
+    ],
     "descriptionEn": "IceFlow Yarn 4 (art. WJ002): 175 gsm, 160 cm usable width; Nylon 88% Spandex 12%.",
     "backings": []
   },

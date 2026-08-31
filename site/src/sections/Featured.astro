@@ -4,7 +4,9 @@ import ProductCard from '../components/ProductCard.astro';
 import allProducts from '../data/products.json';
 
 const { lang = 'en' } = Astro.props;
-const products = allProducts.slice(0, 6);
+// 有商家实拍的排前面（2026-08-31 兴裕泰实拍到手，21 款有图）——首页明星面料位是全站
+// 最该放真照片的地方，其余款走组织结构示意图，不该占这个位。图补齐后这行自然失效。
+const products = [...allProducts].sort((a, b) => b.images.length - a.images.length).slice(0, 6);
 ---
 
 <section class="iw-section iw-featured">
