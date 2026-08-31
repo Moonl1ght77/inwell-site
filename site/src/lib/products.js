@@ -1,0 +1,13 @@
+// 全站唯一的产品列表入口。别再直接 import ../data/products.json——那样这里的过滤会被绕过。
+//
+// 2026-08-31 Joe 定：**站上只出有商家实拍的款**，没图的不显示。
+// products.json 里 272 条一条不删（货号、成分、克重都留着，管线也照常整体重建），
+// 只在这一层挡住。商家补拍的图一落进 site/public/img/products/，
+// build-from-quote.js 重跑就把 images 填上，对应的款自动回到站上——不用改代码。
+//
+// 要临时看全量（比如核对数据），把下面这行改成 export const products = allProducts;
+import allProducts from '../data/products.json';
+
+export const products = allProducts.filter((p) => p.images.length > 0);
+
+export { allProducts };

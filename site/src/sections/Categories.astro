@@ -1,6 +1,6 @@
 ---
 import { t, localePath } from '../i18n/t.js';
-import products from '../data/products.json';
+import { products } from '../lib/products.js';
 
 const { lang = 'en' } = Astro.props;
 
@@ -8,21 +8,6 @@ const { lang = 'en' } = Astro.props;
 // count 构建时从 products.json 实拍统计，加减产品自动同步（Joe 2026-08-25 定，弃手写数）
 const countByCat = {};
 for (const p of products) countByCat[p.category] = (countByCat[p.category] || 0) + 1;
-
-// 样例期占位数（Joe 2026-08-25 定）：products.json 还是 8 款手写样例时卡上显 1 太寒酸，
-// 先用商家口头盘点数撑演示；真 Excel 首批即 ≥20 款，导入后自动切真实统计，此表随即失效
-const SAMPLE_THRESHOLD = 20;
-const isSampleData = products.length < SAMPLE_THRESHOLD;
-const plannedCount = {
-  瑜伽面料: 11,
-  泳装面料: 22,
-  防晒面料: 19,
-  T恤面料: 43,
-  运动休闲套装面料: 41,
-  商务休闲polo系列: 7,
-  保暖套装面料: 2,
-  印花系列: 18,
-};
 
 // img：Unsplash 免费商用授权实拍（2026-08-25 Joe 定），640×800 已裁 4:5，卡上再压品牌紫 soft-light 层统一调性
 const categories = [
@@ -39,7 +24,7 @@ const categories = [
 ]
   .map((c) => ({
     ...c,
-    count: isSampleData ? plannedCount[c.key] || 0 : countByCat[c.key] || 0,
+    count: countByCat[c.key] || 0,
   }))
   // 0 件的分类不上环——点进去空列表比少一张卡更难看（列表页的分类 chip 同规矩）
   .filter((c) => c.count > 0);

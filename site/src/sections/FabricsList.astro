@@ -1,7 +1,7 @@
 ---
 import { t } from '../i18n/t.js';
 import ProductCard from '../components/ProductCard.astro';
-import allProducts from '../data/products.json';
+import { products as allProducts } from '../lib/products.js';
 import { CATEGORIES as categories } from '../lib/categories.js';
 
 const { lang = 'en' } = Astro.props;

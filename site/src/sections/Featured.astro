@@ -1,11 +1,11 @@
 ---
 import { t } from '../i18n/t.js';
 import ProductCard from '../components/ProductCard.astro';
-import allProducts from '../data/products.json';
+import { products as allProducts } from '../lib/products.js';
 
 const { lang = 'en' } = Astro.props;
-// 有商家实拍的排前面（2026-08-31 兴裕泰实拍到手，21 款有图）——首页明星面料位是全站
-// 最该放真照片的地方，其余款走组织结构示意图，不该占这个位。图补齐后这行自然失效。
+// 有实拍的排前面。lib/products.js 现在只放行有图的款，这行是双保险——
+// 哪天把过滤放开，首页明星面料位也不会被示意图占掉。
 const products = [...allProducts].sort((a, b) => b.images.length - a.images.length).slice(0, 6);
 ---
 

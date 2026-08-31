@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProductDetail from '../../sections/ProductDetail.astro';
-import products from '../../data/products.json';
+import { products } from '../../lib/products.js';
 
 export function getStaticPaths() {
   return products.map((product) => ({ params: { handle: product.handle }, props: { product } }));
