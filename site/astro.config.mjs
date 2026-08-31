@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
@@ -10,4 +11,10 @@ export default defineConfig({
     locales: ['en', 'zh', 'bn'],
     routing: { prefixDefaultLocale: false },
   },
+  // 官方 sitemap 集成：三语路由自动带 hreflang 互指，博客等动态路由也一并收录。
+  integrations: [
+    sitemap({
+      i18n: { defaultLocale: 'en', locales: { en: 'en', zh: 'zh-CN', bn: 'bn-BD' } },
+    }),
+  ],
 });
