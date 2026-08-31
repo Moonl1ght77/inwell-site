@@ -7,8 +7,15 @@ const { lang = 'en' } = Astro.props;
 const posts = await postsFor(lang);
 
 const shortDate = (d) => fmtDate(d, lang, { month: 'short', day: 'numeric', year: 'numeric' });
-// 阅读时长：正文词数 / 200wpm，向上取整保底 1 分钟
-const readMins = (body) => Math.max(1, Math.ceil((body || '').split(/\s+/).length / 200));
+// 阅读时长：拉丁按词（200 词/分），中文按字（350 字/分），孟语按字（500 字/分）。
+// 原来一律按空格切词——中文正文没有空格，整篇被算成几个"词"，中文页每篇都显示"1 分钟"。
+const readMins = (body) => {
+  const t = body || '';
+  const cjk = (t.match(/[\u4e00-\u9fff]/g) || []).length;
+  const bn = (t.match(/[\u0980-\u09ff]/g) || []).length;
+  const latin = t.replace(/[\u4e00-\u9fff\u0980-\u09ff]/g, ' ').split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(cjk / 350 + bn / 500 + latin / 200));
+};
 ---
 
 <section class="iw-section iw-blog">
@@ -78,17 +85,19 @@ const readMins = (body) => Math.max(1, Math.ceil((body || '').split(/\s+/).lengt
     overflow: hidden;
   }
 
+  /* 收起态：固定窄条（书脊）。展开板吃掉剩下的宽度，跟篇数无关——
+     用比例分配的话，篇数一多展开板就窄到触发不了 @container 的 380px 阈值。 */
   .iw-blog-panel {
     position: relative;
-    flex: 1 1 0;
+    flex: 0 0 clamp(96px, 8%, 132px);
     container-type: inline-size;
     display: block;
-    padding: clamp(24px, 3vw, 44px);
+    padding: clamp(24px, 3vw, 44px) clamp(12px, 1.4vw, 20px);
     text-decoration: none;
     color: var(--iw-ink);
     background: #fff;
     overflow: hidden;
-    transition: flex-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.4s ease;
+    transition: flex-basis 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.4s ease;
   }
 
   .iw-blog-panel + .iw-blog-panel {
@@ -97,18 +106,18 @@ const readMins = (body) => Math.max(1, Math.ceil((body || '').split(/\s+/).lengt
 
   /* 默认：最新一篇（首块）展开 */
   .iw-blog-panel:first-child {
-    flex-grow: 6;
+    flex: 1 1 auto;
   }
 
   /* 光标进入条带：全体回收，指到谁谁撑开；键盘 focus 同理 */
   .iw-blog-strip:hover .iw-blog-panel,
   .iw-blog-strip:focus-within .iw-blog-panel {
-    flex-grow: 1;
+    flex: 0 0 clamp(96px, 8%, 132px);
   }
 
   .iw-blog-strip .iw-blog-panel:hover,
   .iw-blog-strip .iw-blog-panel:focus-visible {
-    flex-grow: 6;
+    flex: 1 1 auto;
     background: #faf8ff;
   }
 
@@ -215,6 +224,13 @@ const readMins = (body) => Math.max(1, Math.ceil((body || '').split(/\s+/).lengt
   }
 
   @container (min-width: 380px) {
+    /* 够宽了才把左右内边距放回正常值 */
+    .iw-bp-num,
+    .iw-bp-body,
+    .iw-bp-more {
+      padding-inline: clamp(12px, 1.6vw, 24px);
+    }
+
     .iw-bp-body {
       opacity: 1;
       transform: translateY(0);
