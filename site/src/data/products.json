@@ -3013,7 +3013,7 @@
   },
   {
     "handle": "wad0021-n",
-    "code": "WAD0021/N提孔布",
+    "code": "WAD0021",
     "nameEn": "Airy Butterfly Mesh 1",
     "nameZh": "飘菲蝴蝶孔1#",
     "category": "内衣贴身系列",
@@ -3033,12 +3033,12 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "Airy Butterfly Mesh 1 (art. WAD0021/N提孔布): 80 gsm, 152 cm usable width; Nylon 77.2% Spandex 22.8%.",
+    "descriptionEn": "Airy Butterfly Mesh 1 (art. WAD0021): 80 gsm, 152 cm usable width; Nylon 77.2% Spandex 22.8%.",
     "backings": []
   },
   {
     "handle": "waf0021-n",
-    "code": "WAF0021/N提孔",
+    "code": "WAF0021",
     "nameEn": "Airy Butterfly Mesh 2",
     "nameZh": "飘菲蝴蝶孔2#",
     "category": "内衣贴身系列",
@@ -3058,12 +3058,12 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "Airy Butterfly Mesh 2 (art. WAF0021/N提孔): 120 gsm, 160 cm usable width; Nylon 81% Spandex 19%.",
+    "descriptionEn": "Airy Butterfly Mesh 2 (art. WAF0021): 120 gsm, 160 cm usable width; Nylon 81% Spandex 19%.",
     "backings": []
   },
   {
     "handle": "wai0051-n",
-    "code": "WAI0051/N灯芯拉架",
+    "code": "WAI0051",
     "nameEn": "Airy Rib 1",
     "nameZh": "飘菲罗纹1#",
     "category": "内衣贴身系列",
@@ -3082,7 +3082,7 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "Airy Rib 1 (art. WAI0051/N灯芯拉架): 140 gsm, 145 cm usable width; Nylon 74% Spandex 26%.",
+    "descriptionEn": "Airy Rib 1 (art. WAI0051): 140 gsm, 145 cm usable width; Nylon 74% Spandex 26%.",
     "backings": []
   },
   {
@@ -3120,7 +3120,7 @@
   },
   {
     "handle": "wj001-4-10-1-n",
-    "code": "WJ001-4/10#-1有光N平纹",
+    "code": "WJ001-4",
     "nameEn": "Ultralight Swim Knit 4",
     "nameZh": "N超薄泳布-04#",
     "category": "内衣贴身系列",
@@ -3140,7 +3140,7 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "Ultralight Swim Knit 4 (art. WJ001-4/10#-1有光N平纹): 120 gsm, 160 cm usable width; Nylon 87% Spandex 13%.",
+    "descriptionEn": "Ultralight Swim Knit 4 (art. WJ001-4): 120 gsm, 160 cm usable width; Nylon 87% Spandex 13%.",
     "backings": []
   },
   {
@@ -3317,7 +3317,7 @@
   },
   {
     "handle": "wbi0001-31-1",
-    "code": "WBI0001/31#-1随身裁",
+    "code": "WBI0001",
     "nameEn": "Raw-Edge Knit 2",
     "nameZh": "随身裁2",
     "category": "内衣贴身系列",
@@ -3344,12 +3344,12 @@
       "/img/products/wbi0001-31-1-2-1600.webp",
       "/img/products/wbi0001-31-1-3-1600.webp"
     ],
-    "descriptionEn": "Raw-Edge Knit 2 (art. WBI0001/31#-1随身裁): 140-145 gsm, 160 cm usable width; Polyester 82% Spandex 18%.",
+    "descriptionEn": "Raw-Edge Knit 2 (art. WBI0001): 140-145 gsm, 160 cm usable width; Polyester 82% Spandex 18%.",
     "backings": []
   },
   {
     "handle": "3dkn17102002-39",
-    "code": "3DKN17102002/39# 高弹锦泳",
+    "code": "3DKN17102002",
     "nameEn": "Micro Ultralight 2",
     "nameZh": "米高超薄2#",
     "category": "内衣贴身系列",
@@ -3368,7 +3368,7 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "Micro Ultralight 2 (art. 3DKN17102002/39# 高弹锦泳): 140 gsm, 160 cm usable width; Nylon 80% Spandex 20%.",
+    "descriptionEn": "Micro Ultralight 2 (art. 3DKN17102002): 140 gsm, 160 cm usable width; Nylon 80% Spandex 20%.",
     "backings": []
   },
   {
@@ -3578,7 +3578,7 @@
   },
   {
     "handle": "2if12202-30-210n",
-    "code": "2IF12202  30/210N圆光琼丝丁",
+    "code": "2IF12202  30",
     "nameEn": "Sheer Stretch Knit 1",
     "nameZh": "琼丝丁01#",
     "category": "内衣贴身系列",
@@ -3597,12 +3597,12 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "Sheer Stretch Knit 1 (art. 2IF12202  30/210N圆光琼丝丁): 160 gsm, 141 cm usable width; Nylon 85% Spandex 15%.",
+    "descriptionEn": "Sheer Stretch Knit 1 (art. 2IF12202  30): 160 gsm, 141 cm usable width; Nylon 85% Spandex 15%.",
     "backings": []
   },
   {
     "handle": "14r4n14092101-n-6",
-    "code": "14R4N14092101/N琼丝丁6",
+    "code": "14R4N14092101",
     "nameEn": "Sheer Stretch Knit 2",
     "nameZh": "琼丝丁02#",
     "category": "内衣贴身系列",
@@ -3621,12 +3621,12 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "Sheer Stretch Knit 2 (art. 14R4N14092101/N琼丝丁6): 150 gsm, 145 cm usable width; Nylon 65% Spandex 35%.",
+    "descriptionEn": "Sheer Stretch Knit 2 (art. 14R4N14092101): 150 gsm, 145 cm usable width; Nylon 65% Spandex 35%.",
     "backings": []
   },
   {
     "handle": "28r4n15101901-n-8",
-    "code": "28R4N15101901/N琼丝丁8",
+    "code": "28R4N15101901",
     "nameEn": "Sheer Stretch Knit 3",
     "nameZh": "琼丝丁03#",
     "category": "内衣贴身系列",
@@ -3645,12 +3645,12 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "Sheer Stretch Knit 3 (art. 28R4N15101901/N琼丝丁8): 190 gsm, 136 cm usable width; Nylon 63% Spandex 37%.",
+    "descriptionEn": "Sheer Stretch Knit 3 (art. 28R4N15101901): 190 gsm, 136 cm usable width; Nylon 63% Spandex 37%.",
     "backings": []
   },
   {
     "handle": "21r4n14012620",
-    "code": "21R4N14012620/琼丝丁",
+    "code": "21R4N14012620",
     "nameEn": "Sheer Stretch Knit 4",
     "nameZh": "琼丝丁04#",
     "category": "内衣贴身系列",
@@ -3669,7 +3669,7 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "Sheer Stretch Knit 4 (art. 21R4N14012620/琼丝丁): 160 gsm, 160 cm usable width; Nylon 70% Spandex 30%.",
+    "descriptionEn": "Sheer Stretch Knit 4 (art. 21R4N14012620): 160 gsm, 160 cm usable width; Nylon 70% Spandex 30%.",
     "backings": []
   },
   {
@@ -4223,7 +4223,7 @@
   },
   {
     "handle": "4r01025-t",
-    "code": "4R01025 /T半光泳布",
+    "code": "4R01025",
     "nameEn": "Poly Semi-Dull Swim Knit",
     "nameZh": "T半光泳布",
     "category": "泳装面料",
@@ -4243,7 +4243,7 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "Poly Semi-Dull Swim Knit (art. 4R01025 /T半光泳布): 235 gsm, 150 cm usable width; Polyester 89% Spandex 11%.",
+    "descriptionEn": "Poly Semi-Dull Swim Knit (art. 4R01025): 235 gsm, 150 cm usable width; Polyester 89% Spandex 11%.",
     "backings": []
   },
   {
@@ -4428,7 +4428,7 @@
   },
   {
     "handle": "e0601-50d",
-    "code": "E0601/随身裁（50D涤双面）",
+    "code": "E0601",
     "nameEn": "Raw-Edge Knit",
     "nameZh": "随身裁",
     "category": "瑜伽面料",
@@ -4447,12 +4447,12 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "Raw-Edge Knit (art. E0601/随身裁（50D涤双面）): 230 gsm, 160 cm usable width; Polyester 83% Spandex 17%.",
+    "descriptionEn": "Raw-Edge Knit (art. E0601): 230 gsm, 160 cm usable width; Polyester 83% Spandex 17%.",
     "backings": []
   },
   {
     "handle": "e0602-e0602",
-    "code": "E0602/E0602",
+    "code": "E0602",
     "nameEn": "Raw-Edge Knit 1",
     "nameZh": "随身裁1#",
     "category": "瑜伽面料",
@@ -4479,7 +4479,7 @@
       "/img/products/e0602-e0602-2-1600.webp",
       "/img/products/e0602-e0602-3-1600.webp"
     ],
-    "descriptionEn": "Raw-Edge Knit 1 (art. E0602/E0602): 170 gsm, 165 cm usable width; Polyester 90% Spandex 10%.",
+    "descriptionEn": "Raw-Edge Knit 1 (art. E0602): 170 gsm, 165 cm usable width; Polyester 90% Spandex 10%.",
     "backings": []
   },
   {
@@ -4508,7 +4508,7 @@
   },
   {
     "handle": "e0601-01-50d",
-    "code": "E0601-01/随身裁单磨（50D涤双面）",
+    "code": "E0601-01",
     "nameEn": "Raw-Edge Single-Brushed",
     "nameZh": "随身裁单磨",
     "category": "瑜伽面料",
@@ -4527,12 +4527,12 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "Raw-Edge Single-Brushed (art. E0601-01/随身裁单磨（50D涤双面）): 230 gsm, 160 cm usable width; Polyester 83% Spandex 17%.",
+    "descriptionEn": "Raw-Edge Single-Brushed (art. E0601-01): 230 gsm, 160 cm usable width; Polyester 83% Spandex 17%.",
     "backings": []
   },
   {
     "handle": "e0601-02-50d",
-    "code": "E0601-02/随身裁双磨（50D涤双面）",
+    "code": "E0601-02",
     "nameEn": "Raw-Edge Double-Brushed",
     "nameZh": "随身裁双磨",
     "category": "瑜伽面料",
@@ -4551,12 +4551,12 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "Raw-Edge Double-Brushed (art. E0601-02/随身裁双磨（50D涤双面）): 230 gsm, 160 cm usable width; Polyester 83% Spandex 17%.",
+    "descriptionEn": "Raw-Edge Double-Brushed (art. E0601-02): 230 gsm, 160 cm usable width; Polyester 83% Spandex 17%.",
     "backings": []
   },
   {
     "handle": "jam0011-n",
-    "code": "JAM0011/N高弹泳布",
+    "code": "JAM0011",
     "nameEn": "Micro Warp Plain",
     "nameZh": "米高经平",
     "category": "瑜伽面料",
@@ -4575,12 +4575,12 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "Micro Warp Plain (art. JAM0011/N高弹泳布): 240 gsm, 160 cm usable width; Nylon 72% Spandex 28%.",
+    "descriptionEn": "Micro Warp Plain (art. JAM0011): 240 gsm, 160 cm usable width; Nylon 72% Spandex 28%.",
     "backings": []
   },
   {
     "handle": "wj004-06-n",
-    "code": "WJ004-06/N高弹泳布",
+    "code": "WJ004-06",
     "nameEn": "Micro Warp Plain 1",
     "nameZh": "米高经平1#",
     "category": "瑜伽面料",
@@ -4599,12 +4599,12 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "Micro Warp Plain 1 (art. WJ004-06/N高弹泳布): 210 gsm, 160 cm usable width; Nylon 83% Spandex 17%.",
+    "descriptionEn": "Micro Warp Plain 1 (art. WJ004-06): 210 gsm, 160 cm usable width; Nylon 83% Spandex 17%.",
     "backings": []
   },
   {
     "handle": "wj004-07-n",
-    "code": "WJ004-07/N消光高弹泳布",
+    "code": "WJ004-07",
     "nameEn": "Micro Warp Plain 2",
     "nameZh": "米高经平2#",
     "category": "瑜伽面料",
@@ -4623,12 +4623,12 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "Micro Warp Plain 2 (art. WJ004-07/N消光高弹泳布): 240 gsm, 160 cm usable width; Nylon 71% Spandex 29%.",
+    "descriptionEn": "Micro Warp Plain 2 (art. WJ004-07): 240 gsm, 160 cm usable width; Nylon 71% Spandex 29%.",
     "backings": []
   },
   {
     "handle": "jak0041-n",
-    "code": "JAK0041 /N米高布",
+    "code": "JAK0041",
     "nameEn": "Micro Knit",
     "nameZh": "米高布",
     "category": "瑜伽面料",
@@ -4647,12 +4647,12 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "Micro Knit (art. JAK0041 /N米高布): 180 gsm, 160 cm usable width; Nylon 80.9% Spandex 19.1%.",
+    "descriptionEn": "Micro Knit (art. JAK0041): 180 gsm, 160 cm usable width; Nylon 80.9% Spandex 19.1%.",
     "backings": []
   },
   {
     "handle": "4k3n14012803-n",
-    "code": "4K3N14012803/N泳布条",
+    "code": "4K3N14012803",
     "nameEn": "Nylon Swim Stripe",
     "nameZh": "N泳布条",
     "category": "瑜伽面料",
@@ -4672,12 +4672,12 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "Nylon Swim Stripe (art. 4K3N14012803/N泳布条): 273 gsm, 175 cm usable width; Nylon 87% Spandex 13%.",
+    "descriptionEn": "Nylon Swim Stripe (art. 4K3N14012803): 273 gsm, 175 cm usable width; Nylon 87% Spandex 13%.",
     "backings": []
   },
   {
     "handle": "waj0292",
-    "code": "WAJ0292/双面鲨鱼皮",
+    "code": "WAJ0292",
     "nameEn": "Sharkskin Double-Face",
     "nameZh": "双面鲨鱼皮",
     "category": "瑜伽面料",
@@ -4696,12 +4696,12 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "Sharkskin Double-Face (art. WAJ0292/双面鲨鱼皮): 180 gsm, 160 cm usable width; Polyester 80% Spandex 20%.",
+    "descriptionEn": "Sharkskin Double-Face (art. WAJ0292): 180 gsm, 160 cm usable width; Polyester 80% Spandex 20%.",
     "backings": []
   },
   {
     "handle": "yh001-40-t",
-    "code": "YH001/ 40# T三明治",
+    "code": "YH001",
     "nameEn": "Cotton-Feel Interlock 1",
     "nameZh": "健康棉-01#",
     "category": "瑜伽面料",
@@ -4720,7 +4720,7 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "Cotton-Feel Interlock 1 (art. YH001/ 40# T三明治): 320 gsm, 165 cm usable width; Polyester 91.8% Spandex 8.2%.",
+    "descriptionEn": "Cotton-Feel Interlock 1 (art. YH001): 320 gsm, 165 cm usable width; Polyester 91.8% Spandex 8.2%.",
     "backings": []
   },
   {
@@ -4769,7 +4769,7 @@
   },
   {
     "handle": "yh018",
-    "code": "YH018/ 四面弹",
+    "code": "YH018",
     "nameEn": "4-Way Stretch Interlock",
     "nameZh": "四面弹健康布",
     "category": "瑜伽面料",
@@ -4788,7 +4788,7 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "4-Way Stretch Interlock (art. YH018/ 四面弹): 240 gsm, 160 cm usable width; Polyester 93.6% Spandex 6.4%.",
+    "descriptionEn": "4-Way Stretch Interlock (art. YH018): 240 gsm, 160 cm usable width; Polyester 93.6% Spandex 6.4%.",
     "backings": []
   },
   {
@@ -4873,7 +4873,7 @@
   },
   {
     "handle": "wj001-5-40-40n",
-    "code": "WJ001-5/40*40N消光双经平",
+    "code": "WJ001-5",
     "nameEn": "Nylon Double Warp Plain 3",
     "nameZh": "锦纶双经平3",
     "category": "运动休闲套装面料",
@@ -4892,7 +4892,7 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "Nylon Double Warp Plain 3 (art. WJ001-5/40*40N消光双经平): 150 gsm, 160 cm usable width; Nylon 77% Spandex 23%.",
+    "descriptionEn": "Nylon Double Warp Plain 3 (art. WJ001-5): 150 gsm, 160 cm usable width; Nylon 77% Spandex 23%.",
     "backings": []
   },
   {
@@ -4961,7 +4961,7 @@
   },
   {
     "handle": "kc8607-3-n-1-36e",
-    "code": "KC8607-3 /N 单经细条1-36E",
+    "code": "KC8607-3",
     "nameEn": "Fine Warp Stripe 3",
     "nameZh": "单经细条3",
     "category": "运动休闲套装面料",
@@ -4980,7 +4980,7 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "Fine Warp Stripe 3 (art. KC8607-3 /N 单经细条1-36E): 155 gsm, 160 cm usable width; Nylon 78% Spandex 22%.",
+    "descriptionEn": "Fine Warp Stripe 3 (art. KC8607-3): 155 gsm, 160 cm usable width; Nylon 78% Spandex 22%.",
     "backings": []
   },
   {
@@ -5595,7 +5595,7 @@
   },
   {
     "handle": "jbi0021",
-    "code": "JBI0021/随意裁细条",
+    "code": "JBI0021",
     "nameEn": "Raw-Edge Fine Stripe",
     "nameZh": "随意裁细条",
     "category": "运动休闲套装面料",
@@ -5622,7 +5622,7 @@
       "/img/products/jbi0021-2-1600.webp",
       "/img/products/jbi0021-3-1600.webp"
     ],
-    "descriptionEn": "Raw-Edge Fine Stripe (art. JBI0021/随意裁细条): 160 gsm, 160 cm usable width; Polyester 78% Spandex 22%.",
+    "descriptionEn": "Raw-Edge Fine Stripe (art. JBI0021): 160 gsm, 160 cm usable width; Polyester 78% Spandex 22%.",
     "backings": []
   },
   {
@@ -5689,7 +5689,7 @@
   },
   {
     "handle": "4dyn09100801-10-n",
-    "code": "4DYN09100801/10# 半光N平纹",
+    "code": "4DYN09100801",
     "nameEn": "IceFlow Yarn 1",
     "nameZh": "冰凉丝-1#",
     "category": "防晒面料",
@@ -5708,7 +5708,7 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "IceFlow Yarn 1 (art. 4DYN09100801/10# 半光N平纹): 175-180 gsm, 170 cm usable width; Nylon 89% Spandex 11%.",
+    "descriptionEn": "IceFlow Yarn 1 (art. 4DYN09100801): 175-180 gsm, 170 cm usable width; Nylon 89% Spandex 11%.",
     "backings": []
   },
   {
@@ -5737,7 +5737,7 @@
   },
   {
     "handle": "wag0011-35",
-    "code": "WAG0011/35# 高弹锦泳",
+    "code": "WAG0011",
     "nameEn": "Micro Plain 1",
     "nameZh": "米高平纹1#",
     "category": "防晒面料",
@@ -5755,7 +5755,7 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "Micro Plain 1 (art. WAG0011/35# 高弹锦泳): 140 gsm, 160 cm usable width; Nylon 91% Spandex 9%.",
+    "descriptionEn": "Micro Plain 1 (art. WAG0011): 140 gsm, 160 cm usable width; Nylon 91% Spandex 9%.",
     "backings": []
   },
   {
@@ -5879,7 +5879,7 @@
   },
   {
     "handle": "jbi0012-01",
-    "code": "JBI0012/随意裁粗条-防晒01#",
+    "code": "JBI0012",
     "nameEn": "Raw-Edge Wide Stripe Sun-Shield 1",
     "nameZh": "随意裁粗条（防晒）1#",
     "category": "防晒面料",
@@ -5897,12 +5897,12 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "Raw-Edge Wide Stripe Sun-Shield 1 (art. JBI0012/随意裁粗条-防晒01#): 160 gsm, 160 cm usable width; Polyester 77% Spandex 23%.",
+    "descriptionEn": "Raw-Edge Wide Stripe Sun-Shield 1 (art. JBI0012): 160 gsm, 160 cm usable width; Polyester 77% Spandex 23%.",
     "backings": []
   },
   {
     "handle": "jbi0013-02",
-    "code": "JBI0013/随意裁粗条-防晒02#",
+    "code": "JBI0013",
     "nameEn": "Raw-Edge Wide Stripe Sun-Shield 2",
     "nameZh": "随意裁粗条（防晒）2#",
     "category": "防晒面料",
@@ -5920,7 +5920,7 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "Raw-Edge Wide Stripe Sun-Shield 2 (art. JBI0013/随意裁粗条-防晒02#): 160 gsm, 160 cm usable width; Polyester 78% Spandex 22%.",
+    "descriptionEn": "Raw-Edge Wide Stripe Sun-Shield 2 (art. JBI0013): 160 gsm, 160 cm usable width; Polyester 78% Spandex 22%.",
     "backings": []
   },
   {
@@ -6193,7 +6193,7 @@
   },
   {
     "handle": "qw011-8",
-    "code": "QW011/直条德绒8#",
+    "code": "QW011",
     "nameEn": "Straight Stripe Selam 8",
     "nameZh": "直条色拉姆8#",
     "category": "保暖套装面料",
@@ -6212,7 +6212,7 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "Straight Stripe Selam 8 (art. QW011/直条德绒8#): 280 gsm, 160 cm usable width; Viscose 24% Cotton 71% Spandex 5%.",
+    "descriptionEn": "Straight Stripe Selam 8 (art. QW011): 280 gsm, 160 cm usable width; Viscose 24% Cotton 71% Spandex 5%.",
     "backings": []
   },
   {
@@ -6241,7 +6241,7 @@
   },
   {
     "handle": "qw0016",
-    "code": "QW0016/阳涤空气层玉米格",
+    "code": "QW0016",
     "nameEn": "Cationic Poly Corn Check",
     "nameZh": "阳涤玉米格",
     "category": "保暖套装面料",
@@ -6260,7 +6260,7 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "Cationic Poly Corn Check (art. QW0016/阳涤空气层玉米格): 300 gsm, 175 cm usable width; 72% cationic polyester 15% spandex 13%.",
+    "descriptionEn": "Cationic Poly Corn Check (art. QW0016): 300 gsm, 175 cm usable width; 72% cationic polyester 15% spandex 13%.",
     "backings": []
   },
   {
@@ -6511,7 +6511,7 @@
   },
   {
     "handle": "waq0011-n",
-    "code": "WAQ0011/N三明治",
+    "code": "WAQ0011",
     "nameEn": "Nylon Sandwich Mesh 1",
     "nameZh": "N三明治1#",
     "category": "保暖套装面料",
@@ -6532,12 +6532,12 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "Nylon Sandwich Mesh 1 (art. WAQ0011/N三明治): 300 gsm, 150 cm usable width; Nylon 80% Spandex 20%.",
+    "descriptionEn": "Nylon Sandwich Mesh 1 (art. WAQ0011): 300 gsm, 150 cm usable width; Nylon 80% Spandex 20%.",
     "backings": []
   },
   {
     "handle": "waq0021-n",
-    "code": "WAQ0021/N夹层",
+    "code": "WAQ0021",
     "nameEn": "Nylon Sandwich Mesh 2",
     "nameZh": "N三明治2#",
     "category": "保暖套装面料",
@@ -6558,12 +6558,12 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "Nylon Sandwich Mesh 2 (art. WAQ0021/N夹层): 320 gsm, 130 cm usable width; Nylon 61.6% Spandex 38.4%.",
+    "descriptionEn": "Nylon Sandwich Mesh 2 (art. WAQ0021): 320 gsm, 130 cm usable width; Nylon 61.6% Spandex 38.4%.",
     "backings": []
   },
   {
     "handle": "waq0031-n",
-    "code": "WAQ0031/N 高弹三明治",
+    "code": "WAQ0031",
     "nameEn": "Nylon Sandwich Mesh 3",
     "nameZh": "N三明治3#",
     "category": "保暖套装面料",
@@ -6584,7 +6584,7 @@
     "moq": "",
     "images": [],
     "imagesLarge": [],
-    "descriptionEn": "Nylon Sandwich Mesh 3 (art. WAQ0031/N 高弹三明治): 320 gsm, 130 cm usable width; Nylon 55% Spandex 45%.",
+    "descriptionEn": "Nylon Sandwich Mesh 3 (art. WAQ0031): 320 gsm, 130 cm usable width; Nylon 55% Spandex 45%.",
     "backings": []
   },
   {

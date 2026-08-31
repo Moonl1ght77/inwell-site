@@ -170,6 +170,14 @@ export function toHandle(code) {
   return String(code).trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
+// 报价表里 35 条货号写成「真货号/厂里的俗名」（JBI0021/随意裁细条、WAQ0011/N三明治）。
+// 斜杠后面那半是中文俗名，详情页「货号」栏原样显示会让英文页和孟语页冒出中文
+// （2026-08-31 语言体检查出）。对外只显示斜杠前那半——那才是客户报的号。
+// handle 仍按完整原始货号推导：URL 和实拍图文件名都已经按它落盘了，改了会全断。
+export function displayCode(code) {
+  return String(code).split('/')[0].trim();
+}
+
 export function readQuoteRows(xlsxPath) {
   const wb = XLSX.readFile(xlsxPath);
   const rows = [];
@@ -226,7 +234,7 @@ export function buildProducts(rows, nameMap) {
 
     products.push({
       handle,
-      code: row.code,
+      code: displayCode(row.code),
       nameEn,
       nameZh,
       category: row.category,
@@ -238,7 +246,7 @@ export function buildProducts(rows, nameMap) {
       applications,
       moq: '',
       ...imagesFor(handle),
-      descriptionEn: `${nameEn} (art. ${row.code}): ${gsmLabel || gsm} gsm, ${widthCm} cm usable width; ${composition}.`,
+      descriptionEn: `${nameEn} (art. ${displayCode(row.code)}): ${gsmLabel || gsm} gsm, ${widthCm} cm usable width; ${composition}.`,
       backings: [],
     });
   });

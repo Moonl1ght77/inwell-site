@@ -102,7 +102,7 @@ const countries = ['Bangladesh', 'India', 'Pakistan', 'Sri Lanka', 'Vietnam', 'C
             <div class="iw-form-field">
               <label for="cf-country">{t(lang, 'contact.f.country')}</label>
               <select id="cf-country" name="country">
-                {countries.map((c) => <option value={c}>{c}</option>)}
+                {countries.map((c) => <option value={c}>{t(lang, 'country.' + c)}</option>)}
               </select>
             </div>
             <div class="iw-form-field">

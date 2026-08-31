@@ -191,5 +191,12 @@
   "app.防晒外套": "防晒外套",
   "app.户外运动服": "户外运动服",
   "app.秋冬运动套装": "秋冬运动套装",
-  "app.卫衣": "卫衣"
+  "app.卫衣": "卫衣",
+  "country.Bangladesh": "孟加拉国",
+  "country.India": "印度",
+  "country.Pakistan": "巴基斯坦",
+  "country.Sri Lanka": "斯里兰卡",
+  "country.Vietnam": "越南",
+  "country.China": "中国",
+  "country.Other": "其他"
 }

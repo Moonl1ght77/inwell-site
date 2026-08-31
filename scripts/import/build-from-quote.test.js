@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeComposition, parseSpec, deriveFunctions, toHandle, buildProducts } from './build-from-quote.js';
+import { normalizeComposition, parseSpec, deriveFunctions, toHandle, displayCode, buildProducts } from './build-from-quote.js';
 
 test('成分：百分比在前、在后两种写法都认', () => {
   assert.equal(normalizeComposition('87% Nylon 13% Spandex'), 'Nylon 87% Spandex 13%');
@@ -49,4 +49,11 @@ test('英文名查不到就报错，不静默兜底', () => {
   const { products, errors } = buildProducts(rows, {});
   assert.equal(products.length, 0);
   assert.match(errors[0], /没有英文名/);
+});
+
+test('货号「真号/厂里俗名」只对外显示斜杠前那半，别把中文带到英文页', () => {
+  assert.equal(displayCode('JBI0021/随意裁细条'), 'JBI0021');
+  assert.equal(displayCode('WAQ0031/N 高弹三明治'), 'WAQ0031');
+  assert.equal(displayCode('4R01025 /T半光泳布'), '4R01025');
+  assert.equal(displayCode('KC8606'), 'KC8606'); // 没斜杠的原样
 });

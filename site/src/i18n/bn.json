@@ -191,5 +191,12 @@
   "app.防晒外套": "রোদ-সুরক্ষা জ্যাকেট",
   "app.户外运动服": "আউটডোর স্পোর্টসওয়্যার",
   "app.秋冬运动套装": "শরৎ-শীতের সেট",
-  "app.卫衣": "হুডি"
+  "app.卫衣": "হুডি",
+  "country.Bangladesh": "বাংলাদেশ",
+  "country.India": "ভারত",
+  "country.Pakistan": "পাকিস্তান",
+  "country.Sri Lanka": "শ্রীলঙ্কা",
+  "country.Vietnam": "ভিয়েতনাম",
+  "country.China": "চীন",
+  "country.Other": "অন্যান্য"
 }
