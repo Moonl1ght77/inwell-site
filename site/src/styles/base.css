@@ -186,6 +186,19 @@ img {
   color: #fff;
 }
 
+/* 压在深色照片上的按钮：ghost 的紫描边在暗底上看不见（2026-08-31 工厂实力改航拍背景时加） */
+.iw-btn--light {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.iw-btn--light:hover {
+  background: #fff;
+  color: var(--iw-purple-deep);
+  border-color: #fff;
+}
+
 /* cards */
 .iw-card {
   background: #fff;

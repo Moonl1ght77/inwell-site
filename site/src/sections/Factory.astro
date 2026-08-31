@@ -4,15 +4,26 @@ import { t, localePath } from '../i18n/t.js';
 const { lang = 'en' } = Astro.props;
 ---
 
+{/* 2026-08-31 改版（Joe 定）：背景换成宣传册 PAGE 13-14 那张厂区航拍大图，满幅出血。
+    原先是左图右文的两栏，图还是门头照片，撑不起「工厂实力」这个标题。
+    航拍上带着车间分区标签（经编/整经/纬编/纱线/成品仓/研发/办公/二期用地），
+    本身就是内容，所以罩色做成左浓右淡：文字那半压得住，厂区那半留着让人看标签。 */}
 <section class="iw-section iw-factory">
-  <div class="iw-container iw-factory-grid">
-    <div class="iw-factory-visual">
-      <div class="iw-factory-visual-inner" data-iw-factory-parallax>
-        {/* 同关于页 hero 一张图（Unsplash 撑演示，商家真工厂照同名替换 /img/factory/*.webp） */}
-        <img src="/img/factory/preview.webp" alt="" width="800" height="600" loading="lazy" decoding="async" />
-      </div>
-    </div>
+  <div class="iw-factory-bg" data-iw-factory-parallax>
+    <img
+      src="/img/factory/aerial-2400.webp"
+      srcset="/img/factory/aerial-1400.webp 1400w, /img/factory/aerial-2400.webp 2400w"
+      sizes="100vw"
+      alt=""
+      width="2400"
+      height="1092"
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+  <div class="iw-factory-scrim"></div>
 
+  <div class="iw-container iw-factory-inner">
     <div class="iw-factory-copy" data-iw-reveal>
       <p class="iw-kicker">{t(lang, 'factory.kicker')}</p>
       <h2 class="iw-h2" data-iw-splitreveal="lines">{t(lang, 'factory.title')}</h2>
@@ -20,7 +31,7 @@ const { lang = 'en' } = Astro.props;
       <p class="iw-factory-p">{t(lang, 'factory.p2')}</p>
 
       <div class="iw-factory-stats">
-        {/* 2023 建厂 / 20 亩≈13000㎡（商家 2026-08-25 提供）；原 15+年/200+品牌为占位已撤 */}
+        {/* 2023 建厂 / 6 大产品线（商家 2026-08-25 提供）；原 15+年/200+品牌为占位已撤 */}
         <div class="iw-factory-stat">
           <span class="iw-factory-stat-num" data-iw-count="2023" data-iw-suffix="">2023</span>
           <span class="iw-factory-stat-label">{t(lang, 'factory.years')}</span>
@@ -31,7 +42,7 @@ const { lang = 'en' } = Astro.props;
         </div>
       </div>
 
-      <a class="iw-btn iw-btn--ghost" href={localePath(lang, '/about')}>{t(lang, 'factory.cta')}</a>
+      <a class="iw-btn iw-btn--light" href={localePath(lang, '/about')}>{t(lang, 'factory.cta')}</a>
     </div>
   </div>
 </section>
@@ -45,54 +56,89 @@ const { lang = 'en' } = Astro.props;
     const section = document.querySelector('.iw-factory');
     const layer = document.querySelector('[data-iw-factory-parallax]');
     if (section && layer) {
-      gsap.to(layer, {
-        yPercent: -10,
-        ease: 'none',
-        scrollTrigger: { trigger: section, scrub: 0.6 },
-      });
+      // 背景层比容器高 118%，视差走 -8%~8% 都还在裁切框内，不会露边
+      gsap.fromTo(
+        layer,
+        { yPercent: -6 },
+        { yPercent: 6, ease: 'none', scrollTrigger: { trigger: section, scrub: 0.6 } }
+      );
     }
   }
 </script>
 
 <style>
-  .iw-factory-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--iw-gutter);
-    align-items: center;
-  }
-
-  .iw-factory-visual {
+  .iw-factory {
     position: relative;
-    aspect-ratio: 4 / 3;
-    border-radius: var(--iw-radius);
+    isolation: isolate;
     overflow: hidden;
+    display: flex;
+    align-items: center;
+    /* 高度贴着航拍本身的 2.2:1 走：太高会横向裁掉两头的分区标签（Stocking Zone 会被切一半），
+       太矮又压不住文字面板。46vw 在 1440 宽下约 660px，比例 2.18，基本不裁。 */
+    min-height: clamp(520px, 46vw, 700px);
+    padding-block: clamp(48px, 5vw, 72px);
+    color: #fff;
   }
 
-  .iw-factory-visual-inner {
+  .iw-factory-bg {
     position: absolute;
-    top: -15%;
+    top: -9%;
     left: 0;
     right: 0;
-    height: 130%;
+    height: 118%;
+    z-index: -2;
   }
 
-  .iw-factory-visual-inner img {
+  .iw-factory-bg img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 58% 50%; /* 往右偏：左半留给文字，右半是厂房主体和分区标签 */
   }
 
-  .iw-factory-p {
-    margin: 16px 0 0;
-    color: var(--iw-gray-600);
-    font-size: 15px;
-    line-height: 1.7;
+  /* 左浓右淡：文字那半压到能读，厂区那半只压一层薄的保住整体调性 */
+  .iw-factory-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(100deg, rgba(24, 10, 48, 0.72) 0%, rgba(24, 10, 48, 0.52) 40%, rgba(24, 10, 48, 0.22) 70%, rgba(24, 10, 48, 0.18) 100%),
+      linear-gradient(to top, rgba(24, 10, 48, 0.5), transparent 45%);
+  }
+
+  .iw-factory-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.56fr) 1fr;
+  }
+
+  /* 毛玻璃面板：航拍上那些白色分区标签太亮，单靠罩色压不住，文字压上去糊成一团。
+     把文字这半做成一块虚化玻璃，标签退成背景纹理，右半的厂区和标签保持清晰。 */
+  .iw-factory-copy {
+    padding: clamp(24px, 2.4vw, 36px);
+    border-radius: var(--iw-radius);
+    background: rgba(24, 10, 48, 0.58);
+    backdrop-filter: blur(18px) saturate(1.15);
+    -webkit-backdrop-filter: blur(18px) saturate(1.15);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 24px 60px rgba(12, 4, 26, 0.34);
+  }
+
+  .iw-factory-copy .iw-kicker {
+    color: #c4b5fd;
   }
 
   .iw-factory-copy .iw-h2 {
     margin-top: 12px;
+    color: #fff;
+  }
+
+  .iw-factory-p {
+    margin: 16px 0 0;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 15px;
+    line-height: 1.7;
+    text-shadow: 0 1px 12px rgba(24, 10, 48, 0.5);
   }
 
   .iw-factory-stats {
@@ -105,19 +151,28 @@ const { lang = 'en' } = Astro.props;
     display: block;
     font-size: clamp(28px, 3vw, 38px);
     font-weight: 800;
-    color: var(--iw-purple-deep);
+    color: #fff;
   }
 
   .iw-factory-stat-label {
     display: block;
     margin-top: 4px;
-    color: var(--iw-gray-600);
+    color: rgba(255, 255, 255, 0.72);
     font-size: 12.5px;
   }
 
   @media (max-width: 900px) {
-    .iw-factory-grid {
+    .iw-factory-inner {
       grid-template-columns: 1fr;
+    }
+
+    /* 窄屏没有「左右分工」可言，罩色改成整体压暗，不然文字压在厂房上读不了 */
+    .iw-factory-scrim {
+      background: linear-gradient(to bottom, rgba(24, 10, 48, 0.7), rgba(24, 10, 48, 0.6));
+    }
+
+    .iw-factory-bg img {
+      object-position: 50% 50%;
     }
   }
 </style>
