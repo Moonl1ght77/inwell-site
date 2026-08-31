@@ -22,6 +22,11 @@ const ALLOW = [
   'Polyamide', 'Cationic', 'Composite', 'Sea-Island', 'Silk', 'Semi-Dull', 'Filament',
   'Yarn', 'Rayon-Cotton', 'Dull', 'Shiny', 'Sp',
 ];
+
+// 页脚地址三语都保持英文——这是决定不是漏翻（Joe 2026-08-31 定）。
+// 地址是给国际客户寄样、填运单用的，英文才是有用的那个形态；中文页的受众是商家自己。
+// 不加进白名单的话，每次体检都会吐 30 条同样的"问题"，真问题就被埋了。
+const ADDRESS_LINE = 'Hao Ke Zhou East Street';
 // 英维尔的中文名和地址在三语页面都会出现，属正常
 // 「中文」是语言切换器的标签，三语页面都有，不算串味
 const CJK_ALLOW = ['英维尔', '兴裕泰', '中国', '广州', '汕头', '中文'];
@@ -88,6 +93,7 @@ for (const file of pages.sort()) {
     // 中文页里连续 5 个以上英文单词 = 整句英文
     const sentences = text.match(/\b(?:[A-Za-z][A-Za-z'’-]*\s+){4,}[A-Za-z][A-Za-z'’-]*/g) || [];
     const bad = sentences.filter((s) => {
+      if (ADDRESS_LINE.includes(s.trim()) || s.includes("Hao Ke Zhou")) return false;
       const words = s.split(/\s+/);
       const known = words.filter((w) => ALLOW.some((a) => w.replace(/[^A-Za-z-]/g, '') === a)).length;
       return known < words.length * 0.5;
