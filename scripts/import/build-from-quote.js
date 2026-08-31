@@ -230,6 +230,8 @@ export function buildProducts(rows, nameMap) {
     const { widthCm, gsm, gsmLabel } = parseSpec(row.spec);
     const nameZh = entry.zh || row.name;
     const nameEn = entry.en;
+    // 孟语名先补了有实拍的那批，缺的留空，站上回落英文名（lib/products.js 的 nameOf）
+    const nameBn = entry.bn || '';
     const applications = CATEGORY_APPLICATIONS[row.category] || [];
 
     products.push({
@@ -237,6 +239,7 @@ export function buildProducts(rows, nameMap) {
       code: displayCode(row.code),
       nameEn,
       nameZh,
+      nameBn,
       category: row.category,
       composition,
       gsm,
@@ -247,6 +250,9 @@ export function buildProducts(rows, nameMap) {
       moq: '',
       ...imagesFor(handle),
       descriptionEn: `${nameEn} (art. ${displayCode(row.code)}): ${gsmLabel || gsm} gsm, ${widthCm} cm usable width; ${composition}.`,
+      // 中文页和孟语页的 <meta description> 原先也吐英文，一并按语言生成
+      descriptionZh: `${nameZh}（货号 ${displayCode(row.code)}）：${gsmLabel || gsm} 克，幅宽 ${widthCm} 厘米；成分 ${composition}。`,
+      descriptionBn: `${nameBn || nameEn} (আর্টিকেল ${displayCode(row.code)}): ${gsmLabel || gsm} gsm, প্রস্থ ${widthCm} cm; ${composition}।`,
       backings: [],
     });
   });

@@ -1,7 +1,7 @@
 ---
 import { t, localePath } from '../i18n/t.js';
 import site from '../data/site.json';
-import { products as allProducts } from '../lib/products.js';
+import { products as allProducts, nameOf } from '../lib/products.js';
 import SpecsTable from '../components/SpecsTable.astro';
 import ProductCard from '../components/ProductCard.astro';
 import FabricArt from '../components/FabricArt.astro';
@@ -9,7 +9,7 @@ import { labelKeyOf } from '../lib/categories.js';
 
 const { product, lang = 'en' } = Astro.props;
 
-const name = lang === 'zh' ? (product.nameZh || product.nameEn) : product.nameEn;
+const name = nameOf(product, lang);
 
 const categoryLabelKey = labelKeyOf(product.category);
 const categoryLabel = categoryLabelKey ? t(lang, categoryLabelKey) : product.category;

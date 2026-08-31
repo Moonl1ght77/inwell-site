@@ -11,3 +11,13 @@ import allProducts from '../data/products.json';
 export const products = allProducts.filter((p) => p.images.length > 0);
 
 export { allProducts };
+
+// 品名和描述按语言取，缺译文回落英文。
+// 之前只有 zh 有分支，孟语页的面料名全是英文（Joe 2026-08-31 指出）。
+// 成分（Nylon 88% Spandex 12%）刻意不翻——孟加拉制衣行业的规格表本来就走英文，
+// 翻成孟语买手反而要倒译回去，询盘邮件里也是英文。
+export const nameOf = (p, lang) =>
+  (lang === 'zh' ? p.nameZh : lang === 'bn' ? p.nameBn : '') || p.nameEn;
+
+export const descriptionOf = (p, lang) =>
+  (lang === 'zh' ? p.descriptionZh : lang === 'bn' ? p.descriptionBn : '') || p.descriptionEn;

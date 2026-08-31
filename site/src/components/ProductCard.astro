@@ -1,10 +1,11 @@
 ---
 import { t, localePath } from '../i18n/t.js';
+import { nameOf } from '../lib/products.js';
 import FabricArt from './FabricArt.astro';
 
 const { product, lang = 'en' } = Astro.props;
 
-const name = lang === 'zh' ? (product.nameZh || product.nameEn) : product.nameEn;
+const name = nameOf(product, lang);
 const chips = product.functions.slice(0, 3);
 ---
 

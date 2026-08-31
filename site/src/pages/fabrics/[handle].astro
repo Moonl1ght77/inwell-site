@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProductDetail from '../../sections/ProductDetail.astro';
-import { products } from '../../lib/products.js';
+import { products, nameOf, descriptionOf } from '../../lib/products.js';
 
 export function getStaticPaths() {
   return products.map((product) => ({ params: { handle: product.handle }, props: { product } }));
@@ -13,8 +13,8 @@ const { product } = Astro.props;
 <Base
   lang="en"
   path={`/fabrics/${product.handle}`}
-  title={product.nameEn}
-  description={product.descriptionEn}
+  title={nameOf(product, 'en')}
+  description={descriptionOf(product, 'en')}
 >
   <ProductDetail product={product} lang="en" />
 </Base>
