@@ -2,9 +2,10 @@
   "name": "import",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "smoke": "node smoke.mjs",
+    "lang-qa": "node lang-qa.mjs"
   },
   "keywords": [],
   "author": "",
