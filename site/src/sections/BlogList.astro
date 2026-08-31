@@ -1,14 +1,12 @@
 ---
 import { t, localePath } from '../i18n/t.js';
-import { getCollection } from 'astro:content';
+import { postsFor, baseSlug, fmtDate } from '../lib/blog.js';
 
 const { lang = 'en' } = Astro.props;
 
-const posts = (await getCollection('blog')).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-);
+const posts = await postsFor(lang);
 
-const fmtDate = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+const shortDate = (d) => fmtDate(d, lang, { month: 'short', day: 'numeric', year: 'numeric' });
 // 阅读时长：正文词数 / 200wpm，向上取整保底 1 分钟
 const readMins = (body) => Math.max(1, Math.ceil((body || '').split(/\s+/).length / 200));
 ---
@@ -25,12 +23,12 @@ const readMins = (body) => Math.max(1, Math.ceil((body || '').split(/\s+/).lengt
          最新一篇默认展开；收窄的板降级成竖排书脊。≤768px 退化为纵向堆叠。 -->
     <div class="iw-blog-strip" data-iw-reveal>
       {posts.map((post, i) => (
-        <a class="iw-blog-panel" href={localePath(lang, `/blog/${post.id}`)}>
+        <a class="iw-blog-panel" href={localePath(lang, `/blog/${baseSlug(post.id)}`)}>
           <span class="iw-bp-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
 
           <span class="iw-bp-body">
             <span class="iw-blog-date">
-              {fmtDate(post.data.date)} · {readMins(post.body)} {t(lang, 'blog.minRead')}
+              {shortDate(post.data.date)} · {readMins(post.body)} {t(lang, 'blog.minRead')}
             </span>
             <h2 class="iw-bp-title">{post.data.title}</h2>
             <p class="iw-bp-excerpt">{post.data.excerpt}</p>

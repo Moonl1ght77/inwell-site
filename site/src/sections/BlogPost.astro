@@ -1,15 +1,16 @@
 ---
 import { render } from 'astro:content';
+import { fmtDate } from '../lib/blog.js';
 
 const { post, lang = 'en' } = Astro.props;
 const { Content } = await render(post);
 
-const fmtDate = (d) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+const longDate = (d) => fmtDate(d, lang, { month: 'long', day: 'numeric', year: 'numeric' });
 ---
 
 <article class="iw-section iw-blogpost">
   <div class="iw-container iw-prose" data-iw-reveal>
-    <span class="iw-blogpost-date">{fmtDate(post.data.date)}</span>
+    <span class="iw-blogpost-date">{longDate(post.data.date)}</span>
     <h1 class="iw-h2">{post.data.title}</h1>
     <div class="iw-prose-body">
       <Content />

@@ -1,16 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
 import BlogPost from '../../sections/BlogPost.astro';
-import { getCollection } from 'astro:content';
+import { blogPaths } from '../../lib/blog.js';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog');
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  return blogPaths('en');
 }
 
 const { post } = Astro.props;
 ---
 
-<Base lang="en" path={`/blog/${post.id}`} title={post.data.title} description={post.data.excerpt}>
+<Base lang="en" path={`/blog/${Astro.params.slug}`} title={post.data.title} description={post.data.excerpt}>
   <BlogPost post={post} lang="en" />
 </Base>
