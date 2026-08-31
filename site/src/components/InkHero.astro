@@ -36,9 +36,9 @@ const LOGO_AT = 20.25;
         否则浏览器会停止解码、canvas 取不到帧）。 */}
     <video class="ih-tex" data-ih-tex src="/hero/hero-letters.mp4" muted loop autoplay playsinline preload="auto" aria-hidden="true"></video>
     <canvas data-ih-canvas></canvas>
-    {/* 品牌宣发片：满屏 cover，点击进入后淡入。muted 属性留着是给首屏预热用的
-        （静音才不被自动播放策略拦），点击那一下 ink-hero.js 会解除静音放音乐。
-        不 loop：放完停在末帧，跟品牌章一起当片尾板。 */}
+    {/* 品牌宣发片：满屏 cover，点击进入后淡入。无声（Joe 2026-08-31 定不要音乐，
+        源文件里的音轨已在转码时 -an 去掉），muted 也留着——首屏静音预热才不被
+        自动播放策略拦。不 loop：放完停在末帧，跟品牌章一起当片尾板。 */}
     <div class="ih-wall" data-ih-wall aria-hidden="true">
       <video data-ih-wall-video data-logo-at={LOGO_AT} src="/hero/brand-film.mp4" muted playsinline preload="none"></video>
       {/* 品牌章：正中压屏，默认不显示，走到片尾走路镜头才淡入（ink-hero.js 按

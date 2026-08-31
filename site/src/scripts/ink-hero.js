@@ -1,6 +1,6 @@
 // InWELL Ink Hero — 独立站版（无依赖 vanilla JS，从 Design Component 原型移植）
 // 流程：全屏白底黑巨字 + 鼠标墨迹透出字母动画视频（视频里的字对齐巨字）
-// → 点击：玩墨层整片虚化淡出、品牌宣发片同时虚化淡入并解除静音（Joe 2026-08-30 定：
+// → 点击：玩墨层整片虚化淡出、品牌宣发片同时虚化淡入（Joe 2026-08-30 定：
 //    只要虚化过渡，不要泼墨铺满那一段）
 // → 滚轮：面板随滚动 1:1 上移让位给正文（展厅拉远已撤，2026-08-29）。
 // 用法见 InkHero.astro；派发 window 'iw:loaded'（与原 Loader 契约一致）。
@@ -65,12 +65,12 @@ export class InkHero {
       const pr = this.tex.play();
       if (pr && pr.catch) pr.catch(() => {});
     }
-    // 视频墙串行下载，不抢首屏带宽：四段墙视频（preload="none"）等字母视频
+    // 宣发片串行下载，不抢首屏带宽：它（preload="none"）等字母视频
     // 缓冲够了再开始拉。一起拉的话，玩墨阶段要用的字母视频迟迟没帧，
     // 首次进站看着就是"卡住不动"。2s 兜底，免得字母视频一直不 canplay 就永远不拉。
     if (this.videos.length) {
       // 手机/触屏换小码视频：窄屏画面宽只有约 375px，1920×1080 的源白解码。
-      // -m 版 1280×720、3.9MB，桌面版 11.5MB。
+      // -m 版 1280×720、3.8MB，桌面版 11.4MB。
       const kick = () => {
         clearTimeout(this.preloadTimer);
         // 在 kick 里取：this.coarse 要到 init 后半段才赋值，在这上面算会拿到 undefined
@@ -330,10 +330,8 @@ export class InkHero {
   // 泼墨盖满即直接淡入宣发视频（泼墨过程中墨里露的就是宣发视频当前帧，见 paintTex）
   onCovered() { this.showVideo(); }
 
-  // 起播（幂等）。fromStart=true 时先归零：每次点进入都从第 0 秒开始，片头音乐
-  // 才对得上（元数据没就绪时 currentTime 赋值会抛，吞掉）。
-  // 这里只在用户点击进入之后被调用，所以顺手解除静音——自动播放策略只拦"没有
-  // 用户手势的有声播放"，点击就是那个手势。被拦了也只是没声音，画面照播。
+  // 起播（幂等）。fromStart=true 时先归零：每次点进入都从第 0 秒开始
+  // （元数据没就绪时 currentTime 赋值会抛，吞掉）。
   playVideo(fromStart) {
     for (const v of this.videos) {
       if (!v.play) continue;
@@ -341,7 +339,6 @@ export class InkHero {
       // 起播那一下就是一个明显的卡顿（Joe：卡一下才播）。
       // 首屏预热已经把它停在 0，正常路径下这里一次 seek 都不做。
       if (fromStart && v.currentTime > 0.05) { try { v.currentTime = 0; } catch (e) {} }
-      v.muted = false;
       const pr = v.play();
       if (pr && pr.catch) pr.catch(() => {});
     }
