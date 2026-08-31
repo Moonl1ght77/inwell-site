@@ -1,6 +1,6 @@
 // InWELL Ink Hero — 独立站版（无依赖 vanilla JS，从 Design Component 原型移植）
 // 流程：全屏白底黑巨字 + 鼠标墨迹透出字母动画视频（视频里的字对齐巨字）
-// → 点击：玩墨层整片虚化淡出、四联视频墙同时虚化淡入（Joe 2026-08-30 定：
+// → 点击：玩墨层整片虚化淡出、品牌宣发片同时虚化淡入并解除静音（Joe 2026-08-30 定：
 //    只要虚化过渡，不要泼墨铺满那一段）
 // → 滚轮：面板随滚动 1:1 上移让位给正文（展厅拉远已撤，2026-08-29）。
 // 用法见 InkHero.astro；派发 window 'iw:loaded'（与原 Loader 契约一致）。
@@ -12,27 +12,10 @@ const INK_OUT_DUR = 0.55;
 // 点击进入的虚化交接时长（秒）：玩墨层虚化淡出 与 视频墙虚化淡入 同步跑完
 const ENTER_DUR = 0.7;
 
-// ---- 四联斜切视频墙（跑步/网球/瑜伽/高尔夫）----
-// 三条平行斜线把画面切成四个等份斜条（Joe 手绘定的版式）。几何只此一份：
-// InkHero.astro 构建时 import 它生成 clip-path/定位，泼墨阶段 canvas 也用它画
-// ——两边不严丝合缝，视频墙淡入那一下就会跳位。0~1 归一坐标。
-// desktop=竖条横排（斜线上端偏右），mobile（≤768px）=横带竖排（右端翘起）。
-export const WALL_BREAKPOINT = '(max-width: 768px)';
-export function wallLayout(vertical) {
-  const S = vertical ? 0.05 : 0.14; // 斜线沿切分轴的总偏移（斜多少）
-  const G = 0.0022;                 // 接缝半宽：相邻面板各让出这么多，露白底成缝
-  const hi = (j) => (j === 0 ? 0 : j === 4 ? 1 : j * 0.25 + S / 2);
-  const lo = (j) => (j === 0 ? 0 : j === 4 ? 1 : j * 0.25 - S / 2);
-  const g = (j) => (j === 0 || j === 4 ? 0 : G); // 画框外缘不留缝
-  return [0, 1, 2, 3].map((i) => {
-    const pts = vertical
-      ? [[0, hi(i) + g(i)], [1, lo(i) + g(i)], [1, lo(i + 1) - g(i + 1)], [0, hi(i + 1) - g(i + 1)]]
-      : [[hi(i) + g(i), 0], [hi(i + 1) - g(i + 1), 0], [lo(i + 1) - g(i + 1), 1], [lo(i) + g(i), 1]];
-    // 沿切分轴的外接范围：视频按 cover 铺进这个框（DOM 和 canvas 同一套框）
-    const axis = pts.map((p) => (vertical ? p[1] : p[0]));
-    return { pts, b0: Math.min(...axis), b1: Math.max(...axis) };
-  });
-}
+// 窄屏断点：换小码宣发片（-m）用，跟 InkHero.astro 的媒体查询同一个值。
+// 2026-08-31：四联斜切视频墙（wallLayout 那套几何）已整体撤掉，换成一支满屏
+// 宣发片；旧几何要翻的话在 git 历史里。
+const WALL_BREAKPOINT = '(max-width: 768px)';
 
 // 玩墨阶段墨里露的字母动画视频（/hero/hero-letters.mp4）里，字组占画面的比例，
 // 实测 17 帧（0.5s 一帧，用 PIL 扫非黑像素）。字组横向居中、竖向中心在 0.49。
@@ -50,6 +33,8 @@ export class InkHero {
     this.canvas = root.querySelector('[data-ih-canvas]');
     this.wall = root.querySelector('[data-ih-wall]');
     this.videos = Array.from(root.querySelectorAll('[data-ih-wall-video]'));
+    this.film = this.videos[0] || null;
+    this.filmLogo = root.querySelector('[data-ih-wall-logo]');
     this.wallMq = matchMedia(WALL_BREAKPOINT);
     this.tex = root.querySelector('[data-ih-tex]');
     this.hint = root.querySelector('[data-ih-hint]');
@@ -84,9 +69,8 @@ export class InkHero {
     // 缓冲够了再开始拉。一起拉的话，玩墨阶段要用的字母视频迟迟没帧，
     // 首次进站看着就是"卡住不动"。2s 兜底，免得字母视频一直不 canplay 就永远不拉。
     if (this.videos.length) {
-      // 手机/触屏换小码视频：墙上每条带在窄屏只有约 375px 宽，1880×1080 的源
-      // 白解码。-m 版是 940px 宽（高尔夫竖版按高 720），四段合计 1.65MB，
-      // 桌面版是 9.1MB。Joe iPhone 实测「有点卡顿」，四路同时解码是主因。
+      // 手机/触屏换小码视频：窄屏画面宽只有约 375px，1920×1080 的源白解码。
+      // -m 版 1280×720、3.9MB，桌面版 11.5MB。
       const kick = () => {
         clearTimeout(this.preloadTimer);
         // 在 kick 里取：this.coarse 要到 init 后半段才赋值，在这上面算会拿到 undefined
@@ -98,8 +82,8 @@ export class InkHero {
             v.setAttribute('src', (v.getAttribute('src') || '').replace(/\.mp4$/, '-m.mp4'));
           }
           if (v.load) v.load();
-          // 预热解码器：数据到了就悄悄起播再暂停回第 0 秒。四段视频在首屏期间
-          // 就把首帧解出来，点击进入时才是"立刻有画面"——否则点下去要现解码，
+          // 预热解码器：数据到了就悄悄起播再暂停回第 0 秒。首屏期间就把首帧
+          // 解出来，点击进入时才是"立刻有画面"——否则点下去要现解码，
           // 第一下必然发涩（Joe：hero 视频加载不够丝滑）。静音视频不受自动播放策略限制。
           // 只在还没点进去时预热。数据到得晚、用户已经进来了的话，这段必须
           // 整个跳过——否则它会在视频正播的时候 pause 回第 0 秒，画面直接定住
@@ -285,9 +269,9 @@ export class InkHero {
     // 整段撤掉——点击后不再产生任何墨（不 startWipe），玩墨阶段的墨迹原样保留。
     this.sweep = null; this.wipe = null;
     // 玩墨层已定住，4K 字母视频（hero-letters.mp4）再解码就是纯浪费，而且它正好
-    // 跟四段墙视频抢同一批硬解资源——进入这一下的卡顿有它一份。停掉。
+    // 跟宣发片抢同一批硬解资源——进入这一下的卡顿有它一份。停掉。
     if (this.tex && this.tex.pause) { try { this.tex.pause(); } catch (e) {} }
-    // 预热已把四段停在第 0 秒，这里直接 play：不带 seek，起播那一下没有额外开销
+    // 预热已把宣发片停在第 0 秒，这里直接 play：不带 seek，起播那一下没有额外开销
     this.playVideo(true);
     // 定住画面再虚化：canvas 每帧重画的话，blur 就得逐帧重算一遍，进入那一下必顿。
     // 定住后 GPU 只对一张静止位图做一次模糊，几乎零成本。
@@ -323,6 +307,8 @@ export class InkHero {
       if (v.pause) v.pause();
       try { v.currentTime = 0; } catch (e) {}
     }
+    // 品牌章收回：下次点进去要重新走到片尾那一刻才浮出来
+    if (this.filmLogo) this.filmLogo.classList.remove('is-on');
     this.pts = []; this.lastPtrT = -1;
     this.canvas.style.touchAction = '';
     this.o.style.position = '';
@@ -344,21 +330,38 @@ export class InkHero {
   // 泼墨盖满即直接淡入宣发视频（泼墨过程中墨里露的就是宣发视频当前帧，见 paintTex）
   onCovered() { this.showVideo(); }
 
-  // 起播（幂等）。fromStart=true 时先归零：**每次点进入四段都从第 0 秒开始**，
-  // 四段同长（5.06s），同起点循环才整齐（元数据没就绪时 currentTime 赋值会抛，吞掉）。
+  // 起播（幂等）。fromStart=true 时先归零：每次点进入都从第 0 秒开始，片头音乐
+  // 才对得上（元数据没就绪时 currentTime 赋值会抛，吞掉）。
+  // 这里只在用户点击进入之后被调用，所以顺手解除静音——自动播放策略只拦"没有
+  // 用户手势的有声播放"，点击就是那个手势。被拦了也只是没声音，画面照播。
   playVideo(fromStart) {
     for (const v of this.videos) {
       if (!v.play) continue;
-      // 已经停在开头就别再 seek：currentTime=0 是一次真 seek，四段同时 seek 会让
-      // 解码管线全部重来，起播那一下就是一个明显的卡顿（Joe：卡一下才播）。
-      // 首屏预热已经把它们停在 0，正常路径下这里一次 seek 都不做。
+      // 已经停在开头就别再 seek：currentTime=0 是一次真 seek，会让解码管线重来，
+      // 起播那一下就是一个明显的卡顿（Joe：卡一下才播）。
+      // 首屏预热已经把它停在 0，正常路径下这里一次 seek 都不做。
       if (fromStart && v.currentTime > 0.05) { try { v.currentTime = 0; } catch (e) {} }
+      v.muted = false;
       const pr = v.play();
       if (pr && pr.catch) pr.catch(() => {});
     }
+    this.watchFilmLogo();
   }
 
-  // 视频墙虚化淡入，跟玩墨层的虚化淡出对着走，两层在中途交接。
+  // 片尾"走斑马线"镜头（data-logo-at 秒）到点浮出品牌章，之后一直留着——
+  // 片子不循环，末帧定格 + 品牌章就是片尾板。timeupdate 每秒约 4 次，
+  // 最多迟 250ms 出现，1s 的淡入本来就柔，看不出来。
+  watchFilmLogo() {
+    const v = this.film;
+    if (!v || !this.filmLogo || this.logoWatching) return;
+    this.logoWatching = true;
+    const at = parseFloat(v.dataset.logoAt || '0');
+    v.addEventListener('timeupdate', () => {
+      this.filmLogo.classList.toggle('is-on', this.entered && v.currentTime >= at);
+    });
+  }
+
+  // 宣发片淡入，跟玩墨层的虚化淡出对着走，两层在中途交接。
   // instant=true 走减少动效路径：直接就位，不做过渡。
   showVideo(instant) {
     this.videoOn = true;
@@ -370,9 +373,9 @@ export class InkHero {
       this.playVideo();
       return;
     }
-    // 视频墙只做透明度淡入，不给它加 blur：四段视频一直在播，模糊正在播的视频
-    // 是逐帧重算，进入那一下会明显掉帧（Joe 反馈的「顿一下」）。虚化观感由上面
-    // 那层定住的玩墨画面负责，这层跟着淡进来就够。
+    // 只做透明度淡入，不给它加 blur：视频一直在播，模糊正在播的视频是逐帧重算，
+    // 进入那一下会明显掉帧（Joe 反馈的「顿一下」）。虚化观感由上面那层定住的
+    // 玩墨画面负责，这层跟着淡进来就够。
     this.wall.style.transition = 'none';
     this.wall.style.opacity = '0';
     this.wall.style.willChange = 'opacity';
@@ -459,29 +462,14 @@ export class InkHero {
     g.fillStyle = this.entered ? '#FFFFFF' : this.FABRIC_BASE;
     g.fillRect(x0, y0, bw, bh);
     if (this.entered) {
-      // 进入态墨滴里露"正在播的四联斜切画面"：每个面板按 wallLayout 的多边形
-      // clip 后把对应视频 cover 进外接框——与 DOM 里的 clip-path/定位同一套几何，
-      // 真视频墙淡入时画面完全重合 = 无缝；没帧的面板留白底（接缝本来就是白）。
-      const vert = this.wallMq.matches;
-      const panels = wallLayout(vert);
-      for (let i = 0; i < panels.length; i++) {
-        const v = this.videos[i];
-        if (!(v && v.readyState >= 2 && v.videoWidth)) continue;
-        const { pts, b0, b1 } = panels[i];
-        g.save();
-        g.beginPath();
-        for (let j = 0; j < pts.length; j++) {
-          const px = pts[j][0] * this.w, py = pts[j][1] * this.h;
-          j ? g.lineTo(px, py) : g.moveTo(px, py);
-        }
-        g.closePath();
-        g.clip();
-        const bx = vert ? 0 : b0 * this.w, by = vert ? b0 * this.h : 0;
-        const bw = vert ? this.w : (b1 - b0) * this.w, bh = vert ? (b1 - b0) * this.h : this.h;
-        const s = Math.max(bw / v.videoWidth, bh / v.videoHeight);
-        g.drawImage(v, bx + (bw - v.videoWidth * s) / 2, by + (bh - v.videoHeight * s) / 2, v.videoWidth * s, v.videoHeight * s);
-        g.restore();
-      }
+      // 进入态墨滴里露"正在播的宣发片当前帧"：跟 DOM 里的 object-fit:cover 同一
+      // 套算法（满屏等比铺、居中裁），真视频淡入时画面完全重合 = 无缝；
+      // 没帧就留白底。
+      const v = this.film;
+      if (!(v && v.readyState >= 2 && v.videoWidth)) return;
+      const s = Math.max(this.w / v.videoWidth, this.h / v.videoHeight);
+      const dw = v.videoWidth * s, dh = v.videoHeight * s;
+      g.drawImage(v, (this.w - dw) / 2, (this.h - dh) / 2, dw, dh);
       return;
     }
     // 玩墨态：墨里露字母动画视频。视频里的字宽按 TEX_LETTER_W 换算成"整段视频

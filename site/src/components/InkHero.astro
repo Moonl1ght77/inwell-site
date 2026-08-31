@@ -1,35 +1,16 @@
 ---
-// Ink Hero：全屏玩墨（墨里露字母动画视频）→ 点击泼墨 → 四联斜切视频墙 → 滚动上移让位
-// 放在首页最顶（fixed 覆盖层）。派发 iw:loaded，兼容 Hero 的进场契约。
+// Ink Hero：全屏玩墨（墨里露字母动画视频）→ 点击进入 → 品牌宣发片满屏播（带声）
+// → 滚动上移让位。放在首页最顶（fixed 覆盖层）。派发 iw:loaded，兼容 Hero 的进场契约。
 // 来源：设计 handoff（Loading Animation.dc.html 原型移植），2026-08-22 接入。
-// 视频墙：2026-08-29 Joe 手绘版式——三条平行斜线切四等份，四段运动视频同屏齐播。
+// 2026-08-31：四联斜切视频墙（四段运动素材）整体撤掉，换商家新给的一整支宣发片
+// brand-film.mp4（带背景音乐），片尾走斑马线那一段才浮出品牌章。
 import { t } from '../i18n/t.js';
-import { wallLayout } from '../scripts/ink-hero.js';
 
 const { lang = 'en' } = Astro.props;
 
-// 几何与 ink-hero.js 共用一份（泼墨阶段 canvas 画的四联必须和 DOM 严丝合缝）
-const P = (n) => +(n * 100).toFixed(2) + '%';
-const poly = (pts) => `polygon(${pts.map(([x, y]) => `${P(x)} ${P(y)}`).join(', ')})`;
-const desk = wallLayout(false);
-const mob = wallLayout(true);
-const wall = [
-  { file: 'sport-run.mp4', key: 'inkhero.wall.run' },
-  { file: 'sport-tennis.mp4', key: 'inkhero.wall.tennis' },
-  { file: 'sport-yoga.mp4', key: 'inkhero.wall.yoga' },
-  { file: 'sport-golf.mp4', key: 'inkhero.wall.golf' },
-].map((p, i) => ({
-  ...p,
-  label: t(lang, p.key),
-  clipD: poly(desk[i].pts),
-  clipM: poly(mob[i].pts),
-  // 视频外接框：desktop 沿 x（left/width），mobile 沿 y（top/height），cover 铺满
-  dx: P(desk[i].b0), dw: P(desk[i].b1 - desk[i].b0),
-  my: P(mob[i].b0), mh: P(mob[i].b1 - mob[i].b0),
-  // 标签锚点：desktop=条底边中点，mobile=带左缘竖直中点
-  lx: P((desk[i].pts[2][0] + desk[i].pts[3][0]) / 2),
-  ly: P((mob[i].pts[0][1] + mob[i].pts[3][1]) / 2),
-}));
+// 片尾"四人走斑马线"镜头的入点（秒）：ffmpeg 场景检测实测 20.25，全片 23.6s。
+// 品牌章从这一刻淡入，之后一直留着——片子不循环，放完停在末帧当片尾板。
+const LOGO_AT = 20.25;
 ---
 
 {/* metaball "goo" 滤镜：canvas 用 ctx.filter='url(#ih-goo)' 引用。
@@ -55,21 +36,16 @@ const wall = [
         否则浏览器会停止解码、canvas 取不到帧）。 */}
     <video class="ih-tex" data-ih-tex src="/hero/hero-letters.mp4" muted loop autoplay playsinline preload="auto" aria-hidden="true"></video>
     <canvas data-ih-canvas></canvas>
-    {/* 四联斜切视频墙：泼墨盖满后整面淡入（原单段宣发片 hero-video.mp4 已弃用，
-        文件留在 public/hero/ 未删）。几何全走 frontmatter 里 wallLayout 生成的
-        CSS 变量，桌面/移动两套 clip 由媒体查询切换。 */}
+    {/* 品牌宣发片：满屏 cover，点击进入后淡入。muted 属性留着是给首屏预热用的
+        （静音才不被自动播放策略拦），点击那一下 ink-hero.js 会解除静音放音乐。
+        不 loop：放完停在末帧，跟品牌章一起当片尾板。 */}
     <div class="ih-wall" data-ih-wall aria-hidden="true">
-      {wall.map((p) => (
-        <figure class="ih-panel" style={`--clip-d:${p.clipD}; --clip-m:${p.clipM}; --dx:${p.dx}; --dw:${p.dw}; --my:${p.my}; --mh:${p.mh}; --lx:${p.lx}; --ly:${p.ly};`}>
-          <video data-ih-wall-video src={`/hero/${p.file}`} muted loop playsinline preload="none"></video>
-          <span class="ih-panel-shade"></span>
-          <figcaption class="ih-panel-tag"><b>{p.label}</b></figcaption>
-        </figure>
-      ))}
-      {/* 品牌章：骑中缝正中压屏。logo-mark.svg = 原 logo 抠白底后 potrace 分层
+      <video data-ih-wall-video data-logo-at={LOGO_AT} src="/hero/brand-film.mp4" muted playsinline preload="none"></video>
+      {/* 品牌章：正中压屏，默认不显示，走到片尾走路镜头才淡入（ink-hero.js 按
+          data-logo-at 加 .is-on）。logo-mark.svg = 原 logo 抠白底后 potrace 分层
           矢量化（紫/黑两层描摹），任意尺寸不糊——位图源只有 802px，放大必糊。
           Joe 定抠图直压不要底板。header/footer 现在也用这份矢量版。 */}
-      <div class="ih-wall-logo">
+      <div class="ih-wall-logo" data-ih-wall-logo>
         <img src="/img/logo-mark.svg" alt="" width="1284" height="648" loading="lazy" decoding="async" />
       </div>
     </div>
@@ -120,71 +96,31 @@ const wall = [
     opacity: 0; transition: opacity .7s ease;
     pointer-events: none;
   }
-  /* 每个面板都满铺再用 clip-path 裁成斜条：四条共用一套坐标系，斜线绝对平行 */
-  .ih-panel {
-    position: absolute; inset: 0; margin: 0;
-    clip-path: var(--clip-d);
-  }
-  /* 视频只铺自己条的外接框（不是整屏）：cover 以条为构图中心，主体不会被裁没 */
-  .ih-panel video {
-    position: absolute; top: 0; left: var(--dx);
-    width: var(--dw); height: 100%;
+  /* 宣发片满屏：cover 以画面正中为构图中心 */
+  .ih-wall video {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
     object-fit: cover; background: #fff;
   }
-  /* 标签可读性压暗层：跟着父级 clip-path 走，只暗自己条的下段 */
-  .ih-panel-shade {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 40%;
-    background: linear-gradient(180deg, rgba(16,10,28,0) 0%, rgba(16,10,28,.38) 62%, rgba(16,10,28,.56) 100%);
-  }
-  .ih-panel-tag {
-    position: absolute; left: var(--lx); bottom: 44px;
-    transform: translateX(-50%);
-    margin: 0; text-align: center; color: #fff;
-    font-family: var(--iw-font-display, 'Space Grotesk', Inter, sans-serif);
-  }
-  /* 原先这里是编号 01~04，Joe 判它看着像能点进详情页的序号，去掉。
-     hairline 本来挂在编号的 ::after 上，改挂到品类词头上，这道分隔留着。 */
-  .ih-panel-tag b::before {
-    content: ''; display: block; width: 22px; height: 1px;
-    margin: 0 auto 10px; background: rgba(255,255,255,.55);
-  }
-  .ih-panel-tag b {
-    display: block; font-weight: 700; text-transform: uppercase;
-    font-size: 15px; letter-spacing: .3em; padding-left: .3em;
-    text-shadow: 0 1px 22px rgba(8,4,18,.4);
-  }
 
-  /* 品牌章：随 .ih-wall 一起淡入。白光晕双层 drop-shadow——黑色 WELL 压深色
-     视频段（网球深绿墙）没它就沉底 */
+  /* 品牌章：默认不显示，片尾走路镜头（data-logo-at）到点才加 .is-on 淡入。
+     白光晕双层 drop-shadow——黑色 WELL 压深色画面没它就沉底 */
   .ih-wall-logo {
     position: absolute; left: 50%; top: 50%;
     transform: translate(-50%, -50%);
     pointer-events: none;
+    opacity: 0; transition: opacity 1s ease;
   }
+  .ih-wall-logo.is-on { opacity: 1; }
   .ih-wall-logo img {
     display: block; width: clamp(300px, 23vw, 480px); height: auto;
     filter: drop-shadow(0 0 10px rgba(255,255,255,.95)) drop-shadow(0 0 34px rgba(255,255,255,.6));
   }
 
-  /* 移动端：四条改横向斜切带竖排堆叠（真机四段同播卡的话降级单段另议） */
+  /* 移动端：16:9 的片子在竖屏里 cover 会左右各裁掉一大块，人物基本都在中下段，
+     取景略偏上留出人物 */
   @media (max-width: 768px) {
-    .ih-panel { clip-path: var(--clip-m); }
-    .ih-panel video {
-      top: var(--my); left: 0;
-      width: 100%; height: var(--mh);
-    }
-    .ih-panel-shade {
-      height: auto; top: 0;
-      background: linear-gradient(90deg, rgba(16,10,28,.5) 0%, rgba(16,10,28,.18) 42%, rgba(16,10,28,0) 62%);
-    }
-    .ih-panel-tag {
-      left: 22px; bottom: auto; top: var(--ly);
-      transform: translateY(-50%); text-align: left;
-    }
-    .ih-panel-tag b::before { margin: 0 0 6px; }
-    .ih-panel-tag b { font-size: 13px; }
-    /* 高尔夫是竖版素材（1080×1450），横带 cover 默认取正中只剩衣角——取景偏上露挥杆 */
-    .ih-panel:nth-child(4) video { object-position: 50% 22%; }
+    .ih-wall video { object-position: 50% 42%; }
     .ih-wall-logo img { width: 190px; }
   }
   .ih-hint {
