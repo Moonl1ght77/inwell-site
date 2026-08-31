@@ -26,7 +26,7 @@ for (const route of ROUTES) {
     consoleErrors.push(m.text().slice(0, 120));
   });
   page.on('requestfailed', (r) => {
-    // 首屏四段运动片是轮播的，切下一段时浏览器会取消上一段的缓冲 = ERR_ABORTED，不是错。
+    // 首屏宣发片是循环播的，回头重播/切走时浏览器会取消上一段的缓冲 = ERR_ABORTED，不是错。
     // 视频真的没了会走 404，下面 response 那条照样抓得到，所以放过它不漏检。
     if (r.resourceType() === 'media' && r.failure()?.errorText === 'net::ERR_ABORTED') return;
     failedReqs.push(`${r.url().slice(-60)} ${r.failure()?.errorText}`);
@@ -35,7 +35,10 @@ for (const route of ROUTES) {
     if (r.status() >= 400 && !route.includes('404-check')) failedReqs.push(`${r.status()} ${r.url().slice(-60)}`);
   });
 
-  const resp = await page.goto(BASE + route, { waitUntil: 'networkidle' });
+  // 用 load 不用 networkidle：首屏宣发片（11.4MB）预热时是"起播→立刻暂停在第 0 秒"，
+  // 浏览器对暂停中的大视频会把这条 media 请求挂着不收尾（实测挂满 30s+ 还在 pending），
+  // networkidle 永远等不到，整个冒烟直接超时。懒加载靠下面的滚动 + 等待覆盖。
+  const resp = await page.goto(BASE + route, { waitUntil: 'load' });
   const status = resp?.status();
   const expect404 = route.includes('404-check');
   if (expect404 ? status !== 404 : status !== 200) problems.push([route, `HTTP ${status}`]);
