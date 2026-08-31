@@ -39,21 +39,26 @@ async function main() {
   }
 
   const map = JSON.parse(fs.readFileSync(path.join(__dirname, 'photo-map.json'), 'utf8'));
+  // 文件夹名直接就是站上 handle 时不用查表——补拍清单发出去就是让商家按 handle 建文件夹的，
+  // 以后每来一批图都改 photo-map.json 太蠢。中文名/别名那批老文件夹继续走表。
+  const handles = new Set(
+    JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, 'site/src/data/products.json'), 'utf8')).map((p) => p.handle)
+  );
   const byHandle = new Map(); // handle → 待处理的绝对路径列表（同一块布多个文件夹要合并）
   const skipped = [];
 
   for (const dir of fs.readdirSync(src)) {
     const abs = path.join(src, dir);
     if (!fs.statSync(abs).isDirectory()) continue;
-    if (!(dir in map)) {
-      skipped.push(`${dir}（photo-map.json 里没登记）`);
-      continue;
-    }
-    if (map[dir] === null) {
+    if (dir in map && map[dir] === null) {
       skipped.push(`${dir}（报价表里查无此布）`);
       continue;
     }
-    const handle = toHandle(map[dir]);
+    const handle = dir in map ? toHandle(map[dir]) : handles.has(toHandle(dir)) ? toHandle(dir) : null;
+    if (!handle) {
+      skipped.push(`${dir}（既不是 handle，photo-map.json 里也没登记）`);
+      continue;
+    }
     const files = fs.readdirSync(abs).filter((f) => /\.(jpe?g|png)$/i.test(f));
     const list = byHandle.get(handle) || [];
     list.push(...orderShots(files).map((f) => path.join(abs, f)));
