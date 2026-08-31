@@ -9,7 +9,8 @@ import { t } from '../i18n/t.js';
 const { lang = 'en' } = Astro.props;
 
 // 片尾"四人走斑马线"镜头的入点（秒）：ffmpeg 场景检测实测 20.25，全片 23.6s。
-// 品牌章从这一刻淡入，之后一直留着——片子不循环，放完停在末帧当片尾板。
+// 品牌章从这一刻淡入、撑到片尾；片子循环，下一轮从头开始时它跟着淡出，
+// 走到 20.25s 再来一次。
 const LOGO_AT = 20.25;
 ---
 
@@ -38,9 +39,10 @@ const LOGO_AT = 20.25;
     <canvas data-ih-canvas></canvas>
     {/* 品牌宣发片：满屏 cover，点击进入后淡入。无声（Joe 2026-08-31 定不要音乐，
         源文件里的音轨已在转码时 -an 去掉），muted 也留着——首屏静音预热才不被
-        自动播放策略拦。不 loop：放完停在末帧，跟品牌章一起当片尾板。 */}
+        自动播放策略拦。loop：放完从头再来（Joe 定，展厅要一直有画面在动），
+        品牌章跟着走路那段一起来、一起走。 */}
     <div class="ih-wall" data-ih-wall aria-hidden="true">
-      <video data-ih-wall-video data-logo-at={LOGO_AT} src="/hero/brand-film.mp4" muted playsinline preload="none"></video>
+      <video data-ih-wall-video data-logo-at={LOGO_AT} src="/hero/brand-film.mp4" muted loop playsinline preload="none"></video>
       {/* 品牌章：正中压屏，默认不显示，走到片尾走路镜头才淡入（ink-hero.js 按
           data-logo-at 加 .is-on）。logo-mark.svg = 原 logo 抠白底后 potrace 分层
           矢量化（紫/黑两层描摹），任意尺寸不糊——位图源只有 802px，放大必糊。

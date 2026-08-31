@@ -345,9 +345,9 @@ export class InkHero {
     this.watchFilmLogo();
   }
 
-  // 片尾"走斑马线"镜头（data-logo-at 秒）到点浮出品牌章，之后一直留着——
-  // 片子不循环，末帧定格 + 品牌章就是片尾板。timeupdate 每秒约 4 次，
-  // 最多迟 250ms 出现，1s 的淡入本来就柔，看不出来。
+  // 片尾"走斑马线"镜头（data-logo-at 秒）到点浮出品牌章，撑到片尾；片子循环，
+  // 下一轮回到第 0 秒时同一个 toggle 把它收回去，走到点再来一次。
+  // timeupdate 每秒约 4 次，最多迟 250ms 出现，1s 的淡入本来就柔，看不出来。
   watchFilmLogo() {
     const v = this.film;
     if (!v || !this.filmLogo || this.logoWatching) return;
