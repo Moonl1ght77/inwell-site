@@ -34,10 +34,15 @@ const categories = [
   { key: '商务休闲polo系列', labelKey: 'categories.polo', img: '/img/categories/polo.jpg' },
   { key: '保暖套装面料', labelKey: 'categories.thermal', img: '/img/categories/thermal.jpg' },
   { key: '印花系列', labelKey: 'categories.prints', img: '/img/categories/prints.jpg' },
-].map((c) => ({
-  ...c,
-  count: isSampleData ? plannedCount[c.key] || 0 : countByCat[c.key] || 0,
-}));
+  // 换 272 款样品册后新增的分类；沿用 prints.jpg（贴身紧身款实拍，印花系列这轮 0 件不出卡，图空着）
+  { key: '内衣贴身系列', labelKey: 'categories.内衣贴身系列', img: '/img/categories/prints.jpg' },
+]
+  .map((c) => ({
+    ...c,
+    count: isSampleData ? plannedCount[c.key] || 0 : countByCat[c.key] || 0,
+  }))
+  // 0 件的分类不上环——点进去空列表比少一张卡更难看（列表页的分类 chip 同规矩）
+  .filter((c) => c.count > 0);
 ---
 
 <section class="iw-section iw-categories">

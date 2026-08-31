@@ -20,6 +20,7 @@ const categories = [
   { key: '功能性面料', labelKey: 'categories.功能性面料' },
   { key: '保暖套装面料', labelKey: 'categories.thermal' },
   { key: '保暖内衣面料', labelKey: 'categories.保暖内衣面料' },
+  { key: '内衣贴身系列', labelKey: 'categories.内衣贴身系列' },
   { key: '床上用品系列', labelKey: 'categories.床上用品系列' },
   { key: '运动系列', labelKey: 'categories.运动系列' },
   { key: '商务防晒系列', labelKey: 'categories.商务防晒系列' },
@@ -76,7 +77,8 @@ const countSuffix = t(lang, 'fabrics.countSuffix');
 
     <p class="iw-fabrics-rowlabel">{t(lang, 'fabrics.fnLabel')}</p>
     <div class="iw-fabrics-chiprow iw-fabrics-chiprow--fn" data-fabric-fn-row>
-      {functionTags.map((fn) => (
+      {/* 0 款的标签不出 chip：防晒/抗菌没有检测报告一律不打，永远是 0，摆着像没做完 */}
+      {functionTags.filter((fn) => fnCount[fn]).map((fn) => (
         <button
           type="button"
           class="iw-fabrics-chip iw-fabrics-chip--sm"

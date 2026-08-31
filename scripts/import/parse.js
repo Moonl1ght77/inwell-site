@@ -27,6 +27,7 @@ export const CATEGORIES = [
   '功能性面料',
   '保暖套装面料',
   '保暖内衣面料',
+  '内衣贴身系列',
   '床上用品系列',
   '运动系列',
   '商务防晒系列',
@@ -51,6 +52,8 @@ export function rowToProduct(row) {
 
   return {
     handle: String(id).trim().toLowerCase(),
+    code: String(id).trim(), // 详情页规格表要显示的真货号，两条管线都得有
+
     nameEn: String(row['名称EN']).trim(),
     nameZh: row['名称ZH'] ? String(row['名称ZH']).trim() : '',
     category,

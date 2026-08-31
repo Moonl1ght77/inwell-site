@@ -4,6 +4,8 @@ import { t } from '../i18n/t.js';
 const { product, lang = 'en' } = Astro.props;
 
 const rows = [
+  // 货号是商家样品册上的真编号，展会上客户报号对面料就靠它（2026-08-31 换真数据后才有）
+  { label: t(lang, 'detail.spec.code'), value: product.code || '' },
   { label: t(lang, 'detail.spec.composition'), value: product.composition || '' },
   { label: t(lang, 'detail.spec.weight'), value: product.gsm ? `${product.gsmLabel || product.gsm} gsm` : '' },
   { label: t(lang, 'detail.spec.width'), value: product.widthCm ? `${product.widthCm} cm` : '' },
@@ -11,7 +13,10 @@ const rows = [
     label: t(lang, 'detail.spec.functions'),
     value: (product.functions || []).map((fn) => t(lang, 'fn.' + fn)).join(', '),
   },
-  { label: t(lang, 'detail.spec.applications'), value: (product.applications || []).join(', ') },
+  {
+    label: t(lang, 'detail.spec.applications'),
+    value: (product.applications || []).map((ap) => t(lang, 'app.' + ap)).join(', '),
+  },
   { label: t(lang, 'detail.spec.backings'), value: (product.backings || []).join(' / ') },
   { label: t(lang, 'detail.spec.moq'), value: product.moq || '' },
 ].filter((row) => row.value);
