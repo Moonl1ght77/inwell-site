@@ -1,0 +1,138 @@
+---
+// 面料组织结构示意图。取值规则见 lib/fabric-art.js，这里只负责画。
+// 用 SVG <pattern> 平铺，构建时生成、零客户端 JS、零图片请求。
+import { fabricArt } from '../lib/fabric-art.js';
+
+const { product } = Astro.props;
+const a = fabricArt(product);
+const T = a.tile;
+const H = T / 2;
+
+// 伪随机（同一 handle 每次构建结果一致，不会每次 build 抖动）
+let s = a.seed;
+const rnd = () => ((s = (s * 1103515245 + 12345) % 2147483648) / 2147483648);
+
+const { bgTop, bgBottom, stroke, strokeSoft } = a.tone;
+const lw = a.gauge === 'coarse' ? 1.6 : a.gauge === 'fine' ? 0.9 : 1.2;
+
+// 绒面族：一把短绒毛，统一朝一个方向倒（真绒面是顺毛的，随机乱倒看着像涂鸦）
+const naps = Array.from({ length: 18 }, () => {
+  const x = rnd() * T;
+  const y = rnd() * T;
+  const len = T * (0.26 + rnd() * 0.18);
+  const tilt = T * (0.1 + rnd() * 0.1);
+  return `M${x.toFixed(1)},${y.toFixed(1)} Q${(x + tilt).toFixed(1)},${(y + len / 2).toFixed(1)} ${(x + tilt * 1.5).toFixed(1)},${(y + len).toFixed(1)}`;
+});
+
+const hex = (cx, cy, r) =>
+  Array.from({ length: 6 }, (_, i) => {
+    const ang = (Math.PI / 3) * i - Math.PI / 6;
+    return `${(cx + r * Math.cos(ang)).toFixed(1)},${(cy + r * Math.sin(ang)).toFixed(1)}`;
+  }).join(' ');
+
+// 提花的四角星 motif
+const star = (cx, cy, r) =>
+  `M${cx},${cy - r} Q${cx + r * 0.22},${cy - r * 0.22} ${cx + r},${cy} Q${cx + r * 0.22},${cy + r * 0.22} ${cx},${cy + r} Q${cx - r * 0.22},${cy + r * 0.22} ${cx - r},${cy} Q${cx - r * 0.22},${cy - r * 0.22} ${cx},${cy - r}Z`;
+
+// 平纹族画针织线圈（一排小 U，下一排错开半格），这是针织平纹真正的样子
+const loop = (cx, cy, w, h) =>
+  `M${(cx - w / 2).toFixed(1)},${(cy - h / 2).toFixed(1)} C${(cx - w / 2).toFixed(1)},${(cy + h / 2).toFixed(1)} ${(cx + w / 2).toFixed(1)},${(cy + h / 2).toFixed(1)} ${(cx + w / 2).toFixed(1)},${(cy - h / 2).toFixed(1)}`;
+---
+
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id={`${a.id}-bg`} x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color={bgTop} />
+      <stop offset="100%" stop-color={bgBottom} />
+    </linearGradient>
+
+    <pattern id={a.id} width={T} height={T} patternUnits="userSpaceOnUse">
+      {a.kind === 'mesh' && (
+        <>
+          <circle cx={H} cy={H} r={T * 0.26} fill="none" stroke={stroke} stroke-width={lw} />
+          <circle cx="0" cy="0" r={T * 0.26} fill="none" stroke={stroke} stroke-width={lw} />
+          <circle cx={T} cy="0" r={T * 0.26} fill="none" stroke={stroke} stroke-width={lw} />
+          <circle cx="0" cy={T} r={T * 0.26} fill="none" stroke={stroke} stroke-width={lw} />
+          <circle cx={T} cy={T} r={T * 0.26} fill="none" stroke={stroke} stroke-width={lw} />
+        </>
+      )}
+
+      {a.kind === 'pique' && (
+        <>
+          <circle cx={H} cy={H} r={T * 0.13} fill={stroke} opacity="0.55" />
+          <circle cx="0" cy="0" r={T * 0.13} fill={strokeSoft} opacity="0.45" />
+          <circle cx={T} cy={T} r={T * 0.13} fill={strokeSoft} opacity="0.45" />
+          <rect width={T} height={T} fill="none" stroke={strokeSoft} stroke-width={lw * 0.5} opacity="0.5" />
+        </>
+      )}
+
+      {a.kind === 'honeycomb' && (
+        <>
+          <polygon points={hex(H, H, T * 0.42)} fill="none" stroke={stroke} stroke-width={lw} />
+          <polygon points={hex(0, 0, T * 0.42)} fill="none" stroke={strokeSoft} stroke-width={lw * 0.8} />
+          <polygon points={hex(T, T, T * 0.42)} fill="none" stroke={strokeSoft} stroke-width={lw * 0.8} />
+        </>
+      )}
+
+      {a.kind === 'rib' && (
+        <>
+          <line x1={H * 0.5} y1="0" x2={H * 0.5} y2={T} stroke={stroke} stroke-width={lw * 1.8} />
+          <line x1={T * 0.62} y1="0" x2={T * 0.62} y2={T} stroke={strokeSoft} stroke-width={lw * 0.8} />
+        </>
+      )}
+
+      {a.kind === 'check' && (
+        <>
+          <line x1="0" y1={H} x2={T} y2={H} stroke={stroke} stroke-width={lw} />
+          <line x1={H} y1="0" x2={H} y2={T} stroke={stroke} stroke-width={lw} />
+          <line x1="0" y1={T * 0.28} x2={T} y2={T * 0.28} stroke={strokeSoft} stroke-width={lw * 0.4} opacity="0.5" />
+          <line x1={T * 0.28} y1="0" x2={T * 0.28} y2={T} stroke={strokeSoft} stroke-width={lw * 0.4} opacity="0.5" />
+        </>
+      )}
+
+      {a.kind === 'jacquard' && (
+        <>
+          <path d={star(H, H, T * 0.36)} fill="none" stroke={stroke} stroke-width={lw} />
+          <circle cx="0" cy="0" r={T * 0.08} fill={strokeSoft} />
+          <circle cx={T} cy={T} r={T * 0.08} fill={strokeSoft} />
+        </>
+      )}
+
+      {a.kind === 'fleece' && (
+        <>
+          {naps.map((d, i) => (
+            <path d={d} fill="none" stroke={i % 3 === 0 ? stroke : strokeSoft} stroke-width={lw * 0.9} stroke-linecap="round" opacity="0.75" />
+          ))}
+        </>
+      )}
+
+      {a.kind === 'sandwich' && (
+        <>
+          <line x1="0" y1={T * 0.18} x2={T} y2={T * 0.18} stroke={stroke} stroke-width={lw * 1.4} />
+          <line x1="0" y1={T * 0.82} x2={T} y2={T * 0.82} stroke={stroke} stroke-width={lw * 1.4} />
+          <line x1={T * 0.3} y1={T * 0.18} x2={T * 0.3} y2={T * 0.82} stroke={strokeSoft} stroke-width={lw * 0.7} />
+          <line x1={T * 0.7} y1={T * 0.18} x2={T * 0.7} y2={T * 0.82} stroke={strokeSoft} stroke-width={lw * 0.7} />
+        </>
+      )}
+
+      {a.kind === 'plain' && (
+        <>
+          <path d={loop(H, H * 0.9, T * 0.66, T * 0.7)} fill="none" stroke={stroke} stroke-width={lw} stroke-linecap="round" />
+          <path d={loop(0, T * 1.4, T * 0.66, T * 0.7)} fill="none" stroke={strokeSoft} stroke-width={lw} stroke-linecap="round" />
+          <path d={loop(T, T * 1.4, T * 0.66, T * 0.7)} fill="none" stroke={strokeSoft} stroke-width={lw} stroke-linecap="round" />
+        </>
+      )}
+    </pattern>
+  </defs>
+
+  <rect width="400" height="300" fill={`url(#${a.id}-bg)`} />
+  <rect width="400" height="300" fill={`url(#${a.id})`} opacity="0.78" />
+</svg>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>

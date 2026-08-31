@@ -2,31 +2,9 @@
 import { t } from '../i18n/t.js';
 import ProductCard from '../components/ProductCard.astro';
 import allProducts from '../data/products.json';
+import { CATEGORIES as categories } from '../lib/categories.js';
 
 const { lang = 'en' } = Astro.props;
-
-// 15 分类，顺序与 scripts/import/parse.js 的 CATEGORIES 一致。key 为中文原值，
-// 与 products.json 的 category 字段、URL ?cat= 参数保持一致；显示文案走 labelKey 走 i18n。
-// 前 8 个 labelKey 复用 Categories.astro 已有词条；新增 7 个用 categories.<中文名> 命名，
-// 跟现有 fn.* 词条同一套「key=前缀+中文原词」的命名规则。
-const categories = [
-  { key: '运动休闲套装面料', labelKey: 'categories.activeSets' },
-  { key: '商务休闲polo系列', labelKey: 'categories.polo' },
-  { key: 'T恤面料', labelKey: 'categories.tshirt' },
-  { key: '瑜伽面料', labelKey: 'categories.yoga' },
-  { key: '泳装面料', labelKey: 'categories.swimwear' },
-  { key: '防晒面料', labelKey: 'categories.sunProtection' },
-  { key: '美体面料', labelKey: 'categories.美体面料' },
-  { key: '功能性面料', labelKey: 'categories.功能性面料' },
-  { key: '保暖套装面料', labelKey: 'categories.thermal' },
-  { key: '保暖内衣面料', labelKey: 'categories.保暖内衣面料' },
-  { key: '内衣贴身系列', labelKey: 'categories.内衣贴身系列' },
-  { key: '床上用品系列', labelKey: 'categories.床上用品系列' },
-  { key: '运动系列', labelKey: 'categories.运动系列' },
-  { key: '商务防晒系列', labelKey: 'categories.商务防晒系列' },
-  { key: '商务系列', labelKey: 'categories.商务系列' },
-  { key: '印花系列', labelKey: 'categories.prints' },
-];
 
 // 8 个功能标签，与 products.json 里 functions 字段的白名单、fn.* 词条一致。
 const functionTags = ['速干', '四面弹', '防晒', '透气', '保暖', '吸湿排汗', '抗菌', '凉感'];

@@ -50,9 +50,10 @@ export const CATEGORY_APPLICATIONS = {
   保暖套装面料: ['秋冬运动套装', '卫衣', '外套内衬'],
 };
 
-// 站上只有 10 张面料实拍，272 款轮着用（Joe 2026-08-31 决定图片这轮先不管）。
-// 商家补图后改走 build-data.js 的压图路径，这段就该删。
-const STOCK_IMAGES = [1, 2, 4, 5, 6, 7, 8, 9, 10, 11];
+// 图片一律留空：站上只有 10 张宣传册实拍，272 款轮着复用等于同一张照片同时代表
+// 「冰凉蝴蝶孔」和「摇粒绒」，B 端买手一眼看穿。空 images 会走 components/FabricArt.astro
+// 的组织结构示意图（按品名里的织法画，不冒充实拍）。商家真图到手后在这里填回路径即可。
+// Joe 2026-08-31 定。
 
 const MATERIAL_ALIASES = {
   sp: 'Spandex',
@@ -210,8 +211,6 @@ export function buildProducts(rows, nameMap) {
     const nameZh = entry.zh || row.name;
     const nameEn = entry.en;
     const applications = CATEGORY_APPLICATIONS[row.category] || [];
-    const img = STOCK_IMAGES[i % STOCK_IMAGES.length];
-    const pad = String(img).padStart(2, '0');
 
     products.push({
       handle,
@@ -226,8 +225,8 @@ export function buildProducts(rows, nameMap) {
       functions: deriveFunctions(nameZh, composition, row.category),
       applications,
       moq: '',
-      images: [`/img/products/fabric-${pad}-640.webp`],
-      imagesLarge: [`/img/products/fabric-${pad}-1600.webp`],
+      images: [],
+      imagesLarge: [],
       descriptionEn: `${nameEn} (art. ${row.code}): ${gsmLabel || gsm} gsm, ${widthCm} cm usable width; ${composition}.`,
       backings: [],
     });
