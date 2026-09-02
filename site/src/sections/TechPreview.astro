@@ -3,16 +3,12 @@ import { t, localePath } from '../i18n/t.js';
 
 const { lang = 'en' } = Astro.props;
 
-// 七项与科技页同源：标题直接引 tech.tN，改一处两边一起变，不会再各说各话。
-// 摘要另起 techprev.sN——卡片里只放一句，科技页那段完整描述太长。
-const cards = [
-  { id: 'cool', titleKey: 'tech.t1', descKey: 'techprev.s1' },
-  { id: 'dry', titleKey: 'tech.t2', descKey: 'techprev.s2' },
-  { id: 'uv', titleKey: 'tech.t3', descKey: 'techprev.s3' },
-  { id: 'water', titleKey: 'tech.t4', descKey: 'techprev.s4' },
-  { id: 'triple', titleKey: 'tech.t5', descKey: 'techprev.s5' },
-  { id: 'sorona', titleKey: 'tech.t6', descKey: 'techprev.s6' },
-  { id: 'antibac', titleKey: 'tech.t7', descKey: 'techprev.s7' },
+// 2026-09-02 商家（桂英）定：首页科技段照展会「功能性标识」牌子做——圆形图标 + 一个词，
+// 一屏看完，不再是七张带描述的方卡（加多了太长、不一目了然）。
+// 16 项 = 牌子上打了红勾的那 16 个，顺序照牌子从上到下。科技页七大体系（tech.tN）不动。
+const items = [
+  'thermal', 'cool', 'wpb', 'wick', 'stretch', 'waterproof', 'uv', 'antistatic',
+  'antibac', 'mite', 'mosquito', 'ion', 'skin', 'aroma', 'crease', 'triple',
 ];
 ---
 
@@ -23,73 +19,92 @@ const cards = [
       <h2 class="iw-h2" data-iw-splitreveal="lines">{t(lang, 'techprev.title')}</h2>
     </div>
 
-    <div class="iw-techprev-grid">
-      {cards.map((card, i) => (
-        <div class="iw-tech-card" data-iw-reveal data-iw-delay={i}>
-          {card.id === 'cool' && (
-            <svg class="iw-tech-icon" viewBox="0 0 56 56" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <g class="iw-tech-icon-wave">
-                <path d="M28 12v32M14 20l28 16M42 20 14 36" />
-                <path d="M28 12v32M14 20l28 16M42 20 14 36" opacity="0" />
-              </g>
-              <path d="M24 16l4 4 4-4M24 40l4-4 4 4" opacity="0.55" />
+    <div class="iw-perf-grid">
+      {items.map((id, i) => (
+        <div class="iw-perf" data-iw-reveal data-iw-delay={i % 8}>
+          <div class="iw-perf-disc">
+            <svg viewBox="0 0 56 56" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+              {id === 'thermal' && <>
+                <path d="M28 8v10M24 11l4 3 4-3M23 15l5-2 5 2" />
+                <path d="M19 34c2-3 2-5 0-8M28 34c2-3 2-5 0-8M37 34c2-3 2-5 0-8" />
+                <path d="M9 44q19-9 38 0" />
+              </>}
+              {id === 'cool' && <>
+                <path d="M28 10v36M12 19l32 18M44 19 12 37" />
+                <path d="M23 14l5 5 5-5M23 42l5-5 5 5" opacity="0.6" />
+              </>}
+              {id === 'wpb' && <>
+                <path d="M28 8c0 0 8 10 8 16a8 8 0 1 1-16 0c0-6 8-16 8-16Z" />
+                <path d="M9 40q19-8 38 0" />
+                <path d="M17 47h.1M28 47h.1M39 47h.1" stroke-width="3.5" />
+              </>}
+              {id === 'wick' && <>
+                <path d="M9 44q19-8 38 0" />
+                <path d="M18 36V22M13 27l5-5 5 5M38 36V22M33 27l5-5 5 5" />
+                <path d="M28 12h.1M24 18h.1M32 18h.1" stroke-width="3.5" />
+              </>}
+              {id === 'stretch' && <>
+                <path d="M8 34h40M8 34l6-6M8 34l6 6M48 34l-6-6M48 34l-6 6" />
+                <path d="M16 20q6-8 12 0t12 0" />
+              </>}
+              {id === 'waterproof' && <>
+                <path d="M28 8c0 0 9 11 9 18a9 9 0 1 1-18 0c0-7 9-18 9-18Z" />
+                <path d="M8 42q20-8 40 0" />
+                <path d="M8 48q20-8 40 0" opacity="0.45" />
+              </>}
+              {id === 'uv' && <>
+                <circle cx="28" cy="21" r="7" />
+                <path d="M28 8v3M40 14l-2 2M43 24h-3M16 14l2 2M13 24h3" />
+                <path d="M11 34a17 17 0 0 0 34 0" stroke-dasharray="4 3" />
+              </>}
+              {id === 'antistatic' && <>
+                <path d="M31 8 19 30h9l-3 18 12-22h-9l3-18Z" />
+                <path d="M8 47q20-8 40 0" opacity="0.6" />
+              </>}
+              {id === 'antibac' && <>
+                <path d="M28 8l15 6v12c0 11-7 18-15 22-8-4-15-11-15-22V14l15-6Z" />
+                <circle cx="22" cy="25" r="3" opacity="0.8" />
+                <circle cx="33" cy="23" r="2.2" opacity="0.6" />
+                <circle cx="28" cy="33" r="2.6" opacity="0.45" />
+              </>}
+              {id === 'mite' && <>
+                <ellipse cx="28" cy="26" rx="7" ry="8" />
+                <path d="M21 22l-7-4M21 27h-8M21 31l-7 4M35 22l7-4M35 27h8M35 31l7 4" />
+                <path d="M9 44q19-8 38 0" opacity="0.6" />
+              </>}
+              {id === 'mosquito' && <>
+                <circle cx="28" cy="14" r="3" />
+                <path d="M28 17v18M28 22l-11-7M28 22l11-7M28 30l-9 6M28 30l9 6M28 34l-7 9M28 34l7 9" />
+              </>}
+              {id === 'ion' && <>
+                <circle cx="19" cy="19" r="5" /><path d="M16 19h6" />
+                <circle cx="36" cy="16" r="4" /><path d="M34 16h4" />
+                <circle cx="26" cy="36" r="5" /><path d="M23 36h6" />
+                <circle cx="40" cy="33" r="4" /><path d="M38 33h4" />
+              </>}
+              {id === 'skin' && <>
+                <path d="M13 43c0-17 13-27 30-27 0 17-13 27-30 27Z" />
+                <path d="M13 43 34 25" />
+                <path d="M40 10v6M37 13h6" opacity="0.7" />
+              </>}
+              {id === 'aroma' && <>
+                <path d="M22 8h12M25 8v12L14 40a4 4 0 0 0 4 6h20a4 4 0 0 0 4-6L31 20V8" />
+                <path d="M19 34h18" opacity="0.6" />
+                <path d="M24 40h.1M31 39h.1" stroke-width="3.5" />
+              </>}
+              {id === 'crease' && <>
+                <path d="M8 18q10-8 20 0t20 0" />
+                <path d="M8 30q10-8 20 0t20 0" opacity="0.6" />
+                <path d="M8 42h40" />
+              </>}
+              {id === 'triple' && <>
+                <path d="M28 12v14M28 26l-12 10M28 26l12 10" />
+                <circle cx="28" cy="9" r="3" /><circle cx="14" cy="38" r="3" /><circle cx="42" cy="38" r="3" />
+                <path d="M12 48q16-6 32 0" opacity="0.6" />
+              </>}
             </svg>
-          )}
-          {card.id === 'dry' && (
-            <svg class="iw-tech-icon" viewBox="0 0 56 56" fill="none" aria-hidden="true">
-              <g class="iw-tech-icon-drop">
-                <path d="M28 9c0 0 12 15 12 24a12 12 0 1 1-24 0c0-9 12-24 12-24Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
-              </g>
-              <line x1="17" y1="47" x2="39" y2="47" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.4" />
-            </svg>
-          )}
-          {card.id === 'uv' && (
-            <svg class="iw-tech-icon" viewBox="0 0 56 56" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="28" cy="22" r="7" />
-              <path d="M28 9v3M40 15l-2 2M43 25h-3M16 15l2 2M13 25h3" />
-              <path class="iw-tech-icon-shield-arc" d="M11 32a17 17 0 0 0 34 0" stroke-dasharray="4 3" />
-            </svg>
-          )}
-          {card.id === 'water' && (
-            <svg class="iw-tech-icon" viewBox="0 0 56 56" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <g class="iw-tech-icon-drop">
-                <circle cx="28" cy="24" r="8" />
-              </g>
-              <path d="M9 38q19-6 38 0" />
-              <path d="M9 45q19-6 38 0" opacity="0.4" />
-              <path d="M16 16l3 3M40 16l-3 3" opacity="0.5" />
-            </svg>
-          )}
-          {card.id === 'triple' && (
-            <svg class="iw-tech-icon" viewBox="0 0 56 56" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M8 34q20-8 40-2" />
-              <circle cx="17" cy="24" r="5" />
-              <circle cx="29" cy="21" r="4" />
-              <circle cx="40" cy="24" r="4.5" />
-              <path d="M8 41q20-8 40-2" opacity="0.4" />
-            </svg>
-          )}
-          {card.id === 'sorona' && (
-            <svg class="iw-tech-icon" viewBox="0 0 56 56" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <g class="iw-tech-icon-wave">
-                <path d="M8 28q7-10 14 0t14 0t12 0" />
-              </g>
-              <circle cx="16" cy="16" r="2.5" />
-              <circle cx="30" cy="13" r="2" />
-              <circle cx="26" cy="42" r="4" opacity="0.6" />
-              <circle cx="39" cy="40" r="3" opacity="0.6" />
-            </svg>
-          )}
-          {card.id === 'antibac' && (
-            <svg class="iw-tech-icon" viewBox="0 0 56 56" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <path class="iw-tech-icon-shield-arc" d="M28 8l15 6v12c0 11-7 18-15 22-8-4-15-11-15-22V14l15-6Z" />
-              <circle cx="22" cy="25" r="3" opacity="0.75" />
-              <circle cx="33" cy="23" r="2.2" opacity="0.5" />
-              <circle cx="28" cy="33" r="2.6" opacity="0.35" />
-            </svg>
-          )}
-          <h3 class="iw-tech-card-title">{t(lang, card.titleKey)}</h3>
-          <p class="iw-tech-card-desc">{t(lang, card.descKey)}</p>
+          </div>
+          <p class="iw-perf-label">{t(lang, `perf.${id}`)}</p>
         </div>
       ))}
     </div>
@@ -113,86 +128,50 @@ const cards = [
     margin-top: 12px;
   }
 
-  .iw-techprev-grid {
+  .iw-perf-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--iw-gutter);
+    grid-template-columns: repeat(8, 1fr);
+    gap: clamp(24px, 3vw, 40px) 12px;
   }
 
-  .iw-tech-card {
-    padding: 32px 24px;
-    background: #fff;
-    border-radius: var(--iw-radius);
-    border: 1px solid var(--iw-gray-200);
+  .iw-perf {
     text-align: center;
+  }
+
+  .iw-perf-disc {
+    width: clamp(64px, 6.5vw, 96px);
+    aspect-ratio: 1;
+    margin: 0 auto;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background:
+      radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.55), transparent 42%),
+      linear-gradient(160deg, #A78BFA 0%, var(--iw-purple) 55%, #4C1D95 100%);
+    box-shadow:
+      0 12px 26px rgba(124, 58, 237, 0.24),
+      inset 0 -8px 14px rgba(0, 0, 0, 0.16);
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .iw-tech-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--iw-shadow);
+  .iw-perf:hover .iw-perf-disc {
+    transform: translateY(-4px) scale(1.06);
+    box-shadow:
+      0 18px 34px rgba(124, 58, 237, 0.32),
+      inset 0 -8px 14px rgba(0, 0, 0, 0.16);
   }
 
-  .iw-tech-icon {
-    width: 56px;
-    height: 56px;
-    color: var(--iw-purple);
+  .iw-perf-disc svg {
+    width: 56%;
+    height: 56%;
   }
 
-  .iw-tech-icon-drop,
-  .iw-tech-icon-arrow-n,
-  .iw-tech-icon-arrow-s,
-  .iw-tech-icon-arrow-e,
-  .iw-tech-icon-arrow-w,
-  .iw-tech-icon-wave {
-    transition: transform 0.6s ease;
-    transform-origin: center;
-  }
-
-  .iw-tech-icon-shield-arc {
-    transition: stroke-dashoffset 0.6s ease;
-    stroke-dashoffset: 0;
-  }
-
-  .iw-tech-card:hover .iw-tech-icon-drop {
-    transform: translateY(5px);
-  }
-
-  .iw-tech-card:hover .iw-tech-icon-arrow-n {
-    transform: translateY(-3px);
-  }
-
-  .iw-tech-card:hover .iw-tech-icon-arrow-s {
-    transform: translateY(3px);
-  }
-
-  .iw-tech-card:hover .iw-tech-icon-arrow-e {
-    transform: translateX(3px);
-  }
-
-  .iw-tech-card:hover .iw-tech-icon-arrow-w {
-    transform: translateX(-3px);
-  }
-
-  .iw-tech-card:hover .iw-tech-icon-shield-arc {
-    stroke-dashoffset: -14;
-  }
-
-  .iw-tech-card:hover .iw-tech-icon-wave {
-    transform: translateX(4px);
-  }
-
-  .iw-tech-card-title {
-    margin: 16px 0 0;
-    font-size: 17px;
-    font-weight: 700;
-  }
-
-  .iw-tech-card-desc {
-    margin: 8px 0 0;
-    color: var(--iw-gray-600);
+  .iw-perf-label {
+    margin: 12px 0 0;
     font-size: 13.5px;
-    line-height: 1.6;
+    font-weight: 600;
+    line-height: 1.3;
   }
 
   .iw-techprev-cta {
@@ -201,21 +180,23 @@ const cards = [
     margin-top: clamp(32px, 5vw, 56px);
   }
 
-  @media (max-width: 768px) {
-    .iw-techprev-grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
+  @media (max-width: 900px) {
+    .iw-perf-grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px 8px;
+    }
+
+    .iw-perf-disc {
+      width: clamp(60px, 17vw, 80px);
+    }
+
+    .iw-perf-label {
+      font-size: 12.5px;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .iw-tech-icon-drop,
-    .iw-tech-icon-arrow-n,
-    .iw-tech-icon-arrow-s,
-    .iw-tech-icon-arrow-e,
-    .iw-tech-icon-arrow-w,
-    .iw-tech-icon-wave,
-    .iw-tech-icon-shield-arc {
+    .iw-perf-disc {
       transition: none;
     }
   }
