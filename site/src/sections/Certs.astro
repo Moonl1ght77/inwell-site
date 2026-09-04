@@ -34,7 +34,7 @@ const COPIES = 4;
       {Array.from({ length: COPIES }, (_, c) =>
         marks.map((b) => (
           <figure class="iw-cert-badge" aria-hidden={c > 0 ? 'true' : undefined}>
-            <img src={`/img/certs/${b.img}.webp`} alt={c > 0 ? '' : b.name} loading="lazy" decoding="async" />
+            <img src={`/img/certs/${b.img}.webp`} alt={c > 0 ? '' : b.name} decoding="async" />
             <figcaption>{b.lab ? `${b.name} · ${t(lang, 'certs.labShort')}` : b.name}</figcaption>
           </figure>
         ))
