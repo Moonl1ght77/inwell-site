@@ -8,14 +8,19 @@ const { lang = 'en' } = Astro.props;
 // 后三项来自官方宣传册 PAGE 16「Certifications, Testing & Compliance」——
 // CMA / CNAS / ilac-MRA 是检测实验室的资质，不是面料认证，所以单列一组、
 // 文案上说清楚是实验室资质，别跟面料认证混为一谈。
-// 仍是纯文字：等商家给证书图再换成 logo。
+// logo 图从宣传册 PAGE 16 抠出（透明底 webp，`/img/certs/`），没用证书扫描件：
+// 扫描件主体是兴裕泰、GRS 已过期，挂 logo 不挂证书号。
 const badges = [
-  { name: 'OEKO-TEX® STANDARD 100 · Class I' },
-  { name: 'GRS 4.0 (Global Recycled Standard)' },
-  { name: 'Higg FEM Verified' },
-  { name: 'SGS · GRS / RCS / OCS' },
+  { img: 'oeko-tex', name: 'OEKO-TEX® STANDARD 100 · Class I' },
+  { img: 'grs', name: 'GRS 4.0 (Global Recycled Standard)' },
+  { img: 'higg', name: 'Higg FEM Verified' },
+  { img: 'sgs', name: 'SGS · GRS / RCS / OCS' },
 ];
-const labMarks = ['CMA', 'CNAS', 'ilac-MRA'];
+const labMarks = [
+  { img: 'cma', name: 'CMA' },
+  { img: 'cnas', name: 'CNAS' },
+  { img: 'ilac-mra', name: 'ilac-MRA' },
+];
 ---
 
 <section class="iw-section iw-certs">
@@ -23,14 +28,19 @@ const labMarks = ['CMA', 'CNAS', 'ilac-MRA'];
     <p class="iw-certs-title">{t(lang, 'certs.title')}</p>
     <div class="iw-certs-badges">
       {badges.map((b) => (
-        <div class="iw-cert-badge">{b.name}</div>
+        <figure class="iw-cert-badge">
+          <img src={`/img/certs/${b.img}.webp`} alt={b.name} loading="lazy" decoding="async" />
+          <figcaption>{b.name}</figcaption>
+        </figure>
       ))}
     </div>
 
-    <p class="iw-certs-sub">
-      {t(lang, 'certs.lab')}
-      <span class="iw-certs-marks">{labMarks.join(' · ')}</span>
-    </p>
+    <p class="iw-certs-sub">{t(lang, 'certs.lab')}</p>
+    <div class="iw-certs-badges iw-certs-badges--lab">
+      {labMarks.map((b) => (
+        <img src={`/img/certs/${b.img}.webp`} alt={b.name} loading="lazy" decoding="async" />
+      ))}
+    </div>
 
     <p class="iw-certs-sub">
       {t(lang, 'certs.yarn')}
@@ -79,22 +89,47 @@ const labMarks = ['CMA', 'CNAS', 'ilac-MRA'];
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 16px;
+    align-items: flex-start;
+    gap: 16px clamp(24px, 4vw, 56px);
   }
 
   .iw-cert-badge {
-    padding: 10px 20px;
-    border-radius: 999px;
-    border: 1px solid var(--iw-gray-200);
-    color: var(--iw-gray-600);
-    font-size: 12.5px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    transition: border-color 0.3s ease, color 0.3s ease;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: clamp(130px, 40%, 180px);
   }
 
-  .iw-cert-badge:hover {
-    border-color: var(--iw-purple);
-    color: var(--iw-purple);
+  .iw-cert-badge img {
+    height: 72px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+  }
+
+  .iw-cert-badge:hover img {
+    transform: translateY(-3px);
+  }
+
+  .iw-cert-badge figcaption {
+    color: var(--iw-gray-600);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  .iw-certs-badges--lab {
+    gap: 12px 32px;
+    margin-top: -8px;
+  }
+
+  .iw-certs-badges--lab img {
+    height: 44px;
+    width: auto;
   }
 </style>
