@@ -3,45 +3,46 @@ import { t } from '../i18n/t.js';
 
 const { lang = 'en' } = Astro.props;
 
-// 前三项有商家证书原件核实过（2026-08-25）：OEKO-TEX 2607232（Class I，至 2027-07）、
+// 前四项有商家证书原件核实过（2026-08-25）：OEKO-TEX 2607232（Class I，至 2027-07）、
 // GRS 4.0 SGC-GRC07006（SGS，至 2026-07-15）、Higg FEM 2025（Cascale）。
 // 后三项来自官方宣传册 PAGE 16「Certifications, Testing & Compliance」——
-// CMA / CNAS / ilac-MRA 是检测实验室的资质，不是面料认证，所以单列一组、
-// 文案上说清楚是实验室资质，别跟面料认证混为一谈。
+// CMA / CNAS / ilac-MRA 是检测实验室的资质，不是面料认证，说明文字上标明是实验室资质。
 // logo 图从宣传册 PAGE 16 抠出（透明底 webp，`/img/certs/`），没用证书扫描件：
 // 扫描件主体是兴裕泰、GRS 已过期，挂 logo 不挂证书号。
-const badges = [
+//
+// 展示是无限横滚的 logo 条（纯 CSS，照周展雄站 marquee-strip 的做法）：
+// 轨道里放 4 份拷贝、动画位移 -50%（= 2 份整）保证无缝；每枚定宽，半轨 ≥ 2560px 超宽屏不露底。
+const marks = [
   { img: 'oeko-tex', name: 'OEKO-TEX® STANDARD 100 · Class I' },
   { img: 'grs', name: 'GRS 4.0 (Global Recycled Standard)' },
   { img: 'higg', name: 'Higg FEM Verified' },
   { img: 'sgs', name: 'SGS · GRS / RCS / OCS' },
+  { img: 'cma', name: 'CMA', lab: true },
+  { img: 'cnas', name: 'CNAS', lab: true },
+  { img: 'ilac-mra', name: 'ilac-MRA', lab: true },
 ];
-const labMarks = [
-  { img: 'cma', name: 'CMA' },
-  { img: 'cnas', name: 'CNAS' },
-  { img: 'ilac-mra', name: 'ilac-MRA' },
-];
+const COPIES = 4;
 ---
 
 <section class="iw-section iw-certs">
   <div class="iw-container iw-certs-inner" data-iw-reveal>
     <p class="iw-certs-title">{t(lang, 'certs.title')}</p>
-    <div class="iw-certs-badges">
-      {badges.map((b) => (
-        <figure class="iw-cert-badge">
-          <img src={`/img/certs/${b.img}.webp`} alt={b.name} loading="lazy" decoding="async" />
-          <figcaption>{b.name}</figcaption>
-        </figure>
-      ))}
-    </div>
+  </div>
 
-    <p class="iw-certs-sub">{t(lang, 'certs.lab')}</p>
-    <div class="iw-certs-badges iw-certs-badges--lab">
-      {labMarks.map((b) => (
-        <img src={`/img/certs/${b.img}.webp`} alt={b.name} loading="lazy" decoding="async" />
-      ))}
+  <div class="iw-certs-marquee" data-iw-reveal>
+    <div class="iw-certs-track">
+      {Array.from({ length: COPIES }, (_, c) =>
+        marks.map((b) => (
+          <figure class="iw-cert-badge" aria-hidden={c > 0 ? 'true' : undefined}>
+            <img src={`/img/certs/${b.img}.webp`} alt={c > 0 ? '' : b.name} loading="lazy" decoding="async" />
+            <figcaption>{b.lab ? `${b.name} · ${t(lang, 'certs.labShort')}` : b.name}</figcaption>
+          </figure>
+        ))
+      )}
     </div>
+  </div>
 
+  <div class="iw-container iw-certs-inner">
     <p class="iw-certs-sub">
       {t(lang, 'certs.yarn')}
       <span class="iw-certs-marks">{t(lang, 'certs.yarnList')}</span>
@@ -53,20 +54,6 @@ const labMarks = [
   .iw-certs {
     padding-top: 48px;
     padding-bottom: 48px;
-  }
-
-  .iw-certs-sub {
-    margin: 14px 0 0;
-    font-size: 13.5px;
-    color: var(--iw-gray-600);
-    text-align: center;
-    line-height: 1.7;
-  }
-
-  .iw-certs-marks {
-    color: var(--iw-ink);
-    font-weight: 600;
-    margin-left: 6px;
   }
 
   .iw-certs-inner {
@@ -85,36 +72,57 @@ const labMarks = [
     font-weight: 600;
   }
 
-  .iw-certs-badges {
+  .iw-certs-sub {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--iw-gray-600);
+    text-align: center;
+    line-height: 1.7;
+  }
+
+  .iw-certs-marks {
+    color: var(--iw-ink);
+    font-weight: 600;
+    margin-left: 6px;
+  }
+
+  /* 走马灯：负外边距吃掉 section 的左右 gutter，整条通栏；两端渐隐 */
+  .iw-certs-marquee {
+    overflow: hidden;
+    margin: 28px calc(-1 * var(--iw-gutter));
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  .iw-certs-track {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 16px clamp(24px, 4vw, 56px);
+    width: max-content;
+    animation: iw-certs-scroll 70s linear infinite;
+  }
+
+  .iw-certs-marquee:hover .iw-certs-track {
+    animation-play-state: paused;
   }
 
   .iw-cert-badge {
     margin: 0;
+    flex: none;
+    width: 220px;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 12px;
-    width: clamp(130px, 40%, 180px);
   }
 
   .iw-cert-badge img {
     height: 72px;
     width: auto;
-    max-width: 100%;
+    max-width: 160px;
     object-fit: contain;
-    transition: transform 0.3s ease;
-  }
-
-  .iw-cert-badge:hover img {
-    transform: translateY(-3px);
   }
 
   .iw-cert-badge figcaption {
+    max-width: 170px;
     color: var(--iw-gray-600);
     font-size: 12px;
     font-weight: 600;
@@ -123,13 +131,18 @@ const labMarks = [
     line-height: 1.4;
   }
 
-  .iw-certs-badges--lab {
-    gap: 12px 32px;
-    margin-top: -8px;
+  @keyframes iw-certs-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
   }
 
-  .iw-certs-badges--lab img {
-    height: 44px;
-    width: auto;
+  @media (max-width: 640px) {
+    .iw-cert-badge { width: 160px; }
+    .iw-cert-badge img { height: 56px; max-width: 130px; }
+    .iw-cert-badge figcaption { max-width: 140px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .iw-certs-track { animation: none; }
   }
 </style>
