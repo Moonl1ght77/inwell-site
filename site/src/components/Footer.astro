@@ -141,8 +141,10 @@ const contactRows = [
   .iw-footer-contact-label {
     display: block;
     font-size: 12px;
+    /* 不加 opacity：0.7 会把 #6B7280 冲淡成约 #97A0A9，白底上对比度只有 2.6:1，
+       12px 正文按 AA 要 4.5:1（Lighthouse a11y 唯一一条失败项，2026-09-06）。
+       原色直接用是 4.83:1，过。 */
     color: var(--iw-gray-600);
-    opacity: 0.7;
   }
 
   .iw-footer-bottom {
