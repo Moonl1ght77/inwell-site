@@ -26,6 +26,15 @@ const WALL_BREAKPOINT = '(max-width: 768px)';
 const TEX_LETTER_W = 0.76;
 const TEX_LETTER_CY = 0.49;
 
+// 卡顿看门狗的判定（纯函数，见 watchStall）：这一拍算不算"走不动"。
+// dt = 两拍之间视频真正播过去的秒数，拍间隔 1.5s。
+// - first：第一拍没有基准，不算
+// - dt < 0：loop 绕回第 0 秒，不算
+// - dt >= 0.5：1.5s 里至少播了 0.5s，缓冲还追得上，不算
+export function stallStrike(dt, first) {
+  return !first && dt >= 0 && dt < 0.5;
+}
+
 export class InkHero {
   constructor(root, opts = {}) {
     this.root = root;
@@ -343,6 +352,50 @@ export class InkHero {
       if (pr && pr.catch) pr.catch(() => {});
     }
     this.watchFilmLogo();
+    this.watchStall();
+  }
+
+  // 卡死兜底：进入后每 1.5s 查一次宣发片是不是真的在往前走。两种卡法在这里一起收口——
+  // ① 被浏览器按停：无音轨的静音视频在标签页隐藏/窗口被遮挡时会被挂起省电
+  //    （2026-08-31 已实测确认，与本站代码无关），回到前台它自己不会续播 → paused 就 play()。
+  // ② 带宽不够：桌面版 brand-film.mp4 码率 3.95Mbps，链路低于这个数就一直在缓冲，
+  //    paused 始终是 false、画面定格一帧、永远追不回来（Joe 2026-09-06 在 Mac 上报的就是这个；
+  //    2Mbps 实测每 3 秒只前进 0.3 秒）→ 连续 3 拍走不动就换 -m 小码版（1.24Mbps）接着播。
+  watchStall() {
+    const v = this.film;
+    if (!v || this.stallTimer) return;
+    let lastT = -1, strikes = 0;
+    this.stallTimer = setInterval(() => {
+      if (!this.entered) { lastT = -1; strikes = 0; return; }
+      if (v.paused) {
+        const pr = v.play();
+        if (pr && pr.catch) pr.catch(() => {});
+        lastT = -1; strikes = 0; return;
+      }
+      const dt = v.currentTime - lastT;
+      const first = lastT < 0;
+      lastT = v.currentTime;
+      if (!stallStrike(dt, first)) { strikes = 0; return; }
+      if (++strikes >= 3) { strikes = 0; this.downgradeFilm(); }
+    }, 1500);
+  }
+
+  // 换小码版续播：记住当前秒数，换 src 重载，元数据到了跳回原处接着放。
+  // 只降一次——再往下没有更小的码了，反复换 src 只会把画面切得更碎。
+  downgradeFilm() {
+    const v = this.film;
+    if (!v || this.downgraded) return;
+    this.downgraded = true;
+    const src = v.getAttribute('src') || '';
+    if (/-m\.mp4$/.test(src)) return; // 已经是小码版
+    const at = v.currentTime;
+    v.setAttribute('src', src.replace(/\.mp4$/, '-m.mp4'));
+    v.addEventListener('loadedmetadata', () => {
+      try { v.currentTime = at; } catch (e) {}
+      const pr = v.play();
+      if (pr && pr.catch) pr.catch(() => {});
+    }, { once: true });
+    v.load();
   }
 
   // 片尾"走斑马线"镜头（data-logo-at 秒）到点浮出品牌章，撑到片尾；片子循环，
