@@ -1,5 +1,5 @@
 ---
-// Ink Hero：全屏玩墨（墨里露字母动画视频）→ 点击进入 → 品牌宣发片满屏播（带声）
+// Ink Hero：全屏玩墨（墨里露字母动画视频）→ 点击进入 → 品牌宣发片满屏播（无声）
 // → 滚动上移让位。放在首页最顶（fixed 覆盖层）。派发 iw:loaded，兼容 Hero 的进场契约。
 // 来源：设计 handoff（Loading Animation.dc.html 原型移植），2026-08-22 接入。
 // 2026-08-31：四联斜切视频墙（四段运动素材）整体撤掉，换商家新给的一整支宣发片
@@ -38,7 +38,7 @@ const LOGO_AT = 20.25;
         原来是 1.png~5.png 五张静态图轮播，2026-08-23 换成这一整段视频。
         它只当 canvas 的取帧源，自己不显示（opacity 0，但不能 display:none，
         否则浏览器会停止解码、canvas 取不到帧）。 */}
-    <video class="ih-tex" data-ih-tex src="/hero/hero-letters.mp4" muted loop autoplay playsinline preload="auto" aria-hidden="true"></video>
+    <video class="ih-tex" data-ih-tex src="/hero/hero-letters-v2.mp4" muted loop autoplay playsinline preload="auto" aria-hidden="true"></video>
     <canvas data-ih-canvas></canvas>
     {/* 品牌宣发片：满屏 cover，点击进入后淡入。无声（Joe 2026-08-31 定不要音乐，
         源文件里的音轨已在转码时 -an 去掉），muted 也留着——首屏静音预热才不被

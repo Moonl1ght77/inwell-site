@@ -17,7 +17,7 @@ const ENTER_DUR = 0.7;
 // 宣发片；旧几何要翻的话在 git 历史里。
 const WALL_BREAKPOINT = '(max-width: 768px)';
 
-// 玩墨阶段墨里露的字母动画视频（/hero/hero-letters.mp4）里，字组占画面的比例，
+// 玩墨阶段墨里露的字母动画视频（/hero/hero-letters-v2.mp4）里，字组占画面的比例，
 // 实测 17 帧（0.5s 一帧，用 PIL 扫非黑像素）。字组横向居中、竖向中心在 0.49。
 // 动画里字会 2.5 倍变大变小，这里锚定中段"成品字形"那几帧（t 4~6.5）：字组宽
 // 占 0.76、竖向中心在 0.49。视频字体跟 Poppins 900 的宽高比不一样，宽高不可能
@@ -79,7 +79,7 @@ export class InkHero {
     // 首次进站看着就是"卡住不动"。2s 兜底，免得字母视频一直不 canplay 就永远不拉。
     if (this.videos.length) {
       // 手机/触屏换小码视频：窄屏画面宽只有约 375px，1920×1080 的源白解码。
-      // -m 版 1280×720、3.8MB，桌面版 11.4MB。
+      // -m 版 1280×720 / 1.24Mbps / 3.5MB，桌面版 1080p / 2.23Mbps / 6.3MB。
       const kick = () => {
         clearTimeout(this.preloadTimer);
         // 在 kick 里取：this.coarse 要到 init 后半段才赋值，在这上面算会拿到 undefined
@@ -277,7 +277,7 @@ export class InkHero {
     // 从虚化淡入。原先点击后是「泼墨铺满 + 墨形里露视频」，Joe 判它是墨团在溶解，
     // 整段撤掉——点击后不再产生任何墨（不 startWipe），玩墨阶段的墨迹原样保留。
     this.sweep = null; this.wipe = null;
-    // 玩墨层已定住，4K 字母视频（hero-letters.mp4）再解码就是纯浪费，而且它正好
+    // 玩墨层已定住，字母视频（hero-letters-v2.mp4）再解码就是纯浪费，而且它正好
     // 跟宣发片抢同一批硬解资源——进入这一下的卡顿有它一份。停掉。
     if (this.tex && this.tex.pause) { try { this.tex.pause(); } catch (e) {} }
     // 预热已把宣发片停在第 0 秒，这里直接 play：不带 seek，起播那一下没有额外开销
