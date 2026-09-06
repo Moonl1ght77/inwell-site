@@ -4,6 +4,9 @@
 // 来源：设计 handoff（Loading Animation.dc.html 原型移植），2026-08-22 接入。
 // 2026-08-31：四联斜切视频墙（四段运动素材）整体撤掉，换商家新给的一整支宣发片
 // brand-film.mp4（带背景音乐），片尾走斑马线那一段才浮出品牌章。
+// 2026-09-06：桌面版码率 3.95Mbps 太高，慢网下缓冲永远追不上、画面定格（Joe 在 Mac 上撞到），
+// 二压成 2.2Mbps 并改名 brand-film-v2.mp4 —— 文件名不带哈希、/hero/* 又缓 7 天，
+// 同名覆盖的话老访客一周内还吃旧文件，所以换代必须换名。
 import { t } from '../i18n/t.js';
 
 const { lang = 'en' } = Astro.props;
@@ -42,7 +45,7 @@ const LOGO_AT = 20.25;
         自动播放策略拦。loop：放完从头再来（Joe 定，展厅要一直有画面在动），
         品牌章跟着走路那段一起来、一起走。 */}
     <div class="ih-wall" data-ih-wall aria-hidden="true">
-      <video data-ih-wall-video data-logo-at={LOGO_AT} src="/hero/brand-film.mp4" muted loop playsinline preload="none"></video>
+      <video data-ih-wall-video data-logo-at={LOGO_AT} src="/hero/brand-film-v2.mp4" muted loop playsinline preload="none"></video>
       {/* 品牌章：正中压屏，默认不显示，走到片尾走路镜头才淡入（ink-hero.js 按
           data-logo-at 加 .is-on）。logo-mark.svg = 原 logo 抠白底后 potrace 分层
           矢量化（紫/黑两层描摹），任意尺寸不糊——位图源只有 802px，放大必糊。
