@@ -23,6 +23,11 @@ inwelltex.com, www.inwelltex.com {
 	header /_astro/* Cache-Control "public, max-age=31536000, immutable"
 	# hero 视频文件名不带哈希（换片可能同名覆盖），只缓 7 天不加 immutable
 	header /hero/* Cache-Control "public, max-age=604800"
+	# HTML 一律不缓存，只走 ETag 校验（304 几十字节）。原先这条缺着，浏览器按
+	# 启发式缓存自行决定新鲜期 —— 换代改了视频文件名之后，吃着旧 HTML 的访客
+	# 会去请求已经不存在的旧名字，首屏直接一片空白。页面本身必须每次校验。
+	@html path / */ *.html
+	header @html Cache-Control "no-cache"
 
 	# file_server 的 404 默认是裸文本，接到站点自己的 404 页
 	handle_errors {

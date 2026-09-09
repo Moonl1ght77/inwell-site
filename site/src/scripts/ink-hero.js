@@ -26,13 +26,23 @@ const WALL_BREAKPOINT = '(max-width: 768px)';
 const TEX_LETTER_W = 0.76;
 const TEX_LETTER_CY = 0.49;
 
-// 卡顿看门狗的判定（纯函数，见 watchStall）：这一拍算不算"走不动"。
-// dt = 两拍之间视频真正播过去的秒数，拍间隔 1.5s。
-// - first：第一拍没有基准，不算
-// - dt < 0：loop 绕回第 0 秒，不算
-// - dt >= 0.5：1.5s 里至少播了 0.5s，缓冲还追得上，不算
-export function stallStrike(dt, first) {
-  return !first && dt >= 0 && dt < 0.5;
+// 卡顿看门狗的参数与判定（纯函数，见 watchStall）。
+// 采样每 STALL_TICK 秒一拍，dts = 最近各拍视频真正播过去的秒数。
+// 判据是"最近这段窗口里的播放效率"，不是"连着几拍走不动"：慢网真实表现是
+// 走走停停（1.5s 里播 0.2s、再播 0.9s、再播 0.3s……），逐拍计数会被中间那些
+// 稍好的拍不断清零，永远凑不齐连续几拍 —— 2026-09-10 在 1.5Mbps 实测，30 秒
+// 只播了 13.9 秒（46%）却一次都没触发降级，Joe 看到的就是这个「定格不动」。
+// 效率口径把好拍坏拍一起算，走走停停照样判得出来。
+export const STALL_TICK = 1.5;    // 采样间隔（秒）
+export const STALL_WINDOW = 4;    // 判定窗口 = 4 拍 = 6 秒
+export const STALL_RATIO = 0.7;   // 窗口内播放效率低于这个数就算卡
+export function stalled(dts) {
+  if (dts.length < STALL_WINDOW) return false; // 样本不够不判
+  const w = dts.slice(-STALL_WINDOW);
+  // dt < 0 = loop 绕回第 0 秒，那一拍确实播到了片尾，按整拍算；
+  // 上限也压在 STALL_TICK，免得 seek 跳跃把效率虚高盖住真卡顿。
+  const played = w.reduce((sum, d) => sum + (d < 0 ? STALL_TICK : Math.min(d, STALL_TICK)), 0);
+  return played / (STALL_WINDOW * STALL_TICK) < STALL_RATIO;
 }
 
 export class InkHero {
@@ -357,27 +367,29 @@ export class InkHero {
 
   // 卡死兜底：进入后每 1.5s 查一次宣发片是不是真的在往前走。两种卡法在这里一起收口——
   // ① 被浏览器按停：无音轨的静音视频在标签页隐藏/窗口被遮挡时会被挂起省电
-  //    （2026-08-31 已实测确认，与本站代码无关），回到前台它自己不会续播 → paused 就 play()。
-  // ② 带宽不够：桌面版 brand-film-v2.mp4 码率 2.23Mbps，链路低于这个数就一直在缓冲，
-  //    paused 始终是 false、画面定格一帧、永远追不回来（Joe 2026-09-06 在 Mac 上报的就是这个；
-  //    2Mbps 实测每 3 秒只前进 0.3 秒）→ 连续 3 拍走不动就换 -m 小码版（1.24Mbps）接着播。
-  watchStall() {
-    const v = this.film;
-    if (!v || this.stallTimer) return;
-    let lastT = -1, strikes = 0;
-    this.stallTimer = setInterval(() => {
-      if (!this.entered) { lastT = -1; strikes = 0; return; }
-      if (v.paused) {
-        const pr = v.play();
-        if (pr && pr.catch) pr.catch(() => {});
-        lastT = -1; strikes = 0; return;
-      }
-      const dt = v.currentTime - lastT;
-      const first = lastT < 0;
-      lastT = v.currentTime;
-      if (!stallStrike(dt, first)) { strikes = 0; return; }
-      if (++strikes >= 3) { strikes = 0; this.downgradeFilm(); }
-    }, 1500);
+  //    （2026-08-31 已实测确认，与本站代码无关），回到前台它自己不会续播 → paused 就 play()。
+  // ② 带宽不够：桌面版 brand-film-v2.mp4 码率 2.23Mbps，链路低于这个数就一直在缓冲，
+  //    paused 始终是 false、画面走走停停或干脆定格，永远追不回来 → 窗口内播放效率
+  //    低于 STALL_RATIO 就换 -m 小码版（1.24Mbps）接着播。判据见 stalled()。
+  watchStall() {
+    const v = this.film;
+    if (!v || this.stallTimer) return;
+    let lastT = -1, dts = [];
+    this.stallTimer = setInterval(() => {
+      if (!this.entered) { lastT = -1; dts = []; return; }
+      if (v.paused) {
+        const pr = v.play();
+        if (pr && pr.catch) pr.catch(() => {});
+        lastT = -1; dts = []; return;
+      }
+      if (lastT < 0) { lastT = v.currentTime; return; } // 第一拍只取基准
+      dts.push(v.currentTime - lastT);
+      lastT = v.currentTime;
+      if (dts.length > STALL_WINDOW) dts.shift();
+      if (!stalled(dts)) return;
+      dts = [];                 // 降完重新攒样本，别拿降级前的旧账再判一次
+      this.downgradeFilm();
+    }, STALL_TICK * 1000);
   }
 
   // 换小码版续播：记住当前秒数，换 src 重载，元数据到了跳回原处接着放。

@@ -45,7 +45,7 @@ const LOGO_AT = 20.25;
         自动播放策略拦。loop：放完从头再来（Joe 定，展厅要一直有画面在动），
         品牌章跟着走路那段一起来、一起走。 */}
     <div class="ih-wall" data-ih-wall aria-hidden="true">
-      <video data-ih-wall-video data-logo-at={LOGO_AT} src="/hero/brand-film-v2.mp4" muted loop playsinline preload="none"></video>
+      <video data-ih-wall-video data-logo-at={LOGO_AT} src="/hero/brand-film-v2.mp4" poster="/hero/brand-film-poster.webp" muted loop playsinline preload="none"></video>
       {/* 品牌章：正中压屏，默认不显示，走到片尾走路镜头才淡入（ink-hero.js 按
           data-logo-at 加 .is-on）。logo-mark.svg = 原 logo 抠白底后 potrace 分层
           矢量化（紫/黑两层描摹），任意尺寸不糊——位图源只有 802px，放大必糊。
