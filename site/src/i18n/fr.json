@@ -211,5 +211,13 @@
   "notfound.title": "Page introuvable",
   "notfound.copy": "La page que vous cherchez n’existe pas ou a été déplacée.",
   "notfound.home": "Retour à l’accueil",
-  "notfound.desc": "La page que vous cherchez n’existe pas."
+  "notfound.desc": "La page que vous cherchez n’existe pas.",
+  "categories.golf": "Golf",
+  "categories.casualSets": "Ensembles casual",
+  "series.onRequest": "Sur demande",
+  "series.intro.swimwear": "Tissus de bain en nylon et polyester, finitions brillante, semi-mate et mate, pour maillots et tenues de plage.",
+  "series.intro.polo": "Piqués et mailles texturées pour polos business casual — respirants, faciles d’entretien et nets au porter.",
+  "series.intro.golf": "Mailles stretch légères pour vêtements de golf — textures piquées et froissées qui suivent le swing.",
+  "series.intro.casualSets": "Mailles douces et confortables pour ensembles décontractés — de la maison à la rue.",
+  "series.note": "Gamme complète et échantillons sur demande — dites-nous ce qu’il vous faut."
 }

@@ -1,5 +1,5 @@
 ---
-import { t } from '../i18n/t.js';
+import { t, localePath } from '../i18n/t.js';
 import ProductCard from '../components/ProductCard.astro';
 import { products as allProducts } from '../lib/products.js';
 import { CATEGORIES as categories } from '../lib/categories.js';
@@ -39,16 +39,18 @@ const countSuffix = t(lang, 'fabrics.countSuffix');
       {/* 整个产品库里一款都没有的类目直接不渲染——列出来客户点进去空手而归，
           看着像没做完。留在 categories 数组里不动，将来商家补了货自动出现。
           （chip 上的 disabled 仍然保留：那是筛选组合导致的临时 0 款，由 filter.js 动态控制） */}
-      {categories.filter((cat) => catCount[cat.key]).map((cat) => (
+      {/* 主推系列（introKey）0 款也出 chip，不禁用、不显示 0，点了出系列介绍 + 询价 */}
+      {categories.filter((cat) => catCount[cat.key] || cat.introKey).map((cat) => (
         <button
           type="button"
           class="iw-fabrics-chip"
           data-fabric-cat-chip
           data-cat={cat.key}
-          disabled={!catCount[cat.key]}
+          data-series={cat.introKey ? '' : undefined}
+          disabled={!catCount[cat.key] && !cat.introKey}
         >
           {t(lang, cat.labelKey)}
-          <span class="iw-chip-num" data-chip-num>{catCount[cat.key] || 0}</span>
+          <span class="iw-chip-num" data-chip-num hidden={!catCount[cat.key]}>{catCount[cat.key] || 0}</span>
         </button>
       ))}
     </div>
@@ -83,6 +85,17 @@ const countSuffix = t(lang, 'fabrics.countSuffix');
       ))}
     </div>
 
+    {/* 系列介绍：主推系列在当前筛选下 0 款时代替「没有匹配」出现，filter.js 按 data-series-panel 切换 */}
+    {categories.filter((cat) => cat.introKey).map((cat) => (
+      <div class="iw-series-panel" data-series-panel={cat.key} hidden>
+        <p class="iw-kicker">{t(lang, 'categories.kicker')}</p>
+        <h2 class="iw-series-title">{t(lang, cat.labelKey)}</h2>
+        <p class="iw-series-intro">{t(lang, cat.introKey)}</p>
+        <p class="iw-series-note">{t(lang, 'series.note')}</p>
+        <a class="iw-btn" href={localePath(lang, '/contact')}>{t(lang, 'cta.quote')}</a>
+      </div>
+    ))}
+
     <div class="iw-fabrics-empty" data-fabric-empty hidden>
       <p>{t(lang, 'fabrics.empty')}</p>
       <button type="button" class="iw-btn iw-btn--ghost" data-fabric-clear>{t(lang, 'fabrics.clear')}</button>
@@ -91,6 +104,37 @@ const countSuffix = t(lang, 'fabrics.countSuffix');
 </section>
 
 <style>
+  .iw-series-panel {
+    max-width: 640px;
+    margin: clamp(32px, 5vw, 56px) auto 0;
+    padding: clamp(28px, 4vw, 44px);
+    border-radius: 20px;
+    background: linear-gradient(160deg, var(--iw-purple-100), #fff 70%);
+    border: 1px solid var(--iw-gray-200);
+    text-align: center;
+  }
+
+  .iw-series-title {
+    margin: 10px 0 0;
+    font-family: var(--iw-font-display);
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 700;
+    color: var(--iw-ink);
+  }
+
+  .iw-series-intro {
+    margin: 14px 0 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--iw-ink);
+  }
+
+  .iw-series-note {
+    margin: 10px 0 24px;
+    font-size: 14px;
+    color: var(--iw-gray-600);
+  }
+
   .iw-fabrics-head {
     margin-bottom: 28px;
   }
@@ -173,6 +217,11 @@ const countSuffix = t(lang, 'fabrics.countSuffix');
     font-weight: 700;
     line-height: 1.4;
     text-align: center;
+  }
+
+  /* .iw-chip-num 自带 display，会盖掉 hidden 属性；主推系列 0 款时靠它藏数字 */
+  .iw-chip-num[hidden] {
+    display: none;
   }
 
   .iw-fabrics-chip.is-active .iw-chip-num {

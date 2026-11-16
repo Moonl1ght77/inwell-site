@@ -1,6 +1,7 @@
 ---
 import { t, localePath } from '../i18n/t.js';
 import { products } from '../lib/products.js';
+import { introKeyOf } from '../lib/categories.js';
 
 const { lang = 'en' } = Astro.props;
 
@@ -21,13 +22,18 @@ const categories = [
   { key: '印花系列', labelKey: 'categories.prints', img: '/img/categories/prints.jpg' },
   // 换 272 款样品册后新增的分类；沿用 prints.jpg（贴身紧身款实拍，印花系列这轮 0 件不出卡，图空着）
   { key: '内衣贴身系列', labelKey: 'categories.内衣贴身系列', img: '/img/categories/prints.jpg' },
+  // 商家 2026-11-16 点名要露出的系列（见 lib/categories.js 的 introKey）
+  { key: '高尔夫系列', labelKey: 'categories.golf', img: '/img/categories/golf.jpg' },
+  { key: '休闲套装系列', labelKey: 'categories.casualSets', img: '/img/categories/casual.jpg' },
 ]
   .map((c) => ({
     ...c,
     count: countByCat[c.key] || 0,
+    series: Boolean(introKeyOf(c.key)),
   }))
-  // 0 件的分类不上环——点进去空列表比少一张卡更难看（列表页的分类 chip 同规矩）
-  .filter((c) => c.count > 0);
+  // 0 件的分类不上环——点进去空列表比少一张卡更难看（列表页的分类 chip 同规矩）；
+  // 主推系列例外，0 件时卡片显示「欢迎询价」，点进去是系列介绍
+  .filter((c) => c.count > 0 || c.series);
 ---
 
 <section class="iw-section iw-categories">
@@ -56,7 +62,7 @@ const categories = [
             <span class="iw-category-info">
               <span class="iw-category-text">
                 <span class="iw-category-name">{t(lang, cat.labelKey)}</span>
-                <span class="iw-category-count">{cat.count}</span>
+                <span class="iw-category-count">{cat.count || t(lang, 'series.onRequest')}</span>
               </span>
               <svg class="iw-category-arrow" width="20" height="16" viewBox="0 0 20 16" fill="none" aria-hidden="true">
                 <path d="M1 8h17M12 1l7 7-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />

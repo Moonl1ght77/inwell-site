@@ -211,5 +211,13 @@
   "notfound.title": "页面不存在",
   "notfound.copy": "您访问的页面不存在或已被移动。",
   "notfound.home": "返回首页",
-  "notfound.desc": "您访问的页面不存在。"
+  "notfound.desc": "您访问的页面不存在。",
+  "categories.golf": "高尔夫系列",
+  "categories.casualSets": "休闲套装系列",
+  "series.onRequest": "欢迎询价",
+  "series.intro.swimwear": "锦纶、涤纶泳布，有光、半光、全消光多种光泽，适用于泳装与沙滩服。",
+  "series.intro.polo": "珠地及肌理针织面料，适用于商务休闲 Polo 衫——透气、易打理、上身挺括。",
+  "series.intro.golf": "轻薄弹力针织面料，适用于高尔夫服装——珠地、细皱等肌理，挥杆舒展自如。",
+  "series.intro.casualSets": "柔软舒适的针织面料，适用于休闲套装——居家、出街皆宜。",
+  "series.note": "完整款式与样布欢迎询价索取——告诉我们您的需求。"
 }

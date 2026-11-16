@@ -24,6 +24,7 @@ export function initFilter() {
   const countEl = document.querySelector('[data-fabric-count]');
   const countSuffix = countEl?.dataset.fabricSuffix || '';
   const emptyEl = document.querySelector('[data-fabric-empty]');
+  const seriesPanels = document.querySelectorAll('[data-series-panel]');
   const clearBtn = document.querySelector('[data-fabric-clear]');
 
   // URLSearchParams 会自动 decode 整个参数值，Categories.astro / TechPanel.astro
@@ -47,8 +48,9 @@ export function initFilter() {
       // 该分类在当前功能筛选下的实时款数；0 = 点了必空，禁用（已选中的除外，留退路）
       const n = countMatches(itemsData, cat, currentFns);
       const numEl = chip.querySelector('[data-chip-num]');
-      if (numEl) numEl.textContent = n;
-      chip.disabled = n === 0 && !active;
+      if (numEl) { numEl.textContent = n; numEl.hidden = n === 0 && chip.dataset.series !== undefined; }
+      // 主推系列 0 款也能点（点了出系列介绍 + 询价），其它分类 0 款禁用
+      chip.disabled = n === 0 && !active && chip.dataset.series === undefined;
     });
     fnChips.forEach((chip) => {
       const fn = chip.dataset.fn;
@@ -81,7 +83,14 @@ export function initFilter() {
       }
     });
     if (countEl) countEl.textContent = visibleCount + countSuffix;
-    if (emptyEl) emptyEl.hidden = visibleCount > 0;
+    // 0 款时：当前分类是主推系列就出它的介绍 + 询价，否则出通用的「没有匹配」
+    let panelShown = false;
+    seriesPanels.forEach((panel) => {
+      const show = visibleCount === 0 && panel.dataset.seriesPanel === currentCat;
+      panel.hidden = !show;
+      if (show) panelShown = true;
+    });
+    if (emptyEl) emptyEl.hidden = visibleCount > 0 || panelShown;
   }
 
   function syncUrl() {

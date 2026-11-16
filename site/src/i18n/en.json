@@ -211,5 +211,13 @@
   "notfound.title": "Page not found",
   "notfound.copy": "The page you’re looking for doesn’t exist or has moved.",
   "notfound.home": "Back to Home",
-  "notfound.desc": "The page you’re looking for doesn’t exist."
+  "notfound.desc": "The page you’re looking for doesn’t exist.",
+  "categories.golf": "Golf",
+  "categories.casualSets": "Casual Sets",
+  "series.onRequest": "On request",
+  "series.intro.swimwear": "Swim fabrics in nylon and polyester, with shiny, semi-dull and full-dull finishes for swimwear and beachwear.",
+  "series.intro.polo": "Piqué and textured knits for business-casual polos — breathable, easy-care and crisp on the body.",
+  "series.intro.golf": "Lightweight stretch knits for golf apparel — piqué and crinkle textures that move with the swing.",
+  "series.intro.casualSets": "Soft, easy-wear knits for matching casual sets — from lounge to street.",
+  "series.note": "The full range and swatches are available on request — tell us what you need."
 }

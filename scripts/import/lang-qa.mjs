@@ -122,7 +122,7 @@ const live = readJson(path.join(SRC, 'data/products.json')).filter((p) => p.imag
 const SAME_OK = {
   fr: ['nav.blog', 'nav.contact', 'nav.menu', 'footer.contact', 'stats.certs', 'categories.yoga',
     'categories.polo', 'categories.商务系列', 'detail.spec.composition', 'detail.spec.applications',
-    'contact.f.message', 'app.T恤', 'country.Bangladesh', 'country.Pakistan', 'country.Sri Lanka', 'country.Vietnam', 'country.France'],
+    'contact.f.message', 'app.T恤', 'country.Bangladesh', 'country.Pakistan', 'country.Sri Lanka', 'country.Vietnam', 'country.France', 'categories.golf'],
 };
 for (const lang of TRANSLATED) {
   const dict = readJson(path.join(SRC, `i18n/${lang}.json`));
