@@ -1,0 +1,15 @@
+---
+import Base from '../../../layouts/Base.astro';
+import BlogPost from '../../../sections/BlogPost.astro';
+import { blogPaths } from '../../../lib/blog.js';
+
+export async function getStaticPaths() {
+  return blogPaths('ru');
+}
+
+const { post } = Astro.props;
+---
+
+<Base lang="ru" path={`/blog/${Astro.params.slug}`} title={post.data.title} description={post.data.excerpt}>
+  <BlogPost post={post} lang="ru" />
+</Base>

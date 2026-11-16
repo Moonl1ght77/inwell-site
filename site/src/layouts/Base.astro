@@ -5,14 +5,12 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Whatsapp from '../components/Whatsapp.astro';
 import { localePath } from '../i18n/t.js';
+import { CODES as LOCALES, HREFLANG } from '../i18n/locales.js';
 
 const { lang = 'en', title, description = '', path = '/' } = Astro.props;
 
 // path 是不带语言前缀的相对路径（Header.astro 里也这么用），localePath 拼出各语言版本的完整路径。
-const LOCALES = ['en', 'zh', 'bn'];
-// URL 前缀用 zh/bn，但对外声明的语言标签要带地区，且必须和 astro.config.mjs 里 sitemap 的
-// i18n.locales 逐字一致——不然同一批页面在 <link hreflang> 和 sitemap 里是两套值（2026-08-31 体检查出）。
-const HREFLANG = { en: 'en', zh: 'zh-CN', bn: 'bn-BD' };
+// 对外声明的语言标签统一从 locales.js 取，<link hreflang> 和 sitemap 才是同一套值（2026-08-31 体检查出过两套）。
 const canonicalUrl = new URL(localePath(lang, path), Astro.site);
 ---
 

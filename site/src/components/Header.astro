@@ -1,6 +1,7 @@
 ---
 import { t, localePath } from '../i18n/t.js';
 import site from '../data/site.json';
+import { LOCALES as langs } from '../i18n/locales.js';
 
 const { lang = 'en', path = '/' } = Astro.props;
 
@@ -12,11 +13,6 @@ const navItems = [
   { key: 'nav.contact', href: '/contact' },
 ];
 
-const langs = [
-  { code: 'en', label: 'EN' },
-  { code: 'zh', label: '中文' },
-  { code: 'bn', label: 'বাংলা' },
-];
 ---
 
 <header class="iw-header" data-iw-header>
@@ -176,6 +172,12 @@ const langs = [
     gap: 28px;
   }
 
+  /* 页头里的词一律不折行（俄语 hyphens:auto 会把「Технологии」断成两行） */
+  .iw-header-inner > * {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
   .iw-header-nav a {
     color: var(--iw-ink);
     text-decoration: none;
@@ -267,7 +269,9 @@ const langs = [
     display: none;
   }
 
-  @media (max-width: 900px) {
+  /* 汉堡断点 900 → 1080：5 个语言标签后，桌面页头不换行最少要 en 1012 / fr 1062 / ru 1051 px
+     （2026-11 实测）。低于这个宽度原来是 logo 被挤到 26px、俄语导航词被断成两行。 */
+  @media (max-width: 1080px) {
     .iw-header-logo img { height: 52px; }
 
     .iw-header-nav,

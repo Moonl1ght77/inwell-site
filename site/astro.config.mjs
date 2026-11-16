@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { CODES, HREFLANG } from './src/i18n/locales.js';
 
 // https://astro.build/config
 export default defineConfig({
@@ -8,13 +9,13 @@ export default defineConfig({
   site: 'https://inwelltex.com',
   i18n: {
     defaultLocale: 'en',
-    locales: ['en', 'zh', 'bn'],
+    locales: CODES,
     routing: { prefixDefaultLocale: false },
   },
-  // 官方 sitemap 集成：三语路由自动带 hreflang 互指，博客等动态路由也一并收录。
+  // 官方 sitemap 集成：多语路由自动带 hreflang 互指，博客等动态路由也一并收录。
   integrations: [
     sitemap({
-      i18n: { defaultLocale: 'en', locales: { en: 'en', zh: 'zh-CN', bn: 'bn-BD' } },
+      i18n: { defaultLocale: 'en', locales: HREFLANG },
     }),
   ],
 });

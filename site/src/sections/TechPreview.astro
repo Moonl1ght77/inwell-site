@@ -130,7 +130,7 @@ const items = [
 
   .iw-perf-grid {
     display: grid;
-    grid-template-columns: repeat(8, 1fr);
+    grid-template-columns: repeat(8, minmax(0, 1fr));
     gap: clamp(24px, 3vw, 40px) 12px;
   }
 
@@ -182,7 +182,7 @@ const items = [
 
   @media (max-width: 900px) {
     .iw-perf-grid {
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 24px 8px;
     }
 

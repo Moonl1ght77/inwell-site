@@ -7,7 +7,7 @@ const { lang = 'en' } = Astro.props;
 const posts = await postsFor(lang);
 
 const shortDate = (d) => fmtDate(d, lang, { month: 'short', day: 'numeric', year: 'numeric' });
-// 阅读时长：拉丁按词（200 词/分），中文按字（350 字/分），孟语按字（500 字/分）。
+// 阅读时长：拉丁/西里尔按词（200 词/分），中文按字（350 字/分），孟语按字（500 字/分）。
 // 原来一律按空格切词——中文正文没有空格，整篇被算成几个"词"，中文页每篇都显示"1 分钟"。
 const readMins = (body) => {
   const t = body || '';

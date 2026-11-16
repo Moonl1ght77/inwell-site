@@ -16,8 +16,7 @@ export { allProducts };
 // 之前只有 zh 有分支，孟语页的面料名全是英文（Joe 2026-08-31 指出）。
 // 成分（Nylon 88% Spandex 12%）刻意不翻——孟加拉制衣行业的规格表本来就走英文，
 // 翻成孟语买手反而要倒译回去，询盘邮件里也是英文。
-export const nameOf = (p, lang) =>
-  (lang === 'zh' ? p.nameZh : lang === 'bn' ? p.nameBn : '') || p.nameEn;
-
-export const descriptionOf = (p, lang) =>
-  (lang === 'zh' ? p.descriptionZh : lang === 'bn' ? p.descriptionBn : '') || p.descriptionEn;
+// 字段名按语言码拼（nameZh / nameBn / nameFr / nameRu），加语言不用再改这里。
+const cap = (lang) => lang.charAt(0).toUpperCase() + lang.slice(1);
+export const nameOf = (p, lang) => p['name' + cap(lang)] || p.nameEn;
+export const descriptionOf = (p, lang) => p['description' + cap(lang)] || p.descriptionEn;

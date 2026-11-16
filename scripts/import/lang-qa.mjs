@@ -1,4 +1,4 @@
-// 三语站的语言体检：扫 dist 里每个页面的可见文字，查语言串味。
+// 多语站的语言体检：扫 dist 里每个页面的可见文字，查语言串味。
 // 跑法：node lang-qa.mjs [dist目录]
 //
 // 判定口径（照站上的实际约定，不是一刀切）：
@@ -7,6 +7,7 @@
 // - 中文页出现整句英文 = 可疑（面料英文名、成分、品牌名、单位不算）
 import fs from 'node:fs';
 import path from 'node:path';
+import { TRANSLATED, HREFLANG } from '../../site/src/i18n/locales.js';
 
 const DIST = process.argv[2] || path.resolve('../../site/dist');
 
@@ -44,9 +45,7 @@ function visibleText(html) {
 }
 
 function langOf(rel) {
-  if (rel.startsWith('bn/') || rel === 'bn') return 'bn';
-  if (rel.startsWith('zh/') || rel === 'zh') return 'zh';
-  return 'en';
+  return TRANSLATED.find((c) => rel === c || rel.startsWith(c + '/')) || 'en';
 }
 
 const pages = [];
@@ -68,7 +67,7 @@ for (const file of pages.sort()) {
   // html lang 属性
   const m = html.match(/<html[^>]*\blang="([^"]+)"/);
   const declared = m ? m[1] : '(缺)';
-  const expect = { en: 'en', zh: 'zh-CN', bn: 'bn-BD' }[lang];
+  const expect = HREFLANG[lang];
   if (declared !== expect) issues.push([rel, 'lang属性', `写的是 ${declared}，应为 ${expect}`]);
 
   // 未翻译的词条 key 直接渲染成了文字
@@ -89,6 +88,13 @@ for (const file of pages.sort()) {
     else if (latin > bnChars * 1.6) issues.push([rel, '孟语页英文偏多', `孟语 ${bnChars} / 拉丁 ${latin}`]);
   }
 
+  if (lang === 'ru') {
+    const cyr = (text.match(/[\u0400-\u04ff]/g) || []).length;
+    const latin = (text.match(/[A-Za-z]/g) || []).length;
+    if (cyr < 40) issues.push([rel, '俄语字符太少', `西里尔 ${cyr} 个 / 拉丁 ${latin} 个`]);
+    else if (latin > cyr * 1.6) issues.push([rel, '俄语页英文偏多', `西里尔 ${cyr} / 拉丁 ${latin}`]);
+  }
+
   if (lang === 'zh') {
     // 中文页里连续 5 个以上英文单词 = 整句英文
     const sentences = text.match(/\b(?:[A-Za-z][A-Za-z'’-]*\s+){4,}[A-Za-z][A-Za-z'’-]*/g) || [];
@@ -100,6 +106,39 @@ for (const file of pages.sort()) {
     });
     if (bad.length) issues.push([rel, '中文页有整句英文', [...new Set(bad)].slice(0, 3).map((s) => s.slice(0, 70)).join(' | ')]);
   }
+}
+
+// 源数据齐全检查：t()、博客取文、nameOf 全都缺译文静默回落英文，页面上看着「正常」——
+// 法语这种拉丁字母语言光扫页面字符分不出漏翻，所以直接查源头。
+const SRC = path.resolve(DIST, '../src');
+const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
+const en = readJson(path.join(SRC, 'i18n/en.json'));
+const bnDict = readJson(path.join(SRC, 'i18n/bn.json'));
+const blogDir = path.join(SRC, 'content/blog');
+const blogFiles = fs.readdirSync(blogDir);
+const originals = blogFiles.filter((f) => f.endsWith('.md') && !TRANSLATED.some((c) => f.endsWith(`.${c}.md`)));
+const live = readJson(path.join(SRC, 'data/products.json')).filter((p) => p.images.length > 0);
+// 法语里和英文同形的正经译文（Blog / Contact / Yoga / 国名……），2026-11 人工逐条核过
+const SAME_OK = {
+  fr: ['nav.blog', 'nav.contact', 'nav.menu', 'footer.contact', 'stats.certs', 'categories.yoga',
+    'categories.polo', 'categories.商务系列', 'detail.spec.composition', 'detail.spec.applications',
+    'contact.f.message', 'app.T恤', 'country.Bangladesh', 'country.Pakistan', 'country.Sri Lanka', 'country.Vietnam'],
+};
+for (const lang of TRANSLATED) {
+  const dict = readJson(path.join(SRC, `i18n/${lang}.json`));
+  const missing = Object.keys(en).filter((k) => !(k in dict));
+  if (missing.length) issues.push([`i18n/${lang}.json`, '词条缺键', missing.slice(0, 5).join(', ')]);
+  // 值和英文一模一样、而孟语那条翻过了 = 漏翻（孟语也保持英文的是刻意不翻的品牌/单位）
+  if (!['zh', 'bn'].includes(lang)) {
+    const ok = SAME_OK[lang] || [];
+    const same = Object.keys(en).filter((k) => dict[k] === en[k] && bnDict[k] !== en[k] && !ok.includes(k));
+    if (same.length) issues.push([`i18n/${lang}.json`, '词条疑似没翻', same.slice(0, 5).join(', ')]);
+  }
+  const noPost = originals.filter((f) => !blogFiles.includes(f.replace(/\.md$/, `.${lang}.md`)));
+  if (noPost.length) issues.push([`blog/*.${lang}.md`, '博客缺译文', noPost.join(', ')]);
+  const field = 'name' + lang[0].toUpperCase() + lang.slice(1);
+  const noName = live.filter((p) => !p[field]).map((p) => p.handle);
+  if (noName.length) issues.push([`products.json ${field}`, '在线面料缺译名', noName.slice(0, 6).join(', ')]);
 }
 
 console.log(`扫了 ${pages.length} 个页面\n`);

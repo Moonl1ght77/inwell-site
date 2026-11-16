@@ -232,6 +232,8 @@ export function buildProducts(rows, nameMap) {
     const nameEn = entry.en;
     // 孟语名先补了有实拍的那批，缺的留空，站上回落英文名（lib/products.js 的 nameOf）
     const nameBn = entry.bn || '';
+    const nameFr = entry.fr || '';
+    const nameRu = entry.ru || '';
     const applications = CATEGORY_APPLICATIONS[row.category] || [];
 
     products.push({
@@ -240,6 +242,8 @@ export function buildProducts(rows, nameMap) {
       nameEn,
       nameZh,
       nameBn,
+      nameFr,
+      nameRu,
       category: row.category,
       composition,
       gsm,
@@ -253,6 +257,9 @@ export function buildProducts(rows, nameMap) {
       // 中文页和孟语页的 <meta description> 原先也吐英文，一并按语言生成
       descriptionZh: `${nameZh}（货号 ${displayCode(row.code)}）：${gsmLabel || gsm} 克，幅宽 ${widthCm} 厘米；成分 ${composition}。`,
       descriptionBn: `${nameBn || nameEn} (আর্টিকেল ${displayCode(row.code)}): ${gsmLabel || gsm} gsm, প্রস্থ ${widthCm} cm; ${composition}।`,
+      // 法/俄 2026-11 加，成分照例保持英文（询盘邮件、规格表通用）
+      descriptionFr: `${nameFr || nameEn} (réf. ${displayCode(row.code)}) : ${gsmLabel || gsm} g/m², laize utile ${widthCm} cm ; ${composition}.`,
+      descriptionRu: `${nameRu || nameEn} (арт. ${displayCode(row.code)}): ${gsmLabel || gsm} г/м², полезная ширина ${widthCm} см; ${composition}.`,
       backings: [],
     });
   });

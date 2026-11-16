@@ -1,12 +1,13 @@
 // 线上冒烟：真浏览器跑一遍全站，收控制台报错、失败请求、图片没加载出来的。
 // 跑法：node smoke.mjs [站点根地址]
 import { chromium } from 'playwright';
+import { TRANSLATED } from '../../site/src/i18n/locales.js';
 
 const BASE = (process.argv[2] || 'https://inwelltex.com').replace(/\/$/, '');
 
 // 每种语言都走一遍主要路由 + 一个面料详情页
 const ROUTES = [];
-for (const prefix of ['', '/zh', '/bn']) {
+for (const prefix of ['', ...TRANSLATED.map((c) => '/' + c)]) {
   ROUTES.push(`${prefix}/`, `${prefix}/fabrics/`, `${prefix}/technology/`, `${prefix}/about/`,
     `${prefix}/blog/`, `${prefix}/blog/how-to-read-gsm/`, `${prefix}/contact/`, `${prefix}/fabrics/waj0031/`);
 }
