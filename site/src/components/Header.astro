@@ -4,6 +4,7 @@ import site from '../data/site.json';
 import { LOCALES as langs } from '../i18n/locales.js';
 
 const { lang = 'en', path = '/' } = Astro.props;
+const current = langs.find((l) => l.code === lang) ?? langs[0];
 
 const navItems = [
   { key: 'nav.fabrics', href: '/fabrics' },
@@ -28,13 +29,34 @@ const navItems = [
     </nav>
 
     <div class="iw-header-actions">
-      <div class="iw-header-langs" aria-label="Language">
-        {langs.map((l) => (
-          <a href={localePath(l.code, path)} aria-current={l.code === lang ? 'true' : undefined}>
-            {l.label}
-          </a>
-        ))}
-      </div>
+      {/* 语言收进下拉（Joe 2026-11-16：5 个标签并排太占地方）。原生 details 管开合和键盘，
+          下面的脚本只补「点外面 / Esc 关闭」。手机抽屉里地方够，仍然平铺。 */}
+      <details class="iw-lang" data-iw-lang>
+        <summary class="iw-lang-trigger" aria-label={`${t(lang, 'nav.language')}: ${current.name}`}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z" />
+          </svg>
+          <span>{current.label}</span>
+          <svg class="iw-lang-chevron" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="m2 3.5 3 3 3-3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </summary>
+        <ul class="iw-lang-menu">
+          {langs.map((l) => (
+            <li>
+              <a href={localePath(l.code, path)} hreflang={l.hreflang} lang={l.hreflang} aria-current={l.code === lang ? 'true' : undefined}>
+                {l.name}
+                {l.code === lang && (
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="m5 12.5 4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
 
       {/* 信封而不是横线：原图标三条横线跟旁边汉堡撞脸，手机上并排分不清（Joe 反馈） */}
       <a class="iw-header-inquiry" href={localePath(lang, '/contact')} aria-label={t(lang, 'nav.contact')}>
@@ -99,6 +121,17 @@ const navItems = [
   };
   burger?.addEventListener('click', () => setOpen(!drawer?.classList.contains('is-open')));
   document.querySelector('[data-iw-drawer-close]')?.addEventListener('click', () => setOpen(false));
+
+  // 语言下拉：点外面、按 Esc、焦点移出都收起（details 原生只管 summary 自己的开合）
+  const langMenu = document.querySelector('[data-iw-lang]');
+  if (langMenu) {
+    const close = () => langMenu.removeAttribute('open');
+    document.addEventListener('click', (e) => { if (!langMenu.contains(e.target)) close(); });
+    langMenu.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && langMenu.open) { close(); langMenu.querySelector('summary')?.focus(); }
+    });
+    langMenu.addEventListener('focusout', (e) => { if (!langMenu.contains(e.relatedTarget)) close(); });
+  }
 
   drawer?.querySelectorAll('a').forEach((a) => {
     a.addEventListener('click', () => {
@@ -196,6 +229,99 @@ const navItems = [
     gap: 18px;
   }
 
+  .iw-lang {
+    position: relative;
+  }
+
+  .iw-lang-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 10px 0 9px;
+    border-radius: 999px;
+    color: var(--iw-gray-600);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .iw-lang-trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .iw-lang-trigger:hover,
+  .iw-lang[open] .iw-lang-trigger {
+    background: var(--iw-purple-100);
+    color: var(--iw-purple-deep);
+  }
+
+  .iw-lang-trigger:focus-visible {
+    outline: 2px solid var(--iw-purple);
+    outline-offset: 2px;
+  }
+
+  .iw-lang-chevron {
+    transition: transform 0.2s ease;
+  }
+
+  .iw-lang[open] .iw-lang-chevron {
+    transform: rotate(180deg);
+  }
+
+  .iw-lang-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 168px;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    background: #fff;
+    border: 1px solid var(--iw-gray-200);
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(24, 16, 48, 0.12), 0 2px 6px rgba(24, 16, 48, 0.06);
+    animation: iw-lang-in 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-origin: top right;
+  }
+
+  @keyframes iw-lang-in {
+    from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  }
+
+  .iw-lang-menu a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    color: var(--iw-ink);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+  }
+
+  .iw-lang-menu a:hover,
+  .iw-lang-menu a:focus-visible {
+    background: var(--iw-purple-100);
+    outline: none;
+  }
+
+  .iw-lang-menu a[aria-current='true'] {
+    color: var(--iw-purple);
+    font-weight: 600;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .iw-lang-menu { animation: none; }
+    .iw-lang-chevron { transition: none; }
+  }
+
   .iw-header-langs {
     display: flex;
     align-items: center;
@@ -269,13 +395,14 @@ const navItems = [
     display: none;
   }
 
-  /* 汉堡断点 900 → 1080：5 个语言标签后，桌面页头不换行最少要 en 1012 / fr 1062 / ru 1051 px
-     （2026-11 实测）。低于这个宽度原来是 logo 被挤到 26px、俄语导航词被断成两行。 */
-  @media (max-width: 1080px) {
+  /* 汉堡断点：桌面页头不换行最少要多宽（2026-11 实测）——5 个语言平铺时 en 1012 / fr 1062 / ru 1051，
+     收进下拉后 en 963 / fr 1011 / ru 1002，留 20px 余量取 1030。
+     低于所需宽度会 logo 被挤到 26px、俄语导航词被断成两行。 */
+  @media (max-width: 1030px) {
     .iw-header-logo img { height: 52px; }
 
     .iw-header-nav,
-    .iw-header-actions .iw-header-langs,
+    .iw-header-actions .iw-lang,
     .iw-header-actions .iw-btn {
       display: none;
     }
