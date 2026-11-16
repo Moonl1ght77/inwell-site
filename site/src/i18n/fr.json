@@ -207,5 +207,9 @@
   "country.China": "Chine",
   "country.France": "France",
   "country.Russia": "Russie",
-  "country.Other": "Autre"
+  "country.Other": "Autre",
+  "notfound.title": "Page introuvable",
+  "notfound.copy": "La page que vous cherchez n’existe pas ou a été déplacée.",
+  "notfound.home": "Retour à l’accueil",
+  "notfound.desc": "La page que vous cherchez n’existe pas."
 }

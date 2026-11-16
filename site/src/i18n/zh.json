@@ -207,5 +207,9 @@
   "country.China": "中国",
   "country.France": "法国",
   "country.Russia": "俄罗斯",
-  "country.Other": "其他"
+  "country.Other": "其他",
+  "notfound.title": "页面不存在",
+  "notfound.copy": "您访问的页面不存在或已被移动。",
+  "notfound.home": "返回首页",
+  "notfound.desc": "您访问的页面不存在。"
 }

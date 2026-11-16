@@ -1,7 +1,7 @@
 // 线上冒烟：真浏览器跑一遍全站，收控制台报错、失败请求、图片没加载出来的。
 // 跑法：node smoke.mjs [站点根地址]
 import { chromium } from 'playwright';
-import { TRANSLATED } from '../../site/src/i18n/locales.js';
+import { TRANSLATED, HREFLANG } from '../../site/src/i18n/locales.js';
 
 const BASE = (process.argv[2] || 'https://inwelltex.com').replace(/\/$/, '');
 
@@ -9,9 +9,9 @@ const BASE = (process.argv[2] || 'https://inwelltex.com').replace(/\/$/, '');
 const ROUTES = [];
 for (const prefix of ['', ...TRANSLATED.map((c) => '/' + c)]) {
   ROUTES.push(`${prefix}/`, `${prefix}/fabrics/`, `${prefix}/technology/`, `${prefix}/about/`,
-    `${prefix}/blog/`, `${prefix}/blog/how-to-read-gsm/`, `${prefix}/contact/`, `${prefix}/fabrics/waj0031/`);
+    `${prefix}/blog/`, `${prefix}/blog/how-to-read-gsm/`, `${prefix}/contact/`, `${prefix}/fabrics/waj0031/`,
+    `${prefix}/no-such-page-404-check/`);
 }
-ROUTES.push('/no-such-page-404-check/');
 
 const problems = [];
 const browser = await chromium.launch();
@@ -43,6 +43,12 @@ for (const route of ROUTES) {
   const status = resp?.status();
   const expect404 = route.includes('404-check');
   if (expect404 ? status !== 404 : status !== 200) problems.push([route, `HTTP ${status}`]);
+  // 各语言前缀下的 404 要出对应语言的 404 页（Caddy handle_errors 按前缀挑）
+  if (expect404) {
+    const want = HREFLANG[TRANSLATED.find((c) => route.startsWith(`/${c}/`)) || 'en'];
+    const got = await page.evaluate(() => document.documentElement.lang);
+    if (got !== want) problems.push([route, `404 页语言是 ${got}，应为 ${want}`]);
+  }
 
   // 点掉开场 loader，滚到底把懒加载全触发
   await page.mouse.click(720, 450);

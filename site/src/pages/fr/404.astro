@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import NotFound from '../../sections/NotFound.astro';
+import { t } from '../../i18n/t.js';
+---
+
+<Base lang="fr" path="/404" title={t('fr', 'notfound.title')} description={t('fr', 'notfound.desc')}>
+  <NotFound lang="fr" />
+</Base>

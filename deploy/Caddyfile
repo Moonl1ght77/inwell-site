@@ -29,10 +29,34 @@ inwelltex.com, www.inwelltex.com {
 	@html path / */ *.html
 	header @html Cache-Control "no-cache"
 
-	# file_server 的 404 默认是裸文本，接到站点自己的 404 页
+	# file_server 的 404 默认是裸文本，接到站点自己的 404 页。
+	# 按 URL 语言前缀给对应语言的 404（2026-11 五语化）；Astro 把 pages/<lang>/404.astro 输出成 <lang>/404/index.html。
+	# handle 互斥，带匹配器的先于不带的；加语言要在这里补一组。
 	handle_errors {
 		root * /var/www/inwell/dist
-		rewrite * /404.html
-		file_server
+		@zh path /zh /zh/*
+		handle @zh {
+			rewrite * /zh/404/index.html
+			file_server
+		}
+		@bn path /bn /bn/*
+		handle @bn {
+			rewrite * /bn/404/index.html
+			file_server
+		}
+		@fr path /fr /fr/*
+		handle @fr {
+			rewrite * /fr/404/index.html
+			file_server
+		}
+		@ru path /ru /ru/*
+		handle @ru {
+			rewrite * /ru/404/index.html
+			file_server
+		}
+		handle {
+			rewrite * /404.html
+			file_server
+		}
 	}
 }

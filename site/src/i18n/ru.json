@@ -207,5 +207,9 @@
   "country.China": "Китай",
   "country.France": "Франция",
   "country.Russia": "Россия",
-  "country.Other": "Другая"
+  "country.Other": "Другая",
+  "notfound.title": "Страница не найдена",
+  "notfound.copy": "Страница, которую вы ищете, не существует или была перемещена.",
+  "notfound.home": "На главную",
+  "notfound.desc": "Страница, которую вы ищете, не существует."
 }

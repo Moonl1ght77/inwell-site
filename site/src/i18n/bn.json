@@ -207,5 +207,9 @@
   "country.China": "চীন",
   "country.France": "ফ্রান্স",
   "country.Russia": "রাশিয়া",
-  "country.Other": "অন্যান্য"
+  "country.Other": "অন্যান্য",
+  "notfound.title": "পৃষ্ঠাটি পাওয়া যায়নি",
+  "notfound.copy": "আপনি যে পৃষ্ঠাটি খুঁজছেন সেটি নেই বা সরিয়ে নেওয়া হয়েছে।",
+  "notfound.home": "হোমে ফিরুন",
+  "notfound.desc": "আপনি যে পৃষ্ঠাটি খুঁজছেন সেটি নেই।"
 }

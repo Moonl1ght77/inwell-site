@@ -207,5 +207,9 @@
   "country.China": "China",
   "country.France": "France",
   "country.Russia": "Russia",
-  "country.Other": "Other"
+  "country.Other": "Other",
+  "notfound.title": "Page not found",
+  "notfound.copy": "The page you’re looking for doesn’t exist or has moved.",
+  "notfound.home": "Back to Home",
+  "notfound.desc": "The page you’re looking for doesn’t exist."
 }

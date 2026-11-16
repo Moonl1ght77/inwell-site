@@ -1,0 +1,43 @@
+---
+// 404 正文：五语共用。各语言的 404 页（pages/404.astro、pages/<lang>/404.astro）只传 lang。
+// 服务器端由 Caddy handle_errors 按 URL 语言前缀挑对应的 404.html（deploy/Caddyfile）。
+import { t, localePath } from '../i18n/t.js';
+
+const { lang = 'en' } = Astro.props;
+---
+
+<section class="iw-section iw-404">
+  <div class="iw-container iw-404-inner">
+    <p class="iw-404-code">404</p>
+    <h1 class="iw-h2">{t(lang, 'notfound.title')}</h1>
+    <p class="iw-404-copy">{t(lang, 'notfound.copy')}</p>
+    <a class="iw-btn" href={localePath(lang, '/')}>{t(lang, 'notfound.home')}</a>
+  </div>
+</section>
+
+<style>
+  .iw-404 {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+  }
+
+  .iw-404-inner {
+    text-align: center;
+  }
+
+  .iw-404-code {
+    margin: 0;
+    font-size: clamp(72px, 14vw, 160px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -2px;
+    color: var(--iw-purple);
+  }
+
+  .iw-404-copy {
+    margin: 16px 0 32px;
+    color: var(--iw-gray-600);
+    font-size: 16px;
+  }
+</style>
